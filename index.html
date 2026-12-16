@@ -116,6 +116,9 @@ button.item:active{transform:scale(.995)}
 .bN{background:#e8efec;color:#476154;border-color:#d3e0d8}
 .bKrit{background:#dc2626;color:#fff;border-color:#dc2626}
 .bOk{background:#dcfce7;color:#166534;border-color:#86efac}
+.bDmg{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
+.bTag{background:#dc2626;color:#fff;border-color:#dc2626}
+html[data-theme=dark] .bDmg{background:#431407;color:#fdba74;border-color:#9a3412}
 html[data-theme=dark] .bT{background:rgba(220,38,38,.18);color:#fca5a5;border-color:rgba(220,38,38,.45)}
 html[data-theme=dark] .bS{background:rgba(217,119,6,.18);color:#fcd34d;border-color:rgba(217,119,6,.45)}
 html[data-theme=dark] .bA{background:rgba(15,118,110,.25);color:#5eead4;border-color:rgba(20,184,166,.45)}
@@ -654,14 +657,14 @@ html[data-theme=dark] .bAdded{background:rgba(15,118,110,.3);color:#5eead4;borde
 <div class="k">FMS MHKN · BIOMEDIS · MAYAPADA HOSPITAL KUNINGAN</div>
 <h1>IPM &amp; PPM Alat Kesehatan — Metode EM</h1>
 <p class="hsub">Command center jadwal IPM &amp; kalibrasi 2026 dan checklist PPM alat kesehatan: scan QR label alat, formulir + foto bukti, sampai evaluasi target mutu 90%.</p>
-<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>＋ Tambah Alat</span><span>Versi 1.8.0</span></div>
+<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>＋ Tambah Alat</span><span>Lapor Kerusakan · EM dinamis</span><span>Versi 1.9.0</span></div>
 </div>
 </header>
-<div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div><b>Versi statis (GitHub Pages):</b> data realisasi, formulir PPM, foto bukti, temuan, dan perubahan unit hanya tersimpan di <b>browser perangkat ini</b> (localStorage) dan <b>belum tersinkron antar teknisi</b>. Gunakan menu <b>Data</b> untuk ekspor/impor JSON sebagai backup atau pindah HP. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.</div></div>
+<div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div><b>Versi statis (link publik):</b> data realisasi, formulir PPM, foto bukti, temuan, laporan kerusakan (EM dinamis), dan perubahan unit hanya tersimpan di <b>browser perangkat ini</b> (localStorage) dan <b>belum tersinkron antar teknisi</b>. Gunakan menu <b>Data</b> untuk ekspor/impor JSON sebagai backup atau pindah HP. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.</div></div>
 <nav id="tabs"></nav>
 <nav id="bnav" aria-label="Navigasi bawah"></nav>
 <main id="app"><div class="skel" aria-label="Memuat data"><i style="height:210px"></i><i style="height:96px"></i><i style="height:150px"></i></div></main>
-<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.8.0 · diperbarui 16 Desember 2026.</footer>
+<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Kerusakan alat menaikkan komponen Insiden sehingga EM aktif dan frekuensi IPM bisa berubah (Risiko dasar tetap). Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.9.0 · diperbarui 16 Desember 2026.</footer>
 <div id="modal" hidden></div>
 <div id="toast" hidden role="status"></div>
 <div id="printArea"></div>
@@ -693,9 +696,9 @@ const MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des
 const KEY='ipm-ppm-mhkn-v1';
 const now=new Date(); const CURM=(now.getFullYear()===2026)?now.getMonth()+1:12;
 let S=load();
-let V={tab:'dash',month:CURM,eval:12,type:'semua',q:'',room:'semua',freq:'semua',limit:30,sel:'',editId:'',by:'',date:today(),ppmStatus:'bulan',ppmMonth:CURM,ppmQ:'',ppmRoom:'semua',ppmFreq:'semua',draftKey:'',fam:'universal',histUnit:'',printDoc:'bulanan',printMonth:CURM,printRoom:'semua',printStatus:'semua',printEval:CURM,printPpmId:'',printQ:'',printPJ:'',printVerifier:'',printBy:'',printTech:'semua',printDraftRec:null,sort:'bawaan',qrQ:'',qrRoom:'semua',qrMonth:'semua',qrEm15:false,qrSize:'kecil',qrSel:{},lastAddedId:'',lastSavedMsg:'',undoDel:null};
+let V={tab:'dash',month:CURM,eval:12,type:'semua',q:'',room:'semua',freq:'semua',limit:30,sel:'',editId:'',by:'',date:today(),ppmStatus:'bulan',ppmMonth:CURM,ppmQ:'',ppmRoom:'semua',ppmFreq:'semua',draftKey:'',fam:'universal',histUnit:'',printDoc:'bulanan',printMonth:CURM,printRoom:'semua',printStatus:'semua',printEval:CURM,printPpmId:'',printQ:'',printPJ:'',printVerifier:'',printBy:'',printTech:'semua',printDraftRec:null,sort:'bawaan',qrQ:'',qrRoom:'semua',qrMonth:'semua',qrEm15:false,qrSize:'kecil',qrSel:{},lastAddedId:'',lastSavedMsg:'',undoDel:null,dmgFilter:'semua',dmgCtx:{},dmgPhotos:[],dmgPhotosAfter:[]};
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function defState(){return{v:1,edits:{},added:[],deleted:[],deletedUnits:{},comp:{},ppm:[],drafts:{},findings:[],cals:[],assign:{},templates:null,tplMeta:{version:'1.0',status:'draft',date:''}}}
+function defState(){return{v:1,edits:{},added:[],deleted:[],deletedUnits:{},comp:{},ppm:[],drafts:{},findings:[],cals:[],assign:{},damageEvents:[],emHistory:[],templates:null,tplMeta:{version:'1.0',status:'draft',date:''}}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);return sanitizeState(Object.assign(defState(),o))}}catch(e){}return defState()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Penyimpanan browser penuh/gagal menyimpan: '+e.message+'. Ekspor JSON di menu Data, lalu hapus foto/data lama.',7000);return false}}
 let toastT=null;
@@ -713,12 +716,14 @@ function askForm(title,fields,okLabel,cb){openModal('<h3>'+esc(title)+'</h3>'+fi
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cleanImgSrc(src){return /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(String(src||''))?src:''}
 function sanitizeImages(st){try{(st.ppm||[]).forEach(x=>{x.sig=cleanImgSrc(x.sig);x.photos=(x.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))});
- Object.values(st.drafts||{}).forEach(d=>{d.sig=cleanImgSrc(d.sig);d.photos=(d.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))})}catch(e){}return st}
+ Object.values(st.drafts||{}).forEach(d=>{d.sig=cleanImgSrc(d.sig);d.photos=(d.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))});
+ (st.damageEvents||[]).forEach(ev=>{ev.photos=(ev.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src));ev.photosAfter=(ev.photosAfter||[]).filter(ph=>ph&&cleanImgSrc(ph.src))})}catch(e){}return st}
 function cleanUnitSafe(u){['serial','nama','merk','ruangan','katF','katR','katM','catatan'].forEach(k=>{if(k in u)u[k]=String(u[k]==null?'':u[k])});['F','R','M','insiden','em','interval','start'].forEach(k=>{if(k in u)u[k]=Number(u[k])||0});if('kal' in u)u.kal=(u.kal==null||u.kal==='')?null:Math.min(12,Math.max(1,Number(u.kal)||1));if('freq' in u&&!['T','S','A','-'].includes(u.freq))u.freq='-'}
 function sanitizeState(st){
  try{
   if(!Array.isArray(st.added))st.added=[];if(!Array.isArray(st.deleted))st.deleted=[];st.deleted=st.deleted.filter(id=>/^[A-Za-z0-9_-]+$/.test(String(id||'')));if(!st.deletedUnits||typeof st.deletedUnits!=='object'||Array.isArray(st.deletedUnits))st.deletedUnits={};Object.values(st.deletedUnits).forEach(u=>{if(u&&typeof u==='object')cleanUnitSafe(u)});if(!Array.isArray(st.ppm))st.ppm=[];
   if(!Array.isArray(st.findings))st.findings=[];if(!Array.isArray(st.cals))st.cals=[];
+  if(!Array.isArray(st.damageEvents))st.damageEvents=[];if(!Array.isArray(st.emHistory))st.emHistory=[];
   ['comp','assign','drafts','edits'].forEach(k=>{if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k]))st[k]={}});
   if(st.templates&&typeof st.templates!=='object')st.templates=null;
   const safeId=id=>/^[A-Za-z0-9_-]+$/.test(String(id||''));
@@ -738,6 +743,22 @@ function sanitizeState(st){
   st.ppm.forEach(x=>{if(x&&typeof x==='object'){x.id=mapId(ppmMap,x.id,'pimp');x.unitId=remapUnit(x.unitId);x.month=clampMonth(x.month)}});
   st.findings.forEach(f=>{if(f&&typeof f==='object'){f.id=mapId({},f.id,'fimp');f.unitId=remapUnit(f.unitId);if(f.ppmId)f.ppmId=mapId(ppmMap,f.ppmId,'pimp')}});
   st.cals.forEach(c=>{if(c&&typeof c==='object'){c.id=mapId({},c.id,'cimp');c.unitId=remapUnit(c.unitId)}});
+  const dmgMap={};
+  st.damageEvents=st.damageEvents.filter(ev=>ev&&typeof ev==='object');
+  st.damageEvents.forEach(ev=>{ev.id=mapId(dmgMap,ev.id,'dmgimp');ev.unitId=remapUnit(ev.unitId);
+   if(!['ringan','sedang','berat','keselamatan'].includes(ev.severity))ev.severity='ringan';
+   if(!['dilaporkan','dikerjakan','menunggu','selesai','terverifikasi','dibatalkan'].includes(ev.status))ev.status='dilaporkan';
+   if(!['bisa','tidakbisa','tagout','keselamatan'].includes(ev.impact))ev.impact='bisa';
+   ['serialSnapshot','reportedAt','occurredAt','source','symptom','ticketNo','reporter','owner','targetDate','repairAction','replacedParts','downtimeHours','completedAt','verifiedAt','verifier','finalStatus','testResult','repairBy','progressNote','cancelReason','cancelledBy','cancelledAt','createdAt','updatedAt'].forEach(k=>{ev[k]=String(ev[k]==null?'':ev[k])});
+   if(!Array.isArray(ev.photos))ev.photos=[];if(!Array.isArray(ev.photosAfter))ev.photosAfter=[];
+   if(!Array.isArray(ev.corrections))ev.corrections=[];if(!Array.isArray(ev.reopens))ev.reopens=[];
+   ev.linkedFindingId=ev.linkedFindingId?String(ev.linkedFindingId):'';ev.linkedPpmId=ev.linkedPpmId?String(ev.linkedPpmId):''});
+  st.findings.forEach(f=>{if(f&&typeof f==='object'&&f.damageId)f.damageId=mapId(dmgMap,f.damageId,'dmgimp')});
+  st.emHistory=st.emHistory.filter(h=>h&&typeof h==='object');
+  st.emHistory.forEach(h=>{h.id=mapId({},h.id,'emimp');h.unitId=remapUnit(h.unitId);
+   ['changedAt','reason','changedBy','freqBefore','freqAfter'].forEach(k=>{h[k]=String(h[k]==null?'':h[k])});
+   ['incidentBefore','incidentAfter','emBefore','emAfter'].forEach(k=>{h[k]=num(h[k])});
+   h.damageEventId=h.damageEventId?mapId(dmgMap,h.damageEventId,'dmgimp'):''});
   const remapKeys=obj=>{const out={};Object.keys(obj).forEach(k=>{const a=k.split('|');a[0]=remapUnit(a[0]);out[a.join('|')]=obj[k]});return out};
   st.comp=remapKeys(st.comp);st.assign=remapKeys(st.assign);
   const drafts={};Object.keys(st.drafts).forEach(k=>{const d=st.drafts[k];const a=k.split('|');a[0]=remapUnit(a[0]);
@@ -750,16 +771,721 @@ function sanitizeState(st){
  return sanitizeImages(st);
 }
 function baseUnit(a,i){return{id:'u'+i,serial:a[0],nama:a[1],merk:a[2],ruangan:a[3],katF:a[4],F:a[5],katR:a[6],R:a[7],katM:a[8],M:a[9],insiden:a[10],em:a[11],freq:a[12],interval:a[13],start:a[14],kal:a[15]}}
-function units(){const del=new Set(S.deleted||[]);let out=BASE.map(baseUnit).filter(u=>!del.has(u.id)).map(u=>S.edits[u.id]?Object.assign({},u,S.edits[u.id]):u);return out.concat(S.added.filter(u=>!del.has(u.id)))}
+function unitsFp(){
+ const ev=dmgEvents();let h=ev.length+'|'+S.added.length+'|'+(S.deleted||[]).length+'|'+today()+'|';
+ for(let i=0;i<ev.length;i++){const e=ev[i];h+=e.id+e.status+e.severity+(e.verifiedAt||'')+(e.occurredAt||'')+';'}
+ const ek=Object.keys(S.edits);h+='|'+ek.length+'|';
+ for(let i=0;i<ek.length;i++){const e=S.edits[ek[i]];h+=ek[i]+(e.F||0)+(e.R||0)+(e.M||0)+(e.insiden||0)+(e.interval||0)+(e.start||0)+(e.kal||0)+(e.serial||'')+(e.nama||'')+(e.ruangan||'')+(e.merk||'')+(e.catatan||'')+(e.katF||'')+(e.katR||'')+(e.katM||'')+';'}
+ for(let i=0;i<S.added.length;i++){const a=S.added[i];h+=a.id+(a.F||0)+(a.R||0)+(a.M||0)+(a.insiden||0)+(a.interval||0)+(a.start||0)+(a.kal||0)+(a.serial||'')+(a.nama||'')+(a.ruangan||'')+(a.merk||'')+(a.catatan||'')+(a.katF||'')+(a.katR||'')+(a.katM||'')+';'}
+ return h+(S.deleted||[]).join(',');
+}
+let _unitsCache=null,_unitsFp='';
+function units(){
+ const fp=unitsFp();
+ if(_unitsCache&&fp===_unitsFp)return _unitsCache;
+ const del=new Set(S.deleted||[]);
+ let out=BASE.map(baseUnit).filter(u=>!del.has(u.id)).map(u=>S.edits[u.id]?Object.assign({},u,S.edits[u.id]):u);
+ out=out.concat(S.added.filter(u=>!del.has(u.id)).map(u=>Object.assign({},u)));
+ const byUnit={};dmgEvents().forEach(ev=>{(byUnit[ev.unitId]=byUnit[ev.unitId]||[]).push(ev)});
+ _unitsCache=out.map(u=>applyDamage(u,byUnit[u.id]||[]));_unitsFp=fp;
+ return _unitsCache;
+}
 function unit(id){return units().find(u=>u.id===id)}
 function rooms(){return[...new Set(units().map(u=>u.ruangan))].sort()}
-function ipmMonths(u){if(!u.interval||!u.start)return[];let out=[],m=+u.start;while(!out.includes(m)){out.push(m);m=((m-1+ +u.interval)%12)+1}return out.sort((a,b)=>a-b)}
-function tasks(month){let out=[];units().forEach(u=>{if(ipmMonths(u).includes(month))out.push({u,type:'IPM',month});if(+u.kal===month)out.push({u,type:'K',month})});return out}
+function baseIpmMonths(u){
+ if(u.id&&u._baseMonths)return u._baseMonths;
+ const iv=u.intervalBase!=null?u.intervalBase:u.interval;
+ if(!iv||!u.start)return[];
+ let out=[],m=+u.start;while(!out.includes(m)){out.push(m);m=((m-1+ +iv)%12)+1}
+ out.sort((a,b)=>a-b);
+ if(u.id)u._baseMonths=out;
+ return out;
+}
+function ipmMonths(u){const out=baseIpmMonths(u);const ex=u&&u.id?extraIpm(u):null;
+ if(ex&&ex.date&&ex.date.slice(0,4)==='2026'){const m=+ex.date.slice(5,7);if(m>=1&&m<=12&&!out.includes(m))out.push(m)}
+ return out.sort((a,b)=>a-b)}
+let _tasksCache={},_tasksFp='';
+function tasks(month){
+ const fp=_unitsFp+'|'+Object.keys(S.comp).length+'|'+S.ppm.length+'|'+(S.emHistory||[]).length;
+ if(fp!==_tasksFp){_tasksCache={};_tasksFp=fp}
+ if(_tasksCache[month])return _tasksCache[month];
+ let out=[];const mk='2026-'+String(month).padStart(2,'0');
+ units().forEach(u=>{if(ipmMonths(u).includes(month)){const ex=extraIpm(u);
+   const isExtra=!!(ex&&ex.date&&ex.date.slice(0,7)===mk&&!baseIpmMonths(u).includes(month));
+   out.push({u:u,type:'IPM',month:month,extra:isExtra,extraDate:isExtra?ex.date:''})}
+  if(+u.kal===month)out.push({u:u,type:'K',month:month})});
+ _tasksCache[month]=out;
+ return out;
+}
 function ckey(id,month,type){return id+'|'+month+'|'+type}
 function freqLabel(f){return f==='T'?'T · tiap 4 bln':f==='S'?'S · tiap 6 bln':f==='A'?'A · 1×/tahun':'– · sesuai keperluan'}
 function derive(em){return em>=20?{freq:'T',interval:4}:em>=15?{freq:'S',interval:6}:em>=12?{freq:'A',interval:12}:{freq:'-',interval:0}}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+// ---------- EM dinamis: kerusakan masuk komponen Insiden (v1.9.0) ----------
+// EM aktif = F + R dasar + M + Insiden aktif; Insiden aktif = clamp(Insiden awal + poin kerusakan aktif, -2, +2).
+// Risiko dasar tidak diubah. Poin berlaku sejak kerusakan dilaporkan; masa pengaruh dihitung sejak perbaikan terverifikasi.
+const DMG_SEV={
+ ringan:{label:'Ringan',poin:1,bulan:6,desc:'Alat masih bisa dipakai dengan aman; gangguan kecil; selesai tanpa ganti komponen utama.'},
+ sedang:{label:'Sedang',poin:1,bulan:12,desc:'Fungsi utama terganggu, alat tidak bisa dipakai sementara, perlu ganti komponen, atau downtime >4–24 jam.'},
+ berat:{label:'Berat',poin:2,bulan:12,desc:'Alat berhenti/tag-out, downtime >24 jam, komponen utama rusak, atau hasil ukur/kalibrasi tidak laik.'},
+ keselamatan:{label:'Keselamatan',poin:2,bulan:24,desc:'Menimbulkan insiden keselamatan, near miss, atau potensi cedera/kesalahan terapi/diagnosis.'}};
+const DMG_STATUS={dilaporkan:'Dilaporkan',dikerjakan:'Dikerjakan',menunggu:'Menunggu suku cadang/vendor',
+ selesai:'Selesai diperbaiki',terverifikasi:'Terverifikasi',dibatalkan:'Dibatalkan (salah catat)'};
+const DMG_IMPACT={bisa:'Masih bisa dipakai dengan aman',tidakbisa:'Tidak bisa dipakai sementara',
+ tagout:'Tag-out — tidak boleh digunakan',keselamatan:'Insiden keselamatan / near miss'};
+const DMG_SOURCE={ruangan:'Laporan ruangan',teknisi:'Teknisi / Biomedis',ppm:'Temuan PPM',
+ kalibrasi:'Kalibrasi / uji fungsi',portal:'Portal FMS GA'};
+function dmgEvents(){return Array.isArray(S.damageEvents)?S.damageEvents:[]}
+function parseDateOnly(s){const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function dateOnlyStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addMonthsStr(s,n){const d=parseDateOnly(s);if(!d)return '';const day=d.getDate();d.setDate(1);
+ d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(day,last));return dateOnlyStr(d)}
+function addDaysStr(s,n){const d=parseDateOnly(s);if(!d)return '';d.setDate(d.getDate()+n);return dateOnlyStr(d)}
+function dmgExpiry(ev){if(!ev||ev.status==='dibatalkan'||!ev.verifiedAt)return '';
+ return addMonthsStr(ev.verifiedAt,(DMG_SEV[ev.severity]||DMG_SEV.ringan).bulan)}
+function dmgIsOpen(ev){return !!ev&&ev.status!=='terverifikasi'&&ev.status!=='dibatalkan'}
+function dmgActiveAt(ev,at){
+ if(!ev||ev.status==='dibatalkan')return false;
+ const start=ev.occurredAt||ev.reportedAt||'';
+ if(start&&start>at)return false;
+ if(!ev.verifiedAt)return true; // selama belum terverifikasi, poin tetap aktif
+ const exp=dmgExpiry(ev);return !!exp&&at<=exp;
+}
+const EMPTY_DMG={events:[],valid:[],aktif:[],terbuka:[],poin:0,jumlah12:0,berulang:false,
+ akarMasalah:false,tagout:false,sampai:'',terakhir:null,naik:false,baruEm15:false};
+function damageInfo(unitId,events,at){
+ if(events&&!events.length)return EMPTY_DMG;
+ at=at||today();
+ const evs=(events||dmgEvents().filter(e=>e.unitId===unitId)).slice()
+  .sort((a,b)=>String(a.occurredAt||a.reportedAt||'').localeCompare(String(b.occurredAt||b.reportedAt||'')));
+ const valid=evs.filter(e=>e.status!=='dibatalkan');
+ const aktif=valid.filter(e=>dmgActiveAt(e,at));
+ let poin=0;aktif.forEach(e=>{poin=Math.max(poin,(DMG_SEV[e.severity]||{}).poin||0)});
+ let jumlah12=0;
+ if(aktif.length){
+  const lastD=aktif[aktif.length-1].occurredAt||aktif[aktif.length-1].reportedAt||at;
+  const from=addMonthsStr(lastD,-12);
+  jumlah12=valid.filter(e=>{const d=e.occurredAt||e.reportedAt||'';return d>=from&&d<=lastD}).length;
+  if(jumlah12>=2)poin=Math.max(poin,2); // kejadian kedua dalam 12 bulan -> poin +2
+ }
+ const terbuka=valid.filter(dmgIsOpen);
+ const tagout=terbuka.some(e=>e.impact==='tagout'||e.impact==='keselamatan'||e.finalStatus==='Tetap tag-out');
+ let sampai='';aktif.forEach(e=>{const x=dmgExpiry(e);if(x&&x>sampai)sampai=x});
+ return{events:evs,valid:valid,aktif:aktif,terbuka:terbuka,poin:poin,jumlah12:jumlah12,
+  berulang:jumlah12>=2,akarMasalah:jumlah12>=3,tagout:tagout,
+  sampai:terbuka.length?'':sampai,
+  terakhir:valid.length?valid[valid.length-1]:null};
+}
+function applyDamage(u,events){
+ const info=damageInfo(u.id,events);
+ const insAwal=+u.insiden||0;
+ u.insidenAwal=insAwal;
+ u.emBase=(+u.F||0)+(+u.R||0)+(+u.M||0)+insAwal;
+ u.insidenAktif=Math.max(-2,Math.min(2,insAwal+info.poin));
+ u.poinKerusakan=info.poin;
+ u.em=(+u.F||0)+(+u.R||0)+(+u.M||0)+u.insidenAktif;
+ u.freqBase=u.freq;u.intervalBase=+u.interval||0;
+ const d=derive(u.em);
+ if(info.poin>0&&d.interval&&(!u.intervalBase||d.interval<u.intervalBase)){u.freq=d.freq;u.interval=d.interval}
+ if(info!==EMPTY_DMG){info.naik=u.em>u.emBase;info.baruEm15=u.emBase<15&&u.em>=15}
+ u.dmg=info;
+ u.insiden=u.insidenAktif; // tampilan rumus F+R+M+Insiden selalu = EM aktif
+ return u;
+}
+function baseUnitCopy(u){
+ const c=Object.assign({},u);
+ ['insidenAwal','emBase','insidenAktif','poinKerusakan','freqBase','intervalBase','dmg'].forEach(k=>delete c[k]);
+ if(u.insidenAwal!=null)c.insiden=u.insidenAwal;
+ if(u.emBase!=null)c.em=u.emBase;
+ if(u.freqBase)c.freq=u.freqBase;
+ if(u.intervalBase!=null)c.interval=u.intervalBase;
+ return c;
+}
+function lastIpmDone(u){
+ let best='';
+ Object.keys(S.comp).forEach(k=>{const a=k.split('|');
+  if(a[0]===u.id&&a[2]==='IPM'){const c=S.comp[k];
+   const d=(c&&c.date)||('2026-'+String(a[1]).padStart(2,'0')+'-01');
+   if(d>best)best=d}});
+ S.ppm.forEach(p=>{if(p.unitId===u.id&&p.date&&p.date>best)best=p.date});
+ return best;
+}
+// IPM tambahan akibat interval lebih rapat: dihitung dari IPM terakhir selesai;
+// bila hasil hitung ulang sudah lewat, paling lambat 30 hari sejak EM berubah.
+function extraIpm(u){
+ if(!u||!u.id||!u.dmg||u.dmg.poin<=0)return null;
+ const d=derive(u.em);if(!d.interval)return null;
+ if(u.intervalBase&&u.intervalBase<=d.interval)return null;
+ if(u.dmg.tagout)return{date:'',interval:d.interval,tagout:true,
+  reason:'Alat masih tag-out — IPM tambahan dijadwalkan setelah perbaikan terverifikasi, bukan saat alat tidak boleh dipakai.'};
+ const hist=(S.emHistory||[]).filter(h=>h.unitId===u.id&&h.emAfter>h.emBefore);
+ const change=hist.length?String(hist[hist.length-1].changedAt).slice(0,10)
+  :(u.dmg.terakhir?(u.dmg.terakhir.reportedAt||u.dmg.terakhir.occurredAt||today()):today());
+ const last=lastIpmDone(u);
+ let due=last?addMonthsStr(last,d.interval):addDaysStr(change,30);
+ let lewat=false;
+ if(due<change){due=addDaysStr(change,30);lewat=true}
+ return{date:due,interval:d.interval,change:change,last:last,lewat:lewat,
+  reason:'Interval IPM lebih rapat ('+(u.intervalBase?u.intervalBase+' → ':'')+d.interval+' bulan) karena EM naik '
+   +u.emBase+' → '+u.em+' akibat kerusakan.'};
+}
+function recordEmChange(before,reason,evId,by){
+ if(!before)return null;
+ const after=unit(before.id);if(!after)return null;
+ if(after.em===before.em&&after.insidenAktif===before.insidenAktif&&after.freq===before.freq)return null;
+ const h={id:'em'+Date.now()+Math.random().toString(36).slice(2,6),unitId:before.id,
+  changedAt:new Date().toISOString(),reason:reason||'',damageEventId:evId||'',
+  incidentBefore:before.insidenAktif,incidentAfter:after.insidenAktif,
+  emBefore:before.em,emAfter:after.em,freqBefore:before.freq,freqAfter:after.freq,changedBy:by||''};
+ if(!Array.isArray(S.emHistory))S.emHistory=[];
+ S.emHistory.push(h);return h;
+}
+function dmgMinSeverity(impact,severity){
+ const order=['ringan','sedang','berat','keselamatan'];
+ const min=impact==='keselamatan'?'keselamatan':impact==='tagout'?'berat':'ringan';
+ return order.indexOf(severity)<order.indexOf(min)?min:(DMG_SEV[severity]?severity:'ringan');
+}
+function newDamageEvent(u,data){
+ const ev=Object.assign({id:'dmg'+Date.now()+Math.random().toString(36).slice(2,6),unitId:u.id,
+  serialSnapshot:u.serial,reportedAt:today(),occurredAt:today(),source:'teknisi',symptom:'',
+  impact:'bisa',severity:'ringan',status:'dilaporkan',ticketNo:'',reporter:'',owner:'',targetDate:'',
+  repairAction:'',replacedParts:'',downtimeHours:'',completedAt:'',verifiedAt:'',verifier:'',
+  finalStatus:'',testResult:'',repairBy:'',photos:[],photosAfter:[],linkedFindingId:'',linkedPpmId:'',
+  corrections:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},data||{});
+ ev.severity=dmgMinSeverity(ev.impact,ev.severity);
+ if(!Array.isArray(S.damageEvents))S.damageEvents=[];
+ S.damageEvents.push(ev);return ev;
+}
+function dmgPreview(u,severity,impact,occurredAt){
+ const sev=dmgMinSeverity(impact,severity);
+ const hypo={id:'hypo',unitId:u.id,occurredAt:occurredAt||today(),reportedAt:today(),
+  severity:sev,impact:impact,status:'dilaporkan'};
+ const info=damageInfo(u.id,dmgEvents().filter(e=>e.unitId===u.id).concat([hypo]));
+ const ins=Math.max(-2,Math.min(2,u.insidenAwal+info.poin));
+ const em=(+u.F||0)+(+u.R||0)+(+u.M||0)+ins;
+ const d=derive(em);
+ const tighter=info.poin>0&&d.interval&&(!u.intervalBase||d.interval<u.intervalBase);
+ return{sev:sev,poin:info.poin,insiden:ins,em:em,
+  freq:tighter?d.freq:u.freq,interval:tighter?d.interval:u.interval,
+  berulang:info.berulang,jumlah12:info.jumlah12};
+}
+function dmgBadges(u){
+ if(!u||!u.dmg)return '';
+ let h='';
+ if(u.dmg.tagout)h+=' <span class="badge bTag" style="margin:0">TAG-OUT</span>';
+ if(u.dmg.berulang)h+=' <span class="badge bDmg" style="margin:0">Rusak berulang ×'+u.dmg.jumlah12+'</span>';
+ else if(u.dmg.terbuka.length)h+=' <span class="badge bDmg" style="margin:0">Kerusakan terbuka</span>';
+ if(u.dmg.naik)h+=' <span class="badge bDmg" style="margin:0">EM naik +'+(u.em-u.emBase)+' karena kerusakan</span>';
+ return h;
+}
+function dmgLine(u){
+ if(!u||!u.dmg||(!u.dmg.poin&&!u.dmg.terbuka.length))return '';
+ let t='EM aktif <b>'+u.em+'</b> (dasar '+u.emBase+', Insiden '+u.insidenAktif+')';
+ if(u.dmg.berulang)t+=' · <b style="color:var(--red)">rusak berulang '+u.dmg.jumlah12+'× dalam 12 bulan</b>';
+ if(u.dmg.tagout)t+=' · <b style="color:var(--red)">TAG-OUT — tidak boleh digunakan</b>';
+ else if(u.dmg.terbuka.length)t+=' · '+u.dmg.terbuka.length+' kerusakan terbuka';
+ if(u.dmg.sampai)t+=' · poin berlaku s.d. '+fmtDateId(u.dmg.sampai);
+ return '<br>'+t;
+}
+function dmgSummary(us){
+ us=us||units();
+ const open=dmgEvents().filter(dmgIsOpen);
+ const bySev={ringan:0,sedang:0,berat:0,keselamatan:0};
+ open.forEach(e=>{if(bySev[e.severity]!=null)bySev[e.severity]++});
+ const extraDue=[];
+ us.forEach(u=>{const ex=extraIpm(u);
+  if(ex&&ex.date&&ex.date<=addDaysStr(today(),30))extraDue.push({u:u,ex:ex})});
+ extraDue.sort((a,b)=>a.ex.date.localeCompare(b.ex.date));
+ return{naik:us.filter(u=>u.dmg&&u.dmg.naik),
+  berulang:us.filter(u=>u.dmg&&u.dmg.berulang).sort((a,b)=>b.dmg.jumlah12-a.dmg.jumlah12||b.em-a.em),
+  baru15:us.filter(u=>u.dmg&&u.dmg.baruEm15),
+  terbukaUnits:us.filter(u=>u.dmg&&u.dmg.terbuka.length),
+  tagoutUnits:us.filter(u=>u.dmg&&u.dmg.tagout),
+  open:open,bySev:bySev,
+  openSevere:open.filter(e=>e.severity==='berat'||e.severity==='keselamatan'),
+  extraDue:extraDue};
+}
+// ---------- Formulir & tindak lanjut kerusakan ----------
+function dmgPhotoThumbs(list,after){
+ if(!list.length)return '<p class="muted" style="margin:4px 0">Belum ada foto.</p>';
+ return '<div class="histphotos">'+list.map((ph,i)=>
+  '<span style="display:inline-block;text-align:center"><img src="'+esc(cleanImgSrc(ph.src))+'" alt="Foto kerusakan '+(i+1)+'">'
+  +'<br><button class="chip" style="min-height:32px;padding:3px 9px" onclick="delDmgPhoto('+(after?'true':'false')+','+i+')">Hapus</button></span>').join('')+'</div>';
+}
+async function addDmgPhotos(inp,after){
+ const list=after?V.dmgPhotosAfter:V.dmgPhotos;
+ const files=Array.prototype.slice.call(inp.files||[]);inp.value='';
+ for(const f of files){
+  if(list.length>=6){toast('Maksimal 6 foto per kejadian kerusakan.',6000);break}
+  if(!/^image\//.test(f.type||'')){toast('File "'+f.name+'" bukan gambar, dilewati.');continue}
+  try{const src=await compressPhoto(f);
+   list.push({id:'ph'+Date.now()+Math.random().toString(36).slice(2,6),src:src,name:f.name||'foto',ts:new Date().toISOString()});
+  }catch(e){toast('Foto gagal diproses: '+e.message,6000)}
+ }
+ const box=document.getElementById(after?'dmgPhotosAfterBox':'dmgPhotosBox');
+ if(box)box.innerHTML=dmgPhotoThumbs(list,after);
+}
+function delDmgPhoto(after,i){
+ const list=after?V.dmgPhotosAfter:V.dmgPhotos;
+ list.splice(i,1);
+ const box=document.getElementById(after?'dmgPhotosAfterBox':'dmgPhotosBox');
+ if(box)box.innerHTML=dmgPhotoThumbs(list,after);
+}
+function openDamageFromFinding(findingId){
+ const f=S.findings.find(x=>x.id===findingId);if(!f)return;
+ openDamageForm(f.unitId,{findingId:f.id,source:'ppm',
+  symptom:f.item+' — '+(f.note||''),
+  severity:f.critical?'berat':'sedang',
+  impact:f.critical?'tagout':'tidakbisa',
+  reporter:f.owner||'',owner:f.owner||''});
+}
+function openDamageForm(unitId,opts){
+ opts=opts||{};
+ const u=unit(unitId);if(!u){toast('Alat tidak ditemukan.');return}
+ if(opts.findingId){
+  const f=S.findings.find(x=>x.id===opts.findingId);
+  if(f&&f.damageId){toast('Temuan ini sudah tercatat sebagai kejadian kerusakan — tidak dihitung dua kali. Membuka detail alat.',7000);openUnit(unitId);return}
+ }
+ V.dmgCtx={unitId:unitId,findingId:opts.findingId||'',ppmId:opts.ppmId||''};
+ V.dmgPhotos=[];V.dmgPhotosAfter=[];
+ const sev=opts.severity||'ringan',imp=opts.impact||'bisa';
+ openModal('<h3>Lapor Kerusakan — '+esc(u.nama)+'</h3>'
+  +'<p class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: <b>'+esc(u.serial)+'</b> · EM aktif saat ini <b>'+u.em+'</b>'
+  +' (dasar '+u.emBase+': F '+u.F+' + R '+u.R+' + M '+u.M+' + Insiden '+u.insidenAktif+') · '+esc(freqLabel(u.freq))+'</p>'
+  +'<div class="formgrid">'
+  +'<label class="f">Tanggal kejadian / ditemukan<input type="date" id="dmg_occurred" value="'+today()+'" onchange="updDmgPreview()"></label>'
+  +'<label class="f">Sumber laporan<select id="dmg_source">'
+  +Object.keys(DMG_SOURCE).map(k=>'<option value="'+k+'"'+((opts.source||'teknisi')===k?' selected':'')+'>'+DMG_SOURCE[k]+'</option>').join('')+'</select></label>'
+  +'<label class="f full">Gejala / kerusakan<textarea id="dmg_symptom" placeholder="Contoh: alarm tekanan selalu bunyi, pompa tidak berputar, hasil ukur menyimpang…">'+esc(opts.symptom||'')+'</textarea></label>'
+  +'<label class="f">Dampak<select id="dmg_impact" onchange="updDmgPreview()">'
+  +Object.keys(DMG_IMPACT).map(k=>'<option value="'+k+'"'+(imp===k?' selected':'')+'>'+DMG_IMPACT[k]+'</option>').join('')+'</select></label>'
+  +'<label class="f">Kelas kejadian<select id="dmg_severity" onchange="updDmgPreview()">'
+  +Object.keys(DMG_SEV).map(k=>'<option value="'+k+'"'+(sev===k?' selected':'')+'>'+DMG_SEV[k].label+' (+'+DMG_SEV[k].poin+' poin, '+DMG_SEV[k].bulan+' bulan)</option>').join('')+'</select>'
+  +'<small id="dmgSevDesc"></small></label>'
+  +'<label class="f">No. tiket portal (bila ada)<input id="dmg_ticket" placeholder="Opsional"></label>'
+  +'<label class="f">Target selesai<input type="date" id="dmg_target"></label>'
+  +'<label class="f">Pelapor<input id="dmg_reporter" placeholder="Nama pelapor" value="'+esc(opts.reporter||V.by||'')+'"></label>'
+  +'<label class="f">Penanggung jawab tindak lanjut<input id="dmg_owner" placeholder="Nama teknisi / vendor" value="'+esc(opts.owner||'')+'"></label>'
+  +'</div>'
+  +'<label class="f">Foto bukti kerusakan (maks 6, otomatis dikompres)</label>'
+  +'<div id="dmgPhotosBox">'+dmgPhotoThumbs(V.dmgPhotos,false)+'</div>'
+  +'<div class="row" style="margin-top:8px">'
+  +'<label class="ghost filebtn filelabel">Foto dari kamera<input type="file" accept="image/*" capture="environment" onchange="addDmgPhotos(this,false)" aria-label="Foto kerusakan dari kamera"></label>'
+  +'<label class="ghost filebtn filelabel">Pilih dari galeri<input type="file" accept="image/*" multiple onchange="addDmgPhotos(this,false)" aria-label="Pilih foto kerusakan dari galeri"></label></div>'
+  +'<div id="dmgPreview" style="margin-top:12px"></div>'
+  +'<div class="merr" id="dmgErr"></div>'
+  +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Batal</button>'
+  +'<button class="primary" onclick="saveDamage()">Simpan laporan kerusakan</button></div>',true);
+ updDmgPreview();
+}
+function updDmgPreview(){
+ const u=unit(V.dmgCtx.unitId);if(!u)return;
+ const imp=document.getElementById('dmg_impact').value;
+ const sevEl=document.getElementById('dmg_severity');
+ const minSev=dmgMinSeverity(imp,sevEl.value);
+ const raised=minSev!==sevEl.value;
+ if(raised)sevEl.value=minSev;
+ const desc=document.getElementById('dmgSevDesc');
+ if(desc)desc.textContent=DMG_SEV[sevEl.value].desc+(raised?' Kelas dinaikkan otomatis mengikuti dampak.':'');
+ const p=dmgPreview(u,sevEl.value,imp,document.getElementById('dmg_occurred').value||today());
+ const box=document.getElementById('dmgPreview');if(!box)return;
+ box.innerHTML='<div class="alert'+(p.em>u.em?' red':'')+'" style="margin-top:0"><b>Pratinjau perubahan EM</b><br>'
+  +'EM sekarang <b>'+u.em+'</b> → EM setelah laporan <b>'+p.em+'</b>'
+  +' (Insiden '+u.insidenAktif+' → '+p.insiden+', poin kerusakan aktif +'+p.poin+')<br>'
+  +'Frekuensi IPM: '+esc(freqLabel(u.freq))+' → <b>'+esc(freqLabel(p.freq))+'</b>'
+  +(u.em<15&&p.em>=15?'<br><b>Alat akan masuk kelompok prioritas EM ≥ 15</b> (indikator mutu 90%).':'')
+  +(p.berulang?'<br><b>Rusak berulang:</b> ini kejadian ke-'+p.jumlah12+' dalam 12 bulan — poin Insiden menjadi +2'
+    +(p.jumlah12>=3?' dan perlu analisis akar masalah.':'.'):'')
+  +(imp==='tagout'||imp==='keselamatan'?'<br><b>Alat wajib tag-out</b> dan tidak boleh digunakan sampai diperbaiki serta diverifikasi, berapa pun nilai EM-nya.':'')
+  +'<br><span class="muted">Poin berlaku sejak laporan ini disimpan. Masa pengaruh '+DMG_SEV[sevEl.value].bulan
+  +' bulan dihitung sejak perbaikan terverifikasi; selama kerusakan terbuka poin tetap aktif.</span></div>';
+}
+function saveDamage(){
+ const ctx=V.dmgCtx,u=unit(ctx.unitId);if(!u)return;
+ const g=id=>document.getElementById(id).value.trim();
+ const err=document.getElementById('dmgErr');
+ const fail=m=>{if(err)err.textContent=m;toast(m,6000)};
+ if(!g('dmg_symptom'))return fail('Gejala/kerusakan wajib diisi.');
+ if(!g('dmg_reporter'))return fail('Nama pelapor wajib diisi.');
+ if(ctx.findingId){
+  const f=S.findings.find(x=>x.id===ctx.findingId);
+  if(f&&f.damageId)return fail('Temuan ini sudah tercatat sebagai kejadian kerusakan — tidak dihitung dua kali.');
+ }
+ const before=unit(ctx.unitId);
+ const ev=newDamageEvent(u,{occurredAt:g('dmg_occurred')||today(),reportedAt:today(),
+  source:g('dmg_source'),symptom:g('dmg_symptom'),impact:g('dmg_impact'),severity:g('dmg_severity'),
+  ticketNo:g('dmg_ticket'),targetDate:g('dmg_target'),reporter:g('dmg_reporter'),owner:g('dmg_owner'),
+  photos:V.dmgPhotos.slice(),linkedFindingId:ctx.findingId||'',linkedPpmId:ctx.ppmId||''});
+ if(ctx.findingId){const f=S.findings.find(x=>x.id===ctx.findingId);if(f)f.damageId=ev.id}
+ const h=recordEmChange(before,'Laporan kerusakan '+DMG_SEV[ev.severity].label+': '+ev.symptom,ev.id,ev.reporter);
+ if(!save())return;
+ closeModal();
+ const after=unit(ctx.unitId);
+ toast('Kerusakan tercatat untuk '+u.nama+'. EM '+before.em+' → '+after.em
+  +(h?' (Insiden '+h.incidentBefore+' → '+h.incidentAfter+', frekuensi '+freqLabel(after.freq)+').':'.')
+  +(after.dmg.tagout?' Alat berstatus TAG-OUT.':''),8000);
+ openUnit(ctx.unitId);
+}
+function dmgEventById(id){return dmgEvents().find(e=>e.id===id)}
+function openDamageStatus(evId){
+ const ev=dmgEventById(evId);if(!ev)return;
+ V.dmgCtx={unitId:ev.unitId,evId:evId};V.dmgPhotosAfter=[];
+ openModal('<h3>Perbarui status kerusakan</h3>'
+  +'<p class="muted"><b>'+esc(DMG_SEV[ev.severity].label)+'</b> · '+esc(ev.symptom)+'<br>Status sekarang: <b>'+esc(DMG_STATUS[ev.status])+'</b></p>'
+  +'<label class="f">Status baru<select id="dmg_status">'
+  +['dilaporkan','dikerjakan','menunggu'].map(k=>'<option value="'+k+'"'+(ev.status===k?' selected':'')+'>'+DMG_STATUS[k]+'</option>').join('')
+  +'</select><small>Untuk menutup kejadian gunakan tombol Selesai &amp; verifikasi.</small></label>'
+  +'<label class="f">Penanggung jawab<input id="dmg_owner2" value="'+esc(ev.owner||'')+'"></label>'
+  +'<label class="f">Target selesai<input type="date" id="dmg_target2" value="'+esc(ev.targetDate||'')+'"></label>'
+  +'<label class="f">Catatan perkembangan<textarea id="dmg_note2" placeholder="Contoh: menunggu sparepart dari vendor, estimasi datang…"></textarea></label>'
+  +'<label class="f">Diperbarui oleh<input id="dmg_by2" placeholder="Nama teknisi" value="'+esc(V.by||'')+'"></label>'
+  +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Batal</button>'
+  +'<button class="primary" onclick="saveDamageStatus()">Simpan status</button></div>',true);
+}
+function saveDamageStatus(){
+ const ev=dmgEventById(V.dmgCtx.evId);if(!ev)return;
+ const g=id=>document.getElementById(id).value.trim();
+ ev.status=g('dmg_status');ev.owner=g('dmg_owner2');ev.targetDate=g('dmg_target2');
+ if(g('dmg_note2'))ev.progressNote=(ev.progressNote?ev.progressNote+'\n':'')+today()+' ('+(g('dmg_by2')||'-')+'): '+g('dmg_note2');
+ ev.updatedAt=new Date().toISOString();
+ if(!save())return;
+ closeModal();toast('Status kerusakan diperbarui: '+DMG_STATUS[ev.status]+'.');render();
+}
+function openDamageClose(evId){
+ const ev=dmgEventById(evId);if(!ev)return;
+ V.dmgCtx={unitId:ev.unitId,evId:evId};V.dmgPhotosAfter=(ev.photosAfter||[]).slice();
+ const sev=DMG_SEV[ev.severity];
+ openModal('<h3>Selesai &amp; verifikasi perbaikan</h3>'
+  +'<p class="muted"><b>'+esc(sev.label)+'</b> · '+esc(ev.symptom)+'<br>Dilaporkan '+esc(fmtDateId(ev.reportedAt))
+  +' oleh '+esc(ev.reporter||'-')+'. Setelah terverifikasi, poin +'+sev.poin+' berlaku '+sev.bulan
+  +' bulan sejak tanggal verifikasi, lalu EM turun kembali bila tidak ada kerusakan baru.</p>'
+  +'<div class="formgrid">'
+  +'<label class="f full">Tindakan perbaikan<textarea id="dmg_action" placeholder="Apa yang diperbaiki/diganti/dikalibrasi ulang…">'+esc(ev.repairAction||'')+'</textarea></label>'
+  +'<label class="f">Komponen yang diganti<input id="dmg_parts" placeholder="Kosongkan bila tidak ada" value="'+esc(ev.replacedParts||'')+'"></label>'
+  +'<label class="f">Downtime (jam)<input type="number" min="0" step="0.5" id="dmg_downtime" placeholder="Contoh: 30" value="'+esc(ev.downtimeHours||'')+'"><small>Downtime &gt;24 jam menaikkan kelas menjadi Berat.</small></label>'
+  +'<label class="f">Tanggal selesai diperbaiki<input type="date" id="dmg_completed" value="'+today()+'"></label>'
+  +'<label class="f">Tanggal verifikasi<input type="date" id="dmg_verified" value="'+today()+'"></label>'
+  +'<label class="f full">Hasil uji fungsi / kalibrasi ulang<textarea id="dmg_test" placeholder="'
+  +((ev.severity==='berat'||ev.severity==='keselamatan')?'Wajib untuk kelas Berat/Keselamatan: hasil uji fungsi setelah perbaikan…':'Bila dilakukan, tulis hasilnya…')
+  +'">'+esc(ev.testResult||'')+'</textarea></label>'
+  +'<label class="f">Status akhir alat<select id="dmg_final">'
+  +['Laik','Laik dengan catatan','Tetap tag-out'].map(x=>'<option'+(ev.finalStatus===x?' selected':'')+'>'+x+'</option>').join('')
+  +'</select><small>Tetap tag-out: kejadian belum terverifikasi dan poin tetap aktif.</small></label>'
+  +'<label class="f">Pelaksana perbaikan<input id="dmg_repairby" placeholder="Nama teknisi/vendor" value="'+esc(ev.repairBy||ev.owner||V.by||'')+'"></label>'
+  +'<label class="f">Verifikator<input id="dmg_verifier" placeholder="Nama verifikator" value="'+esc(ev.verifier||'')+'"></label>'
+  +'</div>'
+  +'<label class="f">Foto bukti setelah perbaikan (maks 6)</label>'
+  +'<div id="dmgPhotosAfterBox">'+dmgPhotoThumbs(V.dmgPhotosAfter,true)+'</div>'
+  +'<div class="row" style="margin-top:8px">'
+  +'<label class="ghost filebtn filelabel">Foto dari kamera<input type="file" accept="image/*" capture="environment" onchange="addDmgPhotos(this,true)" aria-label="Foto setelah perbaikan dari kamera"></label>'
+  +'<label class="ghost filebtn filelabel">Pilih dari galeri<input type="file" accept="image/*" multiple onchange="addDmgPhotos(this,true)" aria-label="Pilih foto setelah perbaikan"></label></div>'
+  +'<div class="merr" id="dmgErr"></div>'
+  +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Batal</button>'
+  +'<button class="primary" onclick="saveDamageClose()">Simpan &amp; verifikasi</button></div>',true);
+}
+function saveDamageClose(){
+ const ev=dmgEventById(V.dmgCtx.evId);if(!ev)return;
+ const g=id=>document.getElementById(id).value.trim();
+ const err=document.getElementById('dmgErr');
+ const fail=m=>{if(err)err.textContent=m;toast(m,6500)};
+ if(!g('dmg_action'))return fail('Tindakan perbaikan wajib diisi.');
+ if(!g('dmg_completed'))return fail('Tanggal selesai diperbaiki wajib diisi.');
+ if(!g('dmg_repairby'))return fail('Nama pelaksana perbaikan wajib diisi.');
+ if(!g('dmg_verifier'))return fail('Nama verifikator wajib diisi — kejadian tidak bisa ditutup tanpa verifikasi.');
+ if((ev.severity==='berat'||ev.severity==='keselamatan')&&!g('dmg_test'))
+  return fail('Kelas Berat/Keselamatan wajib hasil uji fungsi/kalibrasi ulang sebelum ditutup.');
+ const before=unit(ev.unitId);
+ ev.repairAction=g('dmg_action');ev.replacedParts=g('dmg_parts');
+ ev.downtimeHours=g('dmg_downtime');ev.completedAt=g('dmg_completed');
+ ev.testResult=g('dmg_test');ev.finalStatus=g('dmg_final');
+ ev.repairBy=g('dmg_repairby');ev.verifier=g('dmg_verifier');
+ ev.photosAfter=V.dmgPhotosAfter.slice();
+ const dt=parseFloat(ev.downtimeHours);
+ if(isFinite(dt)&&dt>24&&(ev.severity==='ringan'||ev.severity==='sedang')){
+  ev.corrections=ev.corrections||[];
+  ev.corrections.push({from:ev.severity,to:'berat',reason:'Downtime '+dt+' jam (>24 jam)',by:ev.repairBy,at:today()});
+  ev.severity='berat';
+ }
+ if(ev.finalStatus==='Tetap tag-out'){
+  ev.status='selesai';ev.verifiedAt='';
+ }else{
+  ev.status='terverifikasi';ev.verifiedAt=g('dmg_verified')||ev.completedAt;
+  S.findings.forEach(f=>{
+   if(f.damageId===ev.id&&f.status==='terbuka'){
+    f.status='tertutup';f.closedDate=ev.verifiedAt;
+    f.closeNote='Perbaikan kerusakan terverifikasi: '+ev.repairAction;
+   }});
+ }
+ ev.updatedAt=new Date().toISOString();
+ recordEmChange(before,ev.status==='terverifikasi'
+  ?'Perbaikan kerusakan '+DMG_SEV[ev.severity].label+' terverifikasi ('+ev.finalStatus+')'
+  :'Perbaikan selesai tetapi alat tetap tag-out',ev.id,ev.verifier);
+ if(!save())return;
+ closeModal();
+ const after=unit(ev.unitId);
+ toast(ev.status==='terverifikasi'
+  ?'Perbaikan terverifikasi. Poin +'+DMG_SEV[ev.severity].poin+' berlaku s.d. '+fmtDateId(dmgExpiry(ev))
+   +'; EM aktif '+after.em+' (dasar '+after.emBase+').'
+  :'Tercatat selesai diperbaiki tetapi tetap TAG-OUT — poin kerusakan tetap aktif dan alat tidak boleh digunakan.',8500);
+ render();
+}
+function openDamageCorrect(evId){
+ const ev=dmgEventById(evId);if(!ev)return;
+ V.dmgCtx={unitId:ev.unitId,evId:evId};
+ openModal('<h3>Koreksi kelas kejadian</h3>'
+  +'<p class="muted">Kelas sekarang: <b>'+esc(DMG_SEV[ev.severity].label)+'</b> · '+esc(ev.symptom)
+  +'<br>Koreksi tercatat dengan alasan dan pengubahnya; EM dihitung ulang otomatis.</p>'
+  +'<label class="f">Kelas baru<select id="dmg_newsev">'
+  +Object.keys(DMG_SEV).map(k=>'<option value="'+k+'"'+(ev.severity===k?' selected':'')+'>'+DMG_SEV[k].label+' (+'+DMG_SEV[k].poin+' poin, '+DMG_SEV[k].bulan+' bulan)</option>').join('')
+  +'</select></label>'
+  +'<label class="f">Alasan koreksi<textarea id="dmg_corrreason" placeholder="Contoh: ternyata hanya kabel longgar, alat tetap bisa dipakai…"></textarea></label>'
+  +'<label class="f">Nama pengubah<input id="dmg_corrby" placeholder="Nama admin / Biomedis" value="'+esc(V.by||'')+'"></label>'
+  +'<div class="merr" id="dmgErr"></div>'
+  +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Batal</button>'
+  +'<button class="primary" onclick="saveDamageCorrect()">Simpan koreksi</button></div>',true);
+}
+function saveDamageCorrect(){
+ const ev=dmgEventById(V.dmgCtx.evId);if(!ev)return;
+ const g=id=>document.getElementById(id).value.trim();
+ const err=document.getElementById('dmgErr');
+ const fail=m=>{if(err)err.textContent=m;toast(m,6000)};
+ const newSev=dmgMinSeverity(ev.impact,g('dmg_newsev'));
+ if(newSev===ev.severity)return fail('Kelas baru sama dengan kelas sekarang'+(newSev!==g('dmg_newsev')?' (dampak kejadian mewajibkan kelas minimal '+DMG_SEV[newSev].label+')':'')+'.');
+ if(!g('dmg_corrreason'))return fail('Alasan koreksi wajib diisi.');
+ if(!g('dmg_corrby'))return fail('Nama pengubah wajib diisi.');
+ const before=unit(ev.unitId);
+ ev.corrections=ev.corrections||[];
+ ev.corrections.push({from:ev.severity,to:newSev,reason:g('dmg_corrreason'),by:g('dmg_corrby'),at:today()});
+ ev.severity=newSev;ev.updatedAt=new Date().toISOString();
+ const h=recordEmChange(before,'Koreksi kelas kerusakan menjadi '+DMG_SEV[newSev].label+': '+g('dmg_corrreason'),ev.id,g('dmg_corrby'));
+ if(!save())return;
+ closeModal();
+ const after=unit(ev.unitId);
+ toast('Kelas dikoreksi menjadi '+DMG_SEV[newSev].label+'. EM '+before.em+' → '+after.em+(h?'':' (tidak berubah)')+'.',7000);
+ render();
+}
+function cancelDamage(evId){
+ const ev=dmgEventById(evId);if(!ev)return;
+ askForm('Batalkan kejadian kerusakan (salah alat / salah catat)',
+  [{id:'reason',label:'Alasan pembatalan',textarea:true,required:true},
+   {id:'by',label:'Nama pembatal',required:true}],'Ya, batalkan kejadian',v=>{
+  const before=unit(ev.unitId);
+  ev.status='dibatalkan';ev.cancelReason=v.reason;ev.cancelledBy=v.by;ev.cancelledAt=today();
+  ev.updatedAt=new Date().toISOString();
+  recordEmChange(before,'Kejadian kerusakan dibatalkan: '+v.reason,ev.id,v.by);
+  save();toast('Kejadian dibatalkan dan tidak lagi dihitung ke EM. Catatannya tetap tersimpan sebagai arsip.',7000);render();
+ });
+}
+function reopenDamage(evId){
+ const ev=dmgEventById(evId);if(!ev)return;
+ askForm('Buka kembali kejadian kerusakan',
+  [{id:'reason',label:'Alasan dibuka kembali (kerusakan kambuh / verifikasi keliru)',textarea:true,required:true},
+   {id:'by',label:'Nama pembuka',required:true}],'Buka kembali',v=>{
+  const before=unit(ev.unitId);
+  ev.reopens=ev.reopens||[];
+  ev.reopens.push({reason:v.reason,by:v.by,at:today(),verifiedAtBefore:ev.verifiedAt});
+  ev.status='dikerjakan';ev.verifiedAt='';ev.finalStatus='';
+  ev.updatedAt=new Date().toISOString();
+  recordEmChange(before,'Kejadian kerusakan dibuka kembali: '+v.reason,ev.id,v.by);
+  save();toast('Kejadian dibuka kembali — poin tetap dihitung satu kali, masa pengaruh dihitung ulang dari verifikasi berikutnya.',7500);render();
+ });
+}
+function viewDamagePhoto(evId,after,i){
+ const ev=dmgEventById(evId);if(!ev)return;
+ const list=after?ev.photosAfter:ev.photos;
+ if(list&&list[i])viewPhotoModal(list[i],'Foto kerusakan '+(after?'setelah perbaikan ':'')+'('+(i+1)+' dari '+list.length+')');
+}
+// ---------- Tampilan kerusakan di detail alat, dashboard, laporan ----------
+function damageEventHtml(ev,u){
+ const sev=DMG_SEV[ev.severity]||DMG_SEV.ringan;
+ const open=dmgIsOpen(ev);
+ const exp=dmgExpiry(ev);
+ const photos=(ev.photos||[]).filter(ph=>cleanImgSrc(ph.src));
+ const photosAfter=(ev.photosAfter||[]).filter(ph=>cleanImgSrc(ph.src));
+ let h='<div class="alert '+(ev.status==='dibatalkan'?'':open&&(ev.severity==='berat'||ev.severity==='keselamatan')?'red':open?'':'green')+'">'
+  +'<b>'+esc(sev.label)+'</b> · '+esc(DMG_STATUS[ev.status]||ev.status)
+  +' · kejadian '+esc(fmtDateId(ev.occurredAt||ev.reportedAt))
+  +' · sumber '+esc(DMG_SOURCE[ev.source]||ev.source||'-')
+  +(ev.ticketNo?' · tiket '+esc(ev.ticketNo):'')+'<br>'
+  +'<b>Gejala:</b> '+esc(ev.symptom)+'<br>'
+  +'<b>Dampak:</b> '+esc(DMG_IMPACT[ev.impact]||ev.impact||'-')
+  +' · <b>Poin Insiden:</b> +'+sev.poin
+  +(ev.status==='dibatalkan'?' (tidak dihitung)':open?' (aktif selama kerusakan terbuka)':exp?' (berlaku s.d. '+esc(fmtDateId(exp))+')':'')
+  +'<br>Pelapor '+esc(ev.reporter||'-')+' · penanggung jawab '+esc(ev.owner||'-')
+  +(ev.targetDate?' · target '+esc(fmtDateId(ev.targetDate)):'');
+ if(ev.progressNote)h+='<br><b>Perkembangan:</b> '+esc(ev.progressNote).replace(/\n/g,'<br>');
+ if(ev.repairAction)h+='<br><b>Tindakan:</b> '+esc(ev.repairAction)
+  +(ev.replacedParts?' · komponen diganti: '+esc(ev.replacedParts):'')
+  +(ev.downtimeHours?' · downtime '+esc(ev.downtimeHours)+' jam':'');
+ if(ev.testResult)h+='<br><b>Uji fungsi/kalibrasi ulang:</b> '+esc(ev.testResult);
+ if(ev.completedAt)h+='<br>Selesai diperbaiki '+esc(fmtDateId(ev.completedAt))+' oleh '+esc(ev.repairBy||'-');
+ if(ev.verifiedAt)h+=' · terverifikasi '+esc(fmtDateId(ev.verifiedAt))+' oleh '+esc(ev.verifier||'-')
+  +' · status akhir <b>'+esc(ev.finalStatus||'-')+'</b>';
+ else if(ev.finalStatus)h+=' · status akhir <b>'+esc(ev.finalStatus)+'</b>';
+ if(ev.corrections&&ev.corrections.length)
+  h+='<br><b>Koreksi kelas:</b> '+ev.corrections.map(c=>esc((DMG_SEV[c.from]||{}).label||c.from)+' → '
+   +esc((DMG_SEV[c.to]||{}).label||c.to)+' ('+esc(fmtDateId(c.at))+', '+esc(c.by)+': '+esc(c.reason)+')').join('; ');
+ if(ev.reopens&&ev.reopens.length)
+  h+='<br><b>Dibuka kembali:</b> '+ev.reopens.map(r=>esc(fmtDateId(r.at))+' oleh '+esc(r.by)+': '+esc(r.reason)).join('; ');
+ if(ev.status==='dibatalkan')
+  h+='<br><b>Dibatalkan</b> '+esc(fmtDateId(ev.cancelledAt))+' oleh '+esc(ev.cancelledBy||'-')+': '+esc(ev.cancelReason||'');
+ if(photos.length)h+='<div class="histphotos">'+photos.map((ph,i)=>
+  '<img src="'+esc(cleanImgSrc(ph.src))+'" alt="Foto kerusakan '+(i+1)+'" onclick="viewDamagePhoto(\''+ev.id+'\',false,'+i+')">').join('')
+  +'</div><div class="muted">'+photos.length+' foto saat kerusakan — klik untuk memperbesar</div>';
+ if(photosAfter.length)h+='<div class="histphotos">'+photosAfter.map((ph,i)=>
+  '<img src="'+esc(cleanImgSrc(ph.src))+'" alt="Foto setelah perbaikan '+(i+1)+'" onclick="viewDamagePhoto(\''+ev.id+'\',true,'+i+')">').join('')
+  +'</div><div class="muted">'+photosAfter.length+' foto setelah perbaikan — klik untuk memperbesar</div>';
+ if(ev.status!=='dibatalkan'){
+  h+='<div class="invbtns">';
+  if(open)h+='<button class="ghost" onclick="openDamageStatus(\''+ev.id+'\')">Perbarui status</button>'
+   +'<button class="primary" onclick="openDamageClose(\''+ev.id+'\')">Selesai &amp; verifikasi</button>';
+  else h+='<button class="ghost" onclick="reopenDamage(\''+ev.id+'\')">Buka kembali</button>';
+  h+='<button class="ghost" onclick="openDamageCorrect(\''+ev.id+'\')">Koreksi kelas</button>'
+   +'<button class="danger" onclick="cancelDamage(\''+ev.id+'\')">Batalkan (salah catat)</button></div>';
+ }
+ return h+'</div>';
+}
+function damageDetailHtml(u){
+ const d=u.dmg;if(!d)return '';
+ const ex=extraIpm(u);
+ const hist=(S.emHistory||[]).filter(x=>x.unitId===u.id)
+  .sort((a,b)=>String(b.changedAt).localeCompare(String(a.changedAt)));
+ let h='<div class="sec">Kerusakan &amp; EM dinamis</div>';
+ h+='<div class="alert '+(d.tagout?'red':d.naik?'':'green')+'" style="margin-top:0">'
+  +'<b>EM aktif '+u.em+'</b> (EM dasar '+u.emBase+') · F '+u.F+' + R dasar '+u.R+' + M '+u.M
+  +' + Insiden aktif '+u.insidenAktif+' = <b>'+u.em+'</b>'
+  +' · Insiden awal '+u.insidenAwal+' + poin kerusakan aktif +'+d.poin+' (batas −2 s.d. +2)'
+  +'<br>Frekuensi IPM aktif: <b>'+esc(freqLabel(u.freq))+'</b>'
+  +(u.freq!==u.freqBase?' (dasar '+esc(freqLabel(u.freqBase))+')':'')
+  +(d.baruEm15?' · <b>masuk kelompok EM ≥ 15 karena kerusakan</b>':'')
+  +(d.berulang?'<br><b style="color:var(--red)">Rusak berulang: '+d.jumlah12+' kejadian dalam 12 bulan</b>'
+    +(d.akarMasalah?' — perlu analisis akar masalah (komponen, lingkungan pemakaian, cara operasi, suku cadang, kelayakan penggantian alat).'
+      :' — pantau penyebabnya agar tidak terulang.'):'')
+  +(d.tagout?'<br><b style="color:var(--red)">TAG-OUT: alat tidak boleh digunakan</b> sampai perbaikan terverifikasi, berapa pun nilai EM-nya.':'')
+  +(d.terbuka.length?'<br>'+d.terbuka.length+' kerusakan masih terbuka — poin tetap aktif sampai perbaikan terverifikasi.'
+    :d.sampai?'<br>Poin kerusakan berlaku s.d. <b>'+esc(fmtDateId(d.sampai))+'</b>; setelah itu EM kembali ke '+u.emBase
+      +' bila tidak ada kerusakan baru (jadwal siklus berjalan tidak dibatalkan).':'')
+  +(ex?(ex.tagout?'<br>'+esc(ex.reason)
+    :'<br><b>IPM tambahan:</b> paling lambat <b>'+esc(fmtDateId(ex.date))+'</b>. '+esc(ex.reason)
+     +(ex.last?' Dihitung dari IPM terakhir selesai '+esc(fmtDateId(ex.last))+'.':'')
+     +(ex.lewat?' Jadwal hasil hitung ulang sudah lewat, jadi batasnya 30 hari sejak EM berubah ('+esc(fmtDateId(ex.change))+').':'')):'')
+  +'</div>';
+ h+='<p><button class="danger" onclick="openDamageForm(\''+u.id+'\')">'+icon('alert')+' Lapor Kerusakan alat ini</button></p>';
+ if(d.events.length)
+  h+=d.events.slice().reverse().map(ev=>damageEventHtml(ev,u)).join('');
+ else
+  h+='<p class="muted">Belum ada riwayat kerusakan untuk unit ini. Bila alat rusak, tekan Lapor Kerusakan — poin Insiden dan EM aktif naik otomatis, Risiko dasar tetap.</p>';
+ if(hist.length){
+  h+='<div class="sec">Riwayat perubahan EM</div><div class="list">'
+   +hist.map(x=>'<div class="item"><div class="grow"><div class="t">EM '+x.emBefore+' → '+x.emAfter
+    +' · Insiden '+x.incidentBefore+' → '+x.incidentAfter
+    +' · frekuensi '+esc(x.freqBefore)+' → '+esc(x.freqAfter)+'</div>'
+    +'<div class="s">'+esc(fmtDateId(String(x.changedAt).slice(0,10)))
+    +(x.changedBy?' · oleh '+esc(x.changedBy):'')+'<br>'+esc(x.reason||'-')+'</div></div></div>').join('')
+   +'</div>';
+ }
+ return h;
+}
+function goDmgFilter(f){V.dmgFilter=f;V.limit=30;go('inventaris')}
+function dashDamageHtml(us){
+ const s=dmgSummary(us);
+ const top=s.berulang.slice(0,5);
+ const openTop=s.openSevere.slice(0,5);
+ let h='<div class="sec">Kerusakan &amp; EM dinamis <span class="muted">(kerusakan menaikkan komponen Insiden)</span></div>'
+  +'<div class="grid kpi">'
+  +'<button class="card remcard" onclick="goDmgFilter(\'naik\')"><div class="kicon">'+icon('activity')+'</div><div class="num">'+s.naik.length+'</div>'
+  +'<div class="lab">alat EM naik karena kerusakan<br>'+s.baru15.length+' baru masuk EM ≥ 15 karena kerusakan</div><div class="go">Lihat daftar →</div></button>'
+  +'<button class="card remcard" onclick="goDmgFilter(\'terbuka\')"><div class="kicon">'+icon('alert')+'</div><div class="num"'
+  +(s.openSevere.length?' style="color:var(--red)"':'')+'>'+s.open.length+'</div>'
+  +'<div class="lab">kerusakan terbuka<br>Ringan '+s.bySev.ringan+' · Sedang '+s.bySev.sedang+' · Berat '+s.bySev.berat+' · Keselamatan '+s.bySev.keselamatan+'</div><div class="go">Lihat daftar →</div></button>'
+  +'<button class="card remcard" onclick="goDmgFilter(\'berulang\')"><div class="kicon">'+icon('shield')+'</div><div class="num"'
+  +(s.berulang.length?' style="color:var(--red)"':'')+'>'+s.berulang.length+'</div>'
+  +'<div class="lab">alat rusak berulang<br>≥2 kejadian dalam 12 bulan · poin Insiden +2</div><div class="go">Lihat daftar →</div></button>'
+  +'<button class="card remcard" onclick="goDmgFilter(\'tagout\')"><div class="kicon">'+icon('alert')+'</div><div class="num"'
+  +(s.tagoutUnits.length?' style="color:var(--red)"':'')+'>'+s.tagoutUnits.length+'</div>'
+  +'<div class="lab">alat tag-out karena kerusakan<br>tidak boleh digunakan s.d. terverifikasi</div><div class="go">Lihat daftar →</div></button>'
+  +'</div>';
+ if(!s.open.length&&!s.naik.length)
+  h+='<div class="alert green">Belum ada kerusakan tercatat di browser ini, jadi EM semua alat masih sama dengan EM dasarnya. '
+   +'Bila ada alat rusak, buka Inventaris/scan QR alatnya lalu tekan <b>Lapor Kerusakan</b> — EM aktif, frekuensi IPM, dan prioritasnya naik otomatis.</div>';
+ if(openTop.length){
+  const byId={};us.forEach(u=>byId[u.id]=u);
+  h+='<p class="muted" style="margin-top:12px"><b>Kerusakan berat/keselamatan belum terverifikasi:</b></p><div class="list">'
+   +openTop.map(ev=>{const u=byId[ev.unitId];if(!u)return '';
+     return unitCard(u,'<br><b style="color:var(--red)">'+esc(DMG_SEV[ev.severity].label)+' · '+esc(DMG_STATUS[ev.status])+'</b> — '+esc(ev.symptom))}).join('')
+   +'</div>';
+ }
+ if(top.length)
+  h+='<p class="muted" style="margin-top:12px"><b>Rusak berulang terbanyak:</b></p><div class="list">'
+   +top.map(u=>unitCard(u)).join('')+'</div>';
+ if(s.extraDue.length)
+  h+='<div class="alert"><b>'+s.extraDue.length+' IPM tambahan</b> jatuh tempo ≤30 hari karena interval IPM lebih rapat akibat EM naik: '
+   +s.extraDue.slice(0,5).map(x=>esc(x.u.nama)+' ('+esc(x.u.ruangan)+', paling lambat '+esc(fmtDateId(x.ex.date))+')').join('; ')
+   +(s.extraDue.length>5?'; dan '+(s.extraDue.length-5)+' lainnya':'')+'.</div>';
+ return h;
+}
+function damageTableHtml(list,emptyText){
+ if(!list.length)return '<p class="small">'+esc(emptyText)+'</p>';
+ const byId={};units().forEach(u=>byId[u.id]=u);
+ return '<table><colgroup><col style="width:20%"><col style="width:27%"><col style="width:15%">'
+  +'<col style="width:13%"><col style="width:25%"></colgroup>'
+  +'<thead><tr><th>Alat / ruangan</th><th>Kejadian kerusakan</th><th>Dampak &amp; status</th>'
+  +'<th class="num">EM dasar → aktif</th><th>Perbaikan &amp; verifikasi</th></tr></thead><tbody>'
+  +list.map(ev=>{
+   const u=byId[ev.unitId];
+   const sev=DMG_SEV[ev.severity]||DMG_SEV.ringan;
+   const exp=dmgExpiry(ev);
+   return '<tr><td><b>'+esc(u?u.nama:'(alat terhapus)')+'</b><br><span class="small">'
+    +esc(u?u.ruangan:'')+' · Serial '+esc(ev.serialSnapshot||(u?u.serial:''))+'</span></td>'
+    +'<td><b>'+esc(sev.label)+'</b> · '+esc(fmtDateId(ev.occurredAt||ev.reportedAt))
+    +'<br>'+esc(ev.symptom)
+    +'<br><span class="small">Sumber: '+esc(DMG_SOURCE[ev.source]||ev.source||'-')
+    +(ev.ticketNo?' · tiket '+esc(ev.ticketNo):'')+' · pelapor '+esc(ev.reporter||'-')+'</span></td>'
+    +'<td>'+esc(DMG_IMPACT[ev.impact]||ev.impact||'-')
+    +'<br><span class="status '+(ev.status==='terverifikasi'?'st-ok':ev.status==='dibatalkan'?'':'st-bad')+'">'
+    +esc(DMG_STATUS[ev.status]||ev.status)+'</span>'
+    +(ev.owner?'<br><span class="small">PJ: '+esc(ev.owner)+'</span>':'')
+    +(ev.targetDate?'<br><span class="small">Target: '+esc(fmtDateId(ev.targetDate))+'</span>':'')+'</td>'
+    +'<td class="num">'+(u?('<b>'+u.emBase+' → '+u.em+'</b><br><span class="small">Insiden '+u.insidenAktif
+      +' · '+esc(u.freq)+(u.dmg.berulang?'<br>rusak berulang ×'+u.dmg.jumlah12:'')+'</span>'):'-')+'</td>'
+    +'<td>'+(ev.repairAction?esc(ev.repairAction):'<span class="small">Belum ada tindakan tercatat.</span>')
+    +(ev.replacedParts?'<br><span class="small">Komponen diganti: '+esc(ev.replacedParts)+'</span>':'')
+    +(ev.downtimeHours?'<br><span class="small">Downtime: '+esc(ev.downtimeHours)+' jam</span>':'')
+    +(ev.completedAt?'<br><span class="small">Selesai '+esc(fmtDateId(ev.completedAt))+' oleh '+esc(ev.repairBy||'-')+'</span>':'')
+    +(ev.verifiedAt?'<br><span class="small">Terverifikasi '+esc(fmtDateId(ev.verifiedAt))+' oleh '+esc(ev.verifier||'-')
+      +' · '+esc(ev.finalStatus||'')+' · poin +'+sev.poin+' s.d. '+esc(fmtDateId(exp))+'</span>'
+      :ev.finalStatus?'<br><span class="small">Status akhir: '+esc(ev.finalStatus)+'</span>':'')
+    +(ev.testResult?'<br><span class="small">Uji fungsi: '+esc(ev.testResult)+'</span>':'')
+    +'</td></tr>'}).join('')
+  +'</tbody><tfoot><tr><td colspan="5">Total '+list.length+' kejadian · terbuka '+list.filter(dmgIsOpen).length
+  +' · berat/keselamatan terbuka '+list.filter(e=>dmgIsOpen(e)&&(e.severity==='berat'||e.severity==='keselamatan')).length
+  +' · terverifikasi '+list.filter(e=>e.status==='terverifikasi').length
+  +' · dibatalkan '+list.filter(e=>e.status==='dibatalkan').length+'</td></tr></tfoot></table>';
+}
+function unitDamageDocHtml(u){
+ if(!u||!u.dmg||!u.dmg.events.length)return '';
+ const d=u.dmg;
+ const hist=(S.emHistory||[]).filter(x=>x.unitId===u.id)
+  .sort((a,b)=>String(a.changedAt).localeCompare(String(b.changedAt)));
+ let h='<p>EM dasar <b>'+u.emBase+'</b> (F '+u.F+' + R dasar '+u.R+' + M '+u.M+' + Insiden awal '+u.insidenAwal
+  +') · EM aktif <b>'+u.em+'</b> (Insiden aktif '+u.insidenAktif+', poin kerusakan +'+d.poin+')'
+  +' · frekuensi IPM aktif <b>'+esc(freqLabel(u.freq))+'</b>'
+  +(d.sampai?' · poin berlaku s.d. '+esc(fmtDateId(d.sampai)):'')
+  +(d.terbuka.length?' · '+d.terbuka.length+' kerusakan masih terbuka':'')+'.</p>'
+  +damageTableHtml(d.events.slice().reverse(),'');
+ if(d.berulang)
+  h+='<div class="warnbox"><b>Rekomendasi — rusak berulang ('+d.jumlah12+' kejadian dalam 12 bulan):</b> '
+   +'lakukan analisis akar masalah (komponen, lingkungan pemakaian, cara operasi, ketersediaan suku cadang) '
+   +'dan evaluasi kelayakan penggantian alat. Interval IPM dipertahankan lebih rapat selama poin Insiden aktif.</div>';
+ if(hist.length)
+  h+='<p><b>Riwayat perubahan EM:</b></p><ul>'
+   +hist.map(x=>'<li>'+esc(fmtDateId(String(x.changedAt).slice(0,10)))+' — EM '+x.emBefore+' → '+x.emAfter
+    +' (Insiden '+x.incidentBefore+' → '+x.incidentAfter+', frekuensi '+esc(x.freqBefore)+' → '+esc(x.freqAfter)+')'
+    +(x.changedBy?' oleh '+esc(x.changedBy):'')+': '+esc(x.reason||'-')+'</li>').join('')+'</ul>';
+ return h;
+}
 // Item: [kelompok, nama, metode, kriteria lulus, kritis(1/0), satuan pengukuran (opsional)]
 const UNIVERSAL=[
 ['Dokumentasi','Identitas & label aset/serial sesuai data','Bandingkan label fisik dengan data inventaris','Nama, serial, ruangan cocok',1],
@@ -964,8 +1690,9 @@ function ensureTemplates(){if(!S.templates){S.templates={universal:tplItems('uni
 function checklistFor(u){ensureTemplates();const f=famOf(u.nama);let items=S.templates.universal.filter(i=>i.active).map(i=>Object.assign({fam:'universal'},i));
  if(f)items=items.concat(S.templates[f.id].filter(i=>i.active).map(i=>Object.assign({fam:f.id},i)));return{fam:f,items}}
 
-function badge(u){return '<span class="badge b'+(u.freq==='-'?'N':u.freq)+'">EM '+u.em+' · '+esc(u.freq)+'</span>'}
-function unitCard(u,extra,onclick){return '<button class="item" onclick="'+(onclick||("openUnit('"+u.id+"')"))+'"><div><div class="t">'+esc(u.nama)+'</div><div class="s">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: '+esc(u.serial)+(extra||'')+'</div></div>'+badge(u)+'</button>'}
+function badge(u){return '<span class="badge b'+(u.freq==='-'?'N':u.freq)+'">EM '+u.em+' · '+esc(u.freq)
+ +(u.dmg&&u.dmg.naik?' ↑ dari '+u.emBase:'')+'</span>'}
+function unitCard(u,extra,onclick){return '<button class="item" onclick="'+(onclick||("openUnit('"+u.id+"')"))+'"><div><div class="t">'+esc(u.nama)+'</div><div class="s">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: '+esc(u.serial)+dmgLine(u)+(extra||'')+'</div></div>'+badge(u)+'</button>'}
 function dash(){
  const us=units(),plan=MS.map((_,i)=>tasks(i+1).filter(t=>t.type==='IPM').length),kal=MS.map((_,i)=>tasks(i+1).filter(t=>t.type==='K').length);
  const max=Math.max.apply(null,plan),doneAll=Object.keys(S.comp).length;
@@ -1015,6 +1742,7 @@ function dash(){
  +kpi('clip',ppmDone+'/'+ppmMonth.length,'IPM/PPM '+MN[CURM-1]+' selesai<br><button class="chip" style="margin-top:6px" onclick="go(\'ppm\')">Buka daftar kerja PPM</button>',kprog(ppmMonth.length?ppmDone/ppmMonth.length*100:0))
  +kpi('alert','<span style="color:'+(crit.length?'var(--red)':'inherit')+'">'+openFind.length+'</span>','temuan terbuka<br>'+crit.length+' kritis',kprog(openFind.length?crit.length/openFind.length*100:0,crit.length?'bad':''))
  +'</div>'
+ +dashDamageHtml(us)
  +'<div class="sec">Beban IPM per bulan <span class="muted">(klik batang untuk jadwal bulan itu)</span></div>'
  +'<div class="chartcard"><div class="bars">'+plan.map((v,i)=>'<button class="bar'+(v===max?' hot':kal[i]>=100?' kal':'')+(i+1===CURM?' cur':'')+'" title="'+MN[i]+' 2026: '+v+' IPM, '+kal[i]+' kalibrasi — klik untuk jadwal bulan ini" aria-label="Jadwal '+MN[i]+' 2026: '+v+' IPM, '+kal[i]+' kalibrasi" style="height:'+Math.max(9,v/max*100)+'%;animation-delay:'+(i*45)+'ms" onclick="V.month='+(i+1)+';go(\'jadwal\')"><span>'+v+'</span></button>').join('')+'</div>'
  +'<div class="months">'+MS.map((m,i)=>'<span'+(i+1===CURM?' class="cur"':'')+'>'+m+'</span>').join('')+'</div>'
@@ -1025,12 +1753,14 @@ function dash(){
  +'<div class="sec">Ruangan dengan alat terbanyak</div><div class="row">'+top.map(x=>'<button class="chip" onclick="pickRoom('+rooms().indexOf(x[0])+')">'+esc(x[0])+' · '+x[1]+'</button>').join('')+'</div>'
  +'<div class="sec">Perlu ditinjau</div>'
  +'<div class="alert"><b>September sangat menumpuk:</b> '+plan[8]+' IPM + '+kal[8]+' kalibrasi dalam satu bulan.</div>'
- +'<div class="alert"><b>'+us.filter(u=>!u.kal).length+' unit</b> belum punya bulan kalibrasi, dan data insiden awal masih kosong sehingga nilai insiden seluruh alat = 0.</div>'
+ +'<div class="alert"><b>'+us.filter(u=>!u.kal).length+' unit</b> belum punya bulan kalibrasi. Nilai Insiden awal seluruh alat = 0; kerusakan yang dilaporkan lewat <b>Lapor Kerusakan</b> kini menaikkan Insiden aktif dan EM alat terkait.</div>'
  +'<div class="alert"><b>Puncak IPM:</b> '+max+' kegiatan dalam satu bulan.</div>'
  +(crit.length?'<div class="alert red"><b>'+crit.length+' temuan KRITIS terbuka</b> — alat terkait wajib tag-out sampai temuan ditutup. <button class="chip" onclick="go(\'temuan\')">Lihat temuan</button></div>':'');
 }
 function pickRoom(i){V.room=rooms()[i]||'semua';V.limit=30;go('inventaris')}
-function filteredUnits(){const q=V.q.toLowerCase();const out=units().filter(u=>(!q||(u.serial+' '+u.nama+' '+u.merk+' '+u.ruangan).toLowerCase().includes(q))&&(V.room==='semua'||u.ruangan===V.room)&&(V.freq==='semua'||u.freq===V.freq));
+function filteredUnits(){const q=V.q.toLowerCase();const out=units().filter(u=>(!q||(u.serial+' '+u.nama+' '+u.merk+' '+u.ruangan).toLowerCase().includes(q))&&(V.room==='semua'||u.ruangan===V.room)&&(V.freq==='semua'||u.freq===V.freq)
+ &&(V.dmgFilter==='semua'||(V.dmgFilter==='naik'&&u.dmg.naik)||(V.dmgFilter==='berulang'&&u.dmg.berulang)
+  ||(V.dmgFilter==='terbuka'&&u.dmg.terbuka.length)||(V.dmgFilter==='tagout'&&u.dmg.tagout)||(V.dmgFilter==='baru15'&&u.dmg.baruEm15)));
  if(V.sort==='nama')out.sort((a,b)=>a.nama.localeCompare(b.nama)||a.ruangan.localeCompare(b.ruangan));
  else if(V.sort==='em')out.sort((a,b)=>(b.em-a.em)||a.nama.localeCompare(b.nama));
  else if(V.sort==='ruangan')out.sort((a,b)=>a.ruangan.localeCompare(b.ruangan)||a.nama.localeCompare(b.nama));
@@ -1056,9 +1786,14 @@ function inventaris(){
  +'<select onchange="V.sort=this.value;V.limit=30;render()" aria-label="Urutkan unit">'
  +[['bawaan','Urutan data awal'],['nama','Nama A–Z'],['em','EM tertinggi'],['ruangan','Ruangan A–Z'],['jadwal','Jadwal IPM terdekat']].map(x=>'<option value="'+x[0]+'" '+(V.sort===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>'
  +'<button class="ghost" onclick="go(\'qrlabel\')">'+icon('qr')+' Cetak Stiker QR</button></div>'
+ +(()=>{const ds=dmgSummary();const chip=(k,label,n)=>'<button class="chip '+(V.dmgFilter===k?'on':'')+'" onclick="V.dmgFilter=\''+k+'\';V.limit=30;render()">'+label+(n!=null?' ('+n+')':'')+'</button>';
+   return '<div class="row" style="margin-top:10px"><span class="muted"><b>Kerusakan &amp; EM dinamis:</b></span>'
+   +chip('semua','Semua alat')+chip('naik','EM naik karena kerusakan',ds.naik.length)
+   +chip('berulang','Rusak berulang',ds.berulang.length)+chip('terbuka','Kerusakan terbuka',ds.terbukaUnits.length)
+   +chip('tagout','Tag-out',ds.tagoutUnits.length)+chip('baru15','Baru masuk EM ≥ 15',ds.baru15.length)+'</div>'})()
  +'<p class="muted">Menampilkan '+Math.min(V.limit,idx.length)+' dari <b>'+idx.length+' unit</b>. Klik unit untuk rincian EM, jadwal, riwayat PPM/kalibrasi/temuan.</p>'
  +(idx.length?'<div class="list">'+idx.slice(0,V.limit).map(u=>invCard(u)).join('')+'</div>'
-  :'<div class="alert">Tidak ada unit yang cocok dengan pencarian/filter. Coba kata kunci lain, atau pilih Semua ruangan dan Semua frekuensi. Alatnya memang belum terdaftar? <button class="chip" onclick="go(\'tambah\')">＋ Tambah Alat</button></div>')
+  :'<div class="alert">Tidak ada unit yang cocok dengan pencarian/filter. Coba kata kunci lain, pilih Semua ruangan dan Semua frekuensi, atau filter Kerusakan &amp; EM dinamis: Semua alat. Alatnya memang belum terdaftar? <button class="chip" onclick="go(\'tambah\')">＋ Tambah Alat</button></div>')
  +(idx.length>V.limit?'<p style="text-align:center"><button class="primary" onclick="V.limit+=30;render()">Tampilkan 30 lagi</button></p>':'')
  +(V.sel?unitDetail(unit(V.sel)):'');
 }
@@ -1068,10 +1803,11 @@ const KATM=['Minimal','Di bawah rata-rata','Rata-rata','Di atas rata-rata','Perl
 const KATI=[[-2,'-2 — insiden jauh di bawah rata-rata'],[-1,'-1 — insiden di bawah rata-rata'],[0,'0 — rata-rata / belum ada data insiden'],[1,'1 — insiden di atas rata-rata'],[2,'2 — insiden sering / berulang']];
 function isAddedUnit(u){return S.added.some(x=>x.id===u.id)}
 function invCard(u){
- return '<div class="item" onclick="openUnit(\''+u.id+'\')" style="cursor:pointer"><div class="grow"><div class="t">'+esc(u.nama)+(isAddedUnit(u)?' <span class="badge bAdded" style="margin:0">Alat tambahan</span>':'')+'</div>'
- +'<div class="s">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: '+esc(u.serial)+' · IPM terdekat: '+nextIpmText(u)+' · Kalibrasi: '+kalText(u)+(u.catatan?'<br>Catatan: '+esc(u.catatan):'')+'</div>'
+ return '<div class="item" onclick="openUnit(\''+u.id+'\')" style="cursor:pointer"><div class="grow"><div class="t">'+esc(u.nama)+(isAddedUnit(u)?' <span class="badge bAdded" style="margin:0">Alat tambahan</span>':'')+dmgBadges(u)+'</div>'
+ +'<div class="s">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: '+esc(u.serial)+' · IPM terdekat: '+nextIpmText(u)+' · Kalibrasi: '+kalText(u)+dmgLine(u)+(u.catatan?'<br>Catatan: '+esc(u.catatan):'')+'</div>'
  +'<div class="invbtns"><button class="ghost" onclick="event.stopPropagation();openUnit(\''+u.id+'\')">Detail</button>'
  +'<button class="ghost" onclick="event.stopPropagation();editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button>'
+ +'<button class="danger" onclick="event.stopPropagation();openDamageForm(\''+u.id+'\')">'+icon('alert')+' Lapor Kerusakan</button>'
  +'<button class="ghost" onclick="event.stopPropagation();printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak QR</button>'
  +'<button class="danger" onclick="event.stopPropagation();delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button></div></div>'+badge(u)+'</div>';
 }
@@ -1083,7 +1819,7 @@ function katOptions(list,curLabel,curVal){
 }
 function tambahView(){
  const ed=V.editId?unit(V.editId):null;
- const u=ed||{serial:'',nama:'',merk:'',ruangan:'',katF:'',F:6,katR:'',R:3,katM:'',M:3,insiden:0,start:CURM,kal:'',catatan:''};
+ const u=ed?Object.assign({},ed,{insiden:ed.insidenAwal}):{serial:'',nama:'',merk:'',ruangan:'',katF:'',F:6,katR:'',R:3,katM:'',M:3,insiden:0,start:CURM,kal:'',catatan:''};
  const jenis=[...new Set(units().map(x=>x.nama))].sort((a,b)=>a.localeCompare(b));
  const em=+u.F+ +u.R+ +u.M+ +u.insiden,d=derive(em);
  const months=ipmMonths({interval:d.interval,start:+u.start||CURM});
@@ -1103,7 +1839,7 @@ function tambahView(){
   +'<label class="f">Kategori Fungsi (F)<small>Seberapa vital fungsi alat bagi pasien.</small><select id="f_F" onchange="updEm()">'+katOptions(KATF,u.katF,+u.F)+'</select></label>'
   +'<label class="f">Kategori Risiko (R)<small>Risiko bila alat gagal berfungsi.</small><select id="f_R" onchange="updEm()">'+katOptions(KATR,u.katR,+u.R)+'</select></label>'
   +'<label class="f">Kategori Pemeliharaan (M)<small>Kebutuhan pemeliharaan alat.</small><select id="f_M" onchange="updEm()">'+katOptions(KATM,u.katM,+u.M)+'</select></label>'
-  +'<label class="f">Kategori Insiden<small>Riwayat insiden terkait alat sejenis.</small><select id="f_ins" onchange="updEm()">'+KATI.map(x=>'<option value="'+x[0]+'" '+(+u.insiden===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>'
+  +'<label class="f">Kategori Insiden awal<small>Riwayat insiden terkait alat sejenis (nilai dasar). Kerusakan alat ini dicatat lewat Lapor Kerusakan dan menaikkan Insiden aktif secara terpisah.</small><select id="f_ins" onchange="updEm()">'+KATI.map(x=>'<option value="'+x[0]+'" '+(+u.insiden===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>'
   +'<label class="f">Bulan mulai IPM<small>Bulan jadwal IPM pertama; bulan berikutnya mengikuti frekuensi EM.</small><select id="f_start" onchange="updEm()">'+MN.map((m,i)=>'<option value="'+(i+1)+'" '+(+u.start===i+1?'selected':'')+'>'+m+' 2026</option>').join('')+'</select></label>'
   +'<label class="f">Bulan kalibrasi<small>Boleh kosong bila belum terjadwal.</small><select id="f_kal" onchange="updEm()"><option value="">— Belum terjadwal —</option>'+MN.map((m,i)=>'<option value="'+(i+1)+'" '+(+u.kal===i+1?'selected':'')+'>'+m+' 2026</option>').join('')+'</select></label>'
   +'<label class="f full">Catatan<small>Opsional: lokasi persis, tahun pengadaan, kondisi, atau keterangan lain.</small><textarea id="f_catatan" placeholder="Contoh: Unit baru pengadaan 2026, di samping bed 3">'+esc(u.catatan||'')+'</textarea></label>'
@@ -1152,7 +1888,10 @@ function updEm(){
  const months=ipmMonths({interval:d.interval,start:start});
  const n=document.getElementById('emNum');if(n)n.textContent=em;
  const e=document.getElementById('emPreview');
- if(e)e.innerHTML='EM = F '+F.val+' + R '+R.val+' + M '+M.val+' + Insiden '+ins+' = <b>'+em+'</b> → frekuensi <b>'+freqLabel(d.freq)+'</b>'+(d.interval?' (interval '+d.interval+' bulan)':'');
+ const poinAktif=ed?ed.poinKerusakan:0;
+ const emAktif=F.val+R.val+M.val+Math.max(-2,Math.min(2,ins+poinAktif));
+ if(e)e.innerHTML='EM dasar = F '+F.val+' + R '+R.val+' + M '+M.val+' + Insiden awal '+ins+' = <b>'+em+'</b> → frekuensi dasar <b>'+freqLabel(d.freq)+'</b>'+(d.interval?' (interval '+d.interval+' bulan)':'')
+  +(poinAktif?' · dengan poin kerusakan aktif +'+poinAktif+', EM aktif saat ini <b>'+emAktif+'</b>':'');
  const mm=document.getElementById('emMonths');
  if(mm)mm.innerHTML=MS.map((m,i)=>'<span class="mchip '+(months.includes(i+1)?'on':'')+' '+(kal===i+1?'k':'')+'">'+m+(months.includes(i+1)?' IPM':'')+(kal===i+1?' K':'')+'</span>').join('');
 }
@@ -1191,8 +1930,8 @@ function delUnit(id){
  const u=unit(id);if(!u)return;
  const nComp=Object.keys(S.comp).filter(k=>k.split('|')[0]===id).length;
  const nPpm=S.ppm.filter(x=>x.unitId===id).length,nFind=S.findings.filter(x=>x.unitId===id).length,
-       nCal=S.cals.filter(x=>x.unitId===id).length;
- const hist=(nComp||nPpm||nFind||nCal)?' Riwayat terkait di browser ini ikut terhapus: '+nComp+' realisasi, '+nPpm+' formulir PPM, '+nFind+' temuan, '+nCal+' catatan kalibrasi.':' Alat ini belum punya riwayat realisasi/PPM/temuan di browser ini.';
+       nCal=S.cals.filter(x=>x.unitId===id).length,nDmg=dmgEvents().filter(x=>x.unitId===id).length;
+ const hist=(nComp||nPpm||nFind||nCal||nDmg)?' Riwayat terkait di browser ini ikut terhapus: '+nComp+' realisasi, '+nPpm+' formulir PPM, '+nFind+' temuan, '+nCal+' catatan kalibrasi, '+nDmg+' kejadian kerusakan beserta riwayat perubahan EM.':' Alat ini belum punya riwayat realisasi/PPM/temuan di browser ini.';
  askConfirm('Hapus alat ini? '+u.nama+' — serial '+u.serial+', ruangan '+u.ruangan+', EM '+u.em+(isAddedUnit(u)?' (alat tambahan)':' (alat bawaan data awal)')+'. Alat akan hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di browser ini.'+hist+' Saran: ekspor backup JSON dulu di menu Data sebelum menghapus.','Lanjut hapus',()=>{
   askConfirm('Yakin hapus permanen di browser ini? '+u.nama+' (serial '+u.serial+', '+u.ruangan+') akan dihapus beserta riwayat terkaitnya. Setelah terhapus masih ada tombol Urungkan sesaat, dan alatnya bisa dipulihkan dari menu ＋ Tambah Alat (riwayat tidak kembali).','Ya, hapus alat',()=>doDeleteUnit(id),true);
  },true);
@@ -1200,17 +1939,19 @@ function delUnit(id){
 function doDeleteUnit(id){
  const u=unit(id);if(!u)return;
  const ai=S.added.findIndex(x=>x.id===id),wasAdded=ai>=0;
- const snap={unit:Object.assign({},u),wasAdded:wasAdded,edit:S.edits[id]?Object.assign({},S.edits[id]):null,
+ const snap={unit:baseUnitCopy(u),wasAdded:wasAdded,edit:S.edits[id]?Object.assign({},S.edits[id]):null,
   comp:{},assign:{},drafts:{},
-  ppm:S.ppm.filter(x=>x.unitId===id),findings:S.findings.filter(x=>x.unitId===id),cals:S.cals.filter(x=>x.unitId===id)};
+  ppm:S.ppm.filter(x=>x.unitId===id),findings:S.findings.filter(x=>x.unitId===id),cals:S.cals.filter(x=>x.unitId===id),
+  damageEvents:dmgEvents().filter(x=>x.unitId===id),emHistory:(S.emHistory||[]).filter(x=>x.unitId===id)};
  Object.keys(S.comp).forEach(k=>{if(k.split('|')[0]===id){snap.comp[k]=S.comp[k];delete S.comp[k]}});
  Object.keys(S.assign).forEach(k=>{if(k.split('|')[0]===id){snap.assign[k]=S.assign[k];delete S.assign[k]}});
  Object.keys(S.drafts).forEach(k=>{if(k.split('|')[0]===id){snap.drafts[k]=S.drafts[k];delete S.drafts[k]}});
  S.ppm=S.ppm.filter(x=>x.unitId!==id);S.findings=S.findings.filter(x=>x.unitId!==id);S.cals=S.cals.filter(x=>x.unitId!==id);
+ S.damageEvents=dmgEvents().filter(x=>x.unitId!==id);S.emHistory=(S.emHistory||[]).filter(x=>x.unitId!==id);
  if(wasAdded)S.added.splice(ai,1);
  if(S.edits[id])delete S.edits[id];
  if(!S.deleted.includes(id))S.deleted.push(id);
- S.deletedUnits[id]=Object.assign({},u,{_added:wasAdded});
+ S.deletedUnits[id]=Object.assign(baseUnitCopy(u),{_added:wasAdded});
  delete V.qrSel[id];
  if(V.sel===id)V.sel='';if(V.lastAddedId===id)V.lastAddedId='';
  V.undoDel=snap;
@@ -1227,6 +1968,8 @@ function undoDelete(){
  s.ppm.forEach(x=>{if(!S.ppm.some(y=>y.id===x.id))S.ppm.push(x)});
  s.findings.forEach(x=>{if(!S.findings.some(y=>y.id===x.id))S.findings.push(x)});
  s.cals.forEach(x=>{if(!S.cals.some(y=>y.id===x.id))S.cals.push(x)});
+ (s.damageEvents||[]).forEach(x=>{if(!dmgEvents().some(y=>y.id===x.id))S.damageEvents.push(x)});
+ (s.emHistory||[]).forEach(x=>{if(!(S.emHistory||[]).some(y=>y.id===x.id))S.emHistory.push(x)});
  V.undoDel=null;V.sel=id;V.q=(s.unit.serial&&s.unit.serial!=='-')?s.unit.serial:s.unit.nama;V.room='semua';V.freq='semua';
  if(!save())return;
  toast('Penghapusan dibatalkan — '+s.unit.nama+' (serial '+s.unit.serial+') kembali ke daftar beserta riwayatnya.',6000);
@@ -1246,13 +1989,16 @@ function unitDetail(u){
  if(!u)return'';const im=ipmMonths(u),fam=famOf(u.nama);
  const ppms=S.ppm.filter(p=>p.unitId===u.id),cals=S.cals.filter(c=>c.unitId===u.id),finds=S.findings.filter(f=>f.unitId===u.id);
  return '<div class="detail" id="unitDetail"><div class="row"><div class="grow"><b style="font-size:17px">'+esc(u.nama)+'</b><div class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+' · Serial '+esc(u.serial)+'<br>Keluarga checklist: <b>'+(fam?esc(fam.name):'belum terpetakan')+'</b></div></div>'
- +'<button class="primary" onclick="editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button><button class="ghost" onclick="printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak stiker QR</button><button class="ghost" onclick="downloadLabelPng(\''+u.id+'\')">Unduh PNG label</button><button class="danger" onclick="delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button><button class="chip" onclick="V.sel=\'\';render()">Tutup</button></div>'
+ +'<button class="danger" onclick="openDamageForm(\''+u.id+'\')">'+icon('alert')+' Lapor Kerusakan</button><button class="primary" onclick="editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button><button class="ghost" onclick="printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak stiker QR</button><button class="ghost" onclick="downloadLabelPng(\''+u.id+'\')">Unduh PNG label</button><button class="danger" onclick="delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button><button class="chip" onclick="V.sel=\'\';render()">Tutup</button></div>'
  +(isAddedUnit(u)?'<p style="margin:10px 0 0"><span class="badge bAdded" style="margin:0">Alat tambahan</span> <span class="muted">ditambahkan lewat menu ＋ Tambah Alat di browser ini</span></p>':'')
  +(u.catatan?'<div class="alert green"><b>Catatan:</b> '+esc(u.catatan)+'</div>':'')
- +'<div class="grid" style="margin-top:12px">'+[['Fungsi',u.F],['Risiko',u.R],['Pemeliharaan',u.M],['Insiden',u.insiden],['Nilai EM',u.em]].map(x=>'<div class="card"><div class="num">'+x[1]+'</div><div class="lab">'+x[0]+'</div></div>').join('')+'</div>'
- +'<p class="muted"><b>'+freqLabel(u.freq)+'</b> · EM = '+u.F+' + '+u.R+' + '+u.M+' + '+u.insiden+' = <b>'+u.em+'</b><br>'+esc(u.katF)+' · '+esc(u.katR)+' · '+esc(u.katM)+'</p>'
+ +'<div class="grid" style="margin-top:12px">'+[['Fungsi',u.F],['Risiko dasar',u.R],['Pemeliharaan',u.M],['Insiden aktif',u.insidenAktif],['EM dasar',u.emBase],['EM aktif',u.em]].map(x=>'<div class="card"><div class="num">'+x[1]+'</div><div class="lab">'+x[0]+'</div></div>').join('')+'</div>'
+ +'<p class="muted"><b>'+freqLabel(u.freq)+'</b> · EM aktif = '+u.F+' + '+u.R+' + '+u.M+' + Insiden aktif '+u.insidenAktif+' = <b>'+u.em+'</b>'
+ +(u.dmg.naik?' (EM dasar '+u.emBase+', naik +'+(u.em-u.emBase)+' karena kerusakan)':' (sama dengan EM dasar '+u.emBase+')')
+ +'<br>'+esc(u.katF)+' · '+esc(u.katR)+' · '+esc(u.katM)+'</p>'+dmgBadges(u)
  +'<div>'+MS.map((m,i)=>'<span class="mchip '+(im.includes(i+1)?'on':'')+' '+(+u.kal===i+1?'k':'')+'">'+m+(im.includes(i+1)?' IPM':'')+(+u.kal===i+1?' K':'')+'</span>').join('')+'</div>'
  +(!u.kal?'<div class="alert">Unit ini belum punya bulan kalibrasi.</div>':'')
+ +damageDetailHtml(u)
  +'<div class="sec">Riwayat unit</div>'
  +(ppms.length?ppms.map(p=>'<div class="alert '+(p.status.indexOf('Tidak')===0?'red':'green')+'"><b>PPM '+esc(p.date)+'</b> · '+esc(p.status)+' · pelaksana '+esc(p.by)+' · verifikator '+esc(p.verifier||'-')+' · PPM berikut '+esc(p.nextDate||'-')+' <button class="chip" onclick="printPpm(\''+p.id+'\')">Cetak hasil</button>'+((p.photos&&p.photos.length)?'<div class="histphotos">'+p.photos.map((ph,i)=>'<img src="'+esc(cleanImgSrc(ph.src))+'" alt="Foto bukti PPM '+(i+1)+'" onclick="viewHistPhoto(\''+p.id+'\','+i+')">').join('')+'</div><div class="muted">'+p.photos.length+' foto bukti — klik foto untuk memperbesar</div>':'')+'</div>').join(''):'<p class="muted">Belum ada riwayat PPM.</p>')
  +(cals.length?cals.map(c=>'<div class="alert"><b>Kalibrasi '+esc(c.date)+'</b> · '+esc(c.vendor)+' · sertifikat '+esc(c.cert||'-')+' · hasil '+esc(c.result)+' · berikut '+esc(c.next||'-')+'</div>').join(''):'')
@@ -1266,7 +2012,20 @@ function unitDetail(u){
  +'<p><button class="primary" onclick="addCal(\''+u.id+'\')">Simpan kalibrasi</button></p></div>';
 }
 function addCal(id){const g=x=>document.getElementById(x).value.trim();if(!g('cal_vendor')){toast('Vendor/pelaksana wajib diisi.');return}
- S.cals.push({id:'c'+Date.now(),unitId:id,date:g('cal_date'),vendor:g('cal_vendor'),cert:g('cal_cert'),result:g('cal_result'),next:g('cal_next')});save();render()}
+ const u=unit(id),before=unit(id);
+ const cal={id:'c'+Date.now(),unitId:id,date:g('cal_date'),vendor:g('cal_vendor'),cert:g('cal_cert'),result:g('cal_result'),next:g('cal_next')};
+ S.cals.push(cal);
+ let ev=null;
+ if(cal.result==='Tidak laik'&&u){
+  ev=newDamageEvent(u,{occurredAt:cal.date||today(),reportedAt:today(),source:'kalibrasi',
+   symptom:'Hasil kalibrasi/uji fungsi Tidak laik oleh '+cal.vendor+(cal.cert?' (sertifikat '+cal.cert+')':''),
+   impact:'tagout',severity:'berat',reporter:cal.vendor,owner:cal.vendor});
+  ev.calId=cal.id;
+  recordEmChange(before,'Kalibrasi/uji fungsi tidak laik — kerusakan Berat, alat tag-out',ev.id,cal.vendor);
+ }
+ save();
+ if(ev)toast('Kalibrasi Tidak laik tercatat sebagai kerusakan Berat: EM '+before.em+' → '+unit(id).em+', alat TAG-OUT sampai perbaikan terverifikasi.',8500);
+ render()}
 function jadwal(){
  let all=tasks(V.month).filter(t=>V.type==='semua'||t.type===V.type);
  let list=all.filter(t=>{const q=V.q.toLowerCase();return(!q||(t.u.serial+' '+t.u.nama+' '+t.u.ruangan).toLowerCase().includes(q))&&(V.room==='semua'||t.u.ruangan===V.room)});
@@ -1285,7 +2044,8 @@ function jadwal(){
  +'<p class="muted">'+done+' selesai · '+(all.length-done)+' belum · '+(all.length?Math.round(done/all.length*100):0)+'%. Centang memakai tanggal &amp; pelaksana di atas; untuk IPM, cara resmi yang dianjurkan adalah lewat formulir PPM.</p>'
  +(list.length?'<div class="list">'+list.slice(0,V.limit).map(t=>{const k=ckey(t.u.id,V.month,t.type),c=S.comp[k];
    return '<div class="item '+(c?'done':'')+'"><input class="check" type="checkbox" '+(c?'checked':'')+' onchange="toggleComp(\''+t.u.id+'\','+V.month+',\''+t.type+'\',this.checked)">'
-   +'<div class="grow"><div class="t">'+(t.type==='K'?'Kalibrasi':'IPM')+' — '+esc(t.u.nama)+'</div><div class="s">'+esc(t.u.ruangan)+' · '+esc(t.u.merk)+'<br>Serial: '+esc(t.u.serial)
+   +'<div class="grow"><div class="t">'+(t.type==='K'?'Kalibrasi':'IPM')+' — '+esc(t.u.nama)+(t.extra?' <span class="badge bDmg" style="margin:0">IPM tambahan — EM naik karena kerusakan</span>':'')+dmgBadges(t.u)+'</div><div class="s">'+esc(t.u.ruangan)+' · '+esc(t.u.merk)+'<br>Serial: '+esc(t.u.serial)
+   +(t.extra?'<br><b>IPM tambahan</b> karena interval lebih rapat akibat EM naik '+t.u.emBase+' → '+t.u.em+'; paling lambat '+esc(fmtDateId(t.extraDate))+'.':'')+dmgLine(t.u)
    +(c?'<br>Selesai '+esc(c.date)+' oleh '+esc(c.by||'-')+(c.note?' · '+esc(c.note):'')+' <button class="chip" onclick="editComp(\''+k+'\')">Ubah catatan</button>':'')
    +'</div></div>'+badge(t.u)+(t.type==='IPM'?'<button class="chip" onclick="startPpm(\''+t.u.id+'\','+V.month+')">PPM</button>':'')+'</div>'}).join('')+'</div>'
   :'<div class="alert">Tidak ada kegiatan yang cocok dengan filter bulan/jenis/ruangan/pencarian ini. Longgarkan filter untuk melihat jadwal lainnya.</div>')
@@ -1428,13 +2188,27 @@ function submitPpm(){
   items:cl.items.map(i=>({name:i.name,group:i.group,critical:i.critical,unit:i.unit,ans:d.answers[i.id].ans,note:d.answers[i.id].note||'',measure:d.answers[i.id].measure||''})),
   nextDate:nextPpmDate(d.date,u.interval),submittedAt:new Date().toISOString()});
  S.ppm.push(rec);
- cl.items.filter(i=>['perbaikan','tidak'].includes(d.answers[i.id].ans)).forEach(i=>{
+ const failed=cl.items.filter(i=>['perbaikan','tidak'].includes(d.answers[i.id].ans));
+ let dmgEv=null;const beforeDmg=unit(u.id);
+ if(failed.length){
+  const sev=(critFail.length||d.status==='Tidak laik - tag out')?'berat':failed.some(i=>d.answers[i.id].ans==='tidak')?'sedang':'ringan';
+  dmgEv=newDamageEvent(u,{occurredAt:d.date,reportedAt:today(),source:'ppm',
+   symptom:'Temuan PPM '+fmtDateId(d.date)+': '+failed.map(i=>i.name+(i.critical?' (KRITIS)':'')+' — '+d.answers[i.id].note).join('; '),
+   impact:d.status==='Tidak laik - tag out'?'tagout':sev==='sedang'?'tidakbisa':'bisa',severity:sev,
+   reporter:d.by,owner:d.by,linkedPpmId:rec.id,photos:(d.photos||[]).slice()});
+ }
+ failed.forEach(i=>{
   S.findings.push({id:'f'+Date.now()+Math.random().toString(36).slice(2,6),unitId:u.id,unitNama:u.nama,ruangan:u.ruangan,serial:u.serial,month:d.month,
    item:i.name,critical:i.critical,note:d.answers[i.id].note,priority:i.critical?'Kritis':'Sedang',status:'terbuka',created:d.date,
-   target:'',owner:d.by,ppmId:rec.id,closedDate:'',closeNote:''})});
+   target:'',owner:d.by,ppmId:rec.id,closedDate:'',closeNote:'',damageId:dmgEv?dmgEv.id:''})});
+ if(dmgEv&&!dmgEv.linkedFindingId){const lf=S.findings.find(f=>f.damageId===dmgEv.id);if(lf)dmgEv.linkedFindingId=lf.id}
+ const dmgHist=dmgEv?recordEmChange(beforeDmg,'Temuan PPM tercatat sebagai kerusakan '+DMG_SEV[dmgEv.severity].label,dmgEv.id,d.by):null;
  S.comp[ckey(u.id,d.month,'IPM')]={date:d.date,by:d.by,note:'PPM: '+d.status,via:'ppm'};
  delete S.drafts[V.draftKey];save();
- toast('PPM tersimpan. Status: '+d.status+'. Realisasi IPM '+MN[d.month-1]+' tercatat selesai.',6000);
+ toast('PPM tersimpan. Status: '+d.status+'. Realisasi IPM '+MN[d.month-1]+' tercatat selesai.'
+  +(dmgEv?' Temuan gagal tercatat sebagai satu kejadian kerusakan '+DMG_SEV[dmgEv.severity].label
+   +(dmgHist?' — EM '+dmgHist.emBefore+' → '+dmgHist.emAfter+'.':'.')
+   +' Selesaikan & verifikasi perbaikannya di detail alat.':''),8000);
  V.sel=u.id;go('inventaris');
 }
 function temuan(){
@@ -1445,16 +2219,20 @@ function temuan(){
   +(f.status==='terbuka'?'<div class="row" style="margin-top:7px"><input type="date" value="'+esc(f.target||'')+'" onchange="setFinding(\''+f.id+'\',\'target\',this.value)" title="Target selesai">'
    +'<input placeholder="Penanggung jawab" value="'+esc(f.owner||'')+'" onchange="setFinding(\''+f.id+'\',\'owner\',this.value)">'
    +'<button class="primary" onclick="closeFinding(\''+f.id+'\')">Tutup temuan</button>'
+   +(f.damageId?'<span class="badge bDmg" style="margin:0">Sudah tercatat sebagai kerusakan — EM alat sudah naik, tidak dihitung dua kali</span>'
+     :'<button class="danger" onclick="openDamageFromFinding(\''+f.id+'\')">'+icon('alert')+' Catat sebagai kerusakan</button>')
    +'<button class="ghost" onclick="openUnit(\''+f.unitId+'\')">Riwayat unit</button></div>':'')
   +'</div><span class="badge '+(f.status==='terbuka'?'bKrit':'bOk')+'">'+esc(f.status)+'</span></div>';
  return '<div class="sec" style="margin-top:0">Temuan terbuka ('+open.length+')</div>'
  +(open.length?'<div class="list">'+open.map(row).join('')+'</div>':'<div class="alert green">Tidak ada temuan terbuka. Bagus!</div>')
  +'<div class="sec">Temuan tertutup ('+closed.length+')</div>'
  +(closed.length?'<div class="list">'+closed.map(row).join('')+'</div>':'<p class="muted">Belum ada.</p>')
- +'<div class="alert">Saran: alat dengan temuan berulang sebaiknya nilai insiden EM-nya dinaikkan lewat Edit unit di Inventaris agar frekuensi IPM-nya lebih rapat.</div>';
+ +'<div class="alert">Temuan PPM yang gagal otomatis tercatat sebagai <b>satu kejadian kerusakan</b> dan menaikkan komponen Insiden, sehingga EM aktif dan frekuensi IPM alat naik tanpa mengubah Risiko dasar. Temuan lama yang belum terhubung bisa dicatat lewat tombol <b>Catat sebagai kerusakan</b> — satu temuan hanya dihitung satu kali. Kerusakan di luar PPM dilaporkan lewat <b>Lapor Kerusakan</b> di kartu/detail Inventaris atau hasil scan QR.</div>';
 }
 function setFinding(id,k,v){const f=S.findings.find(x=>x.id===id);if(f){f[k]=v;save()}}
-function closeFinding(id){const f=S.findings.find(x=>x.id===id);if(!f)return;askForm('Tutup temuan',[{id:'note',label:'Catatan penyelesaian temuan',textarea:true,required:true}],'Tandai selesai',v=>{f.status='tertutup';f.closedDate=today();f.closeNote=v.note;save();render()})}
+function closeFinding(id){const f=S.findings.find(x=>x.id===id);if(!f)return;askForm('Tutup temuan',[{id:'note',label:'Catatan penyelesaian temuan',textarea:true,required:true}],'Tandai selesai',v=>{f.status='tertutup';f.closedDate=today();f.closeNote=v.note;save();
+ const ev=f.damageId?dmgEventById(f.damageId):null;
+ toast(ev&&dmgIsOpen(ev)?'Temuan ditutup. Kejadian kerusakan terkait masih terbuka — selesaikan & verifikasi perbaikannya di detail alat agar poin EM terjadwal turun.':'Temuan ditutup.',7000);render()})}
 function exportPpmCsv(){
  let rows=[['Tanggal PPM','Bulan Jadwal','Nama Alat','Ruangan','No Seri','Keluarga Checklist','Status Akhir','Pelaksana','Verifikator','PPM Berikutnya','Item Gagal','Rekomendasi','Jumlah Foto Bukti']];
  S.ppm.forEach(p=>rows.push([p.date,MN[p.month-1],p.unitNama,p.ruangan,p.serial,p.fam,p.status,p.by,p.verifier,p.nextDate,
@@ -1487,6 +2265,7 @@ function reminderData(){
  const tagMap={};
  Object.keys(latest).forEach(id=>{if(String(latest[id].status||'').indexOf('Tidak')===0)tagMap[id]='PPM terakhir: '+latest[id].status});
  crit.forEach(f=>{tagMap[f.unitId]=tagMap[f.unitId]?tagMap[f.unitId]+' + temuan kritis terbuka':'Temuan kritis terbuka — wajib tag-out'});
+ us.forEach(u=>{if(u.dmg&&u.dmg.tagout)tagMap[u.id]=tagMap[u.id]?tagMap[u.id]+' + kerusakan tag-out belum terverifikasi':'Kerusakan tag-out belum terverifikasi — wajib tag-out'});
  const tagout=Object.keys(tagMap).filter(id=>byId[id]).map(id=>({u:byId[id],reason:tagMap[id]}))
   .sort((a,b)=>b.u.em-a.u.em);
  const drafts=Object.values(S.drafts||{}).filter(d=>d&&byId[d.unitId]&&!S.comp[ckey(d.unitId,d.month,'IPM')])
@@ -1496,6 +2275,7 @@ function reminderData(){
    const ms=type==='IPM'?ipmMonths(u).filter(m=>m<=CURM):(u.kal&&+u.kal<=CURM?[+u.kal]:[]);
    if(!ms.length)return;den++;if(ms.every(m=>S.comp[ckey(u.id,m,type)]))num++});
   return{num:num,den:den,pct:den?num/den*100:0}};
+ const dmgSum=dmgSummary(us);
  const roomsLeft={};dueLeft.forEach(t=>roomsLeft[t.u.ruangan]=(roomsLeft[t.u.ruangan]||0)+1);
  const roomsLeftArr=Object.entries(roomsLeft).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  return{due:due,dueDone:dueDone,dueLeft:dueLeft,
@@ -1504,9 +2284,10 @@ function reminderData(){
   kalThisTotal:kalAll(CURM).length,kalThisLeft:kalLeft(CURM).length,
   kalNextTotal:kalAll(nextM).length,kalNextLeft:kalLeft(nextM).length,
   nextM:nextM,nextYear:nextYear,kalOverdueLeft:kalOverdueLeft,kalNear:kalNear,
-  openFind:openFind,crit:crit,tagout:tagout,drafts:drafts,
+  openFind:openFind,crit:crit,tagout:tagout,drafts:drafts,dmg:dmgSum,
   mutuIpm:mutuCalc('IPM'),mutuKal:mutuCalc('K'),roomsLeftArr:roomsLeftArr,
-  urgent:dueLeft.length+overdue.length+crit.length+tagout.length+drafts.length};
+  urgent:dueLeft.length+overdue.length+crit.length+tagout.length+drafts.length
+   +dmgSum.openSevere.length};
 }
 function pctId(x){return x.toFixed(1).replace('.',',')+'%'}
 function rekapText(r){
@@ -1546,6 +2327,14 @@ function rekapText(r){
  if(prio.length)prio.forEach((t,i)=>L.push((i+1)+'. '+t.u.nama+' — '+t.u.ruangan+', EM '+t.u.em+', jadwal '+MS[t.month-1]+' 2026, serial '+t.u.serial));
  else L.push('Tidak ada prioritas mendesak. Pertahankan jadwal berikutnya.');
  L.push('');
+ L.push('');
+ L.push('*6. Kerusakan & EM dinamis*');
+ L.push('• Kerusakan terbuka: *'+r.dmg.open.length+'* (Ringan '+r.dmg.bySev.ringan+', Sedang '+r.dmg.bySev.sedang+', Berat '+r.dmg.bySev.berat+', Keselamatan '+r.dmg.bySev.keselamatan+')');
+ L.push('• Alat EM naik karena kerusakan: *'+r.dmg.naik.length+'* · baru masuk EM ≥ 15 karena kerusakan: *'+r.dmg.baru15.length+'*');
+ L.push('• Alat rusak berulang (≥2×/12 bulan): *'+r.dmg.berulang.length+'*'+(r.dmg.berulang.length?' — '+r.dmg.berulang.slice(0,5).map(u=>u.nama+' ('+u.ruangan+', '+u.dmg.jumlah12+'×, EM '+u.emBase+'→'+u.em+')').join('; '):''));
+ if(r.dmg.openSevere.length)L.push('• Kerusakan berat/keselamatan belum terverifikasi: *'+r.dmg.openSevere.length+'* — prioritaskan perbaikan & verifikasi fungsi.');
+ if(r.dmg.extraDue.length)L.push('• IPM tambahan ≤30 hari karena EM naik: '+r.dmg.extraDue.slice(0,5).map(x=>x.u.nama+' ('+x.u.ruangan+', maks '+x.ex.date+')').join('; '));
+ L.push('');
  L.push('_Rekap dari data browser ini saja (versi statis, belum tersinkron antar teknisi)._');
  return L.join('\n');
 }
@@ -1582,7 +2371,7 @@ function pengingat(){
    "startPpm('"+t.u.id+"',"+t.month+")");
  let h='<div class="scanstrip"><div class="grow"><b style="font-size:17px">Pengingat '+MN[CURM-1]+' 2026</b>'
   +'<div class="muted">Dihitung dari jadwal 2026 dan data yang tercatat di <b>browser ini</b> (realisasi, PPM, temuan, draft). '
-  +'Total perhatian saat ini: <b>'+r.urgent+'</b> (sisa bulan ini + terlambat + temuan kritis + tag-out + draft). '
+  +'Total perhatian saat ini: <b>'+r.urgent+'</b> (sisa bulan ini + terlambat + temuan kritis + tag-out + draft + kerusakan berat/keselamatan terbuka). '
   +'Klik tiap kelompok untuk membuka daftar kerjanya.</div></div>'
   +'<button class="scanbtn" onclick="document.getElementById(\'rekapBox\').scrollIntoView({behavior:\'smooth\'})">'+icon('bell')+'Rekap Mingguan</button></div>';
  h+='<div class="grid kpi">'
@@ -1592,6 +2381,9 @@ function pengingat(){
   +card('shield',r.crit.length,'temuan kritis belum ditutup<br>'+r.openFind.length+' temuan terbuka total',"go('temuan')",true)
   +card('activity',r.tagout.length,'alat tag-out / tidak laik<br>termasuk temuan kritis terbuka',"go('temuan')",true)
   +card('clip',r.drafts.length,'draft PPM belum selesai<br>klik untuk melanjutkan formulir',"go('ppm')",false)
+  +card('alert',r.dmg.openSevere.length,'kerusakan berat/keselamatan belum terverifikasi<br>total terbuka '+r.dmg.open.length+' · Ringan '+r.dmg.bySev.ringan+' · Sedang '+r.dmg.bySev.sedang+' · Berat '+r.dmg.bySev.berat+' · Keselamatan '+r.dmg.bySev.keselamatan,"goDmgFilter('terbuka')",true)
+  +card('activity',r.dmg.naik.length,'alat EM naik karena kerusakan<br>'+r.dmg.baru15.length+' baru masuk EM ≥ 15 karena kerusakan',"goDmgFilter('naik')",false)
+  +card('shield',r.dmg.berulang.length,'alat rusak berulang<br>≥2 kejadian dalam 12 bulan · poin Insiden +2',"goDmgFilter('berulang')",true)
   +'</div>';
  h+='<div class="sec" id="rekapBox">Rekap Mingguan <span class="muted">siap salin / teruskan WhatsApp</span></div>'
   +'<div class="rekapbox"><textarea id="rekapText" aria-label="Teks rekap mingguan">'+esc(txt)+'</textarea>'
@@ -1633,6 +2425,24 @@ function pengingat(){
  h+='<div class="sec">Alat tag-out / tidak laik ('+r.tagout.length+')</div>';
  if(r.tagout.length)h+='<div class="list">'+r.tagout.slice(0,10).map(x=>unitCard(x.u,'<br><b style="color:var(--red)">'+esc(x.reason)+'</b>')).join('')+'</div>';
  else h+='<div class="alert green">Tidak ada alat berstatus tag-out / tidak laik.</div>';
+ h+='<div class="sec">Kerusakan &amp; EM dinamis</div>';
+ if(r.dmg.openSevere.length){const byId2={};units().forEach(u=>byId2[u.id]=u);
+  h+='<p class="muted"><b>'+r.dmg.openSevere.length+' kerusakan berat/keselamatan belum terverifikasi</b> — EM alat terkait sudah naik; selesaikan perbaikan dan verifikasi fungsinya:</p>'
+   +'<div class="list">'+r.dmg.openSevere.slice(0,10).map(ev=>{const u=byId2[ev.unitId];if(!u)return '';
+     return unitCard(u,'<br><b style="color:var(--red)">'+esc(DMG_SEV[ev.severity].label)+' · '+esc(DMG_STATUS[ev.status])+'</b> — '+esc(ev.symptom)
+      +'<br>Pelapor '+esc(ev.reporter||'-')+' · PJ '+esc(ev.owner||'-')+(ev.targetDate?' · target '+esc(fmtDateId(ev.targetDate)):'')
+      +' — klik untuk detail &amp; verifikasi')}).join('')+'</div>';
+ }else h+='<div class="alert green">Tidak ada kerusakan berat/keselamatan yang belum terverifikasi.</div>';
+ if(r.dmg.berulang.length)
+  h+='<p class="muted" style="margin-top:12px"><b>Alat rusak berulang</b> (≥2 kejadian dalam 12 bulan, poin Insiden +2):</p>'
+   +'<div class="list">'+r.dmg.berulang.slice(0,10).map(u=>unitCard(u)).join('')+'</div>';
+ if(r.dmg.baru15.length)
+  h+='<div class="alert"><b>'+r.dmg.baru15.length+' alat baru masuk EM ≥ 15 karena kerusakan:</b> '
+   +r.dmg.baru15.slice(0,8).map(u=>esc(u.nama)+' ('+esc(u.ruangan)+', EM '+u.emBase+' → '+u.em+', frekuensi '+esc(freqLabel(u.freq))+')').join('; ')
+   +(r.dmg.baru15.length>8?'; dan '+(r.dmg.baru15.length-8)+' lainnya':'')+'.</div>';
+ if(r.dmg.extraDue.length)
+  h+='<div class="alert"><b>IPM tambahan jatuh tempo ≤30 hari</b> karena interval lebih rapat akibat EM naik:</div>'
+   +'<div class="list">'+r.dmg.extraDue.slice(0,10).map(x=>unitCard(x.u,'<br><b>IPM tambahan paling lambat '+esc(fmtDateId(x.ex.date))+'</b> — '+esc(x.ex.reason))).join('')+'</div>';
  h+='<div class="sec">Draft PPM belum selesai ('+r.drafts.length+')</div>';
  if(r.drafts.length)h+='<div class="list">'+r.drafts.slice(0,10).map(d=>unitCard(d.u,'<br>Draft jadwal '+MS[d.month-1]+' 2026'+(d.by?' · pelaksana '+esc(d.by):'')+' — klik untuk melanjutkan',
    "startPpm('"+d.u.id+"',"+d.month+")")).join('')+'</div>';
@@ -1677,7 +2487,8 @@ function dataView(){
  +'ekspor backup terakhir: <b>'+(lastExport()?fmtDateId(lastExport().slice(0,10)):'belum pernah')+'</b>.</p>'
  +backupAlertHtml()
  +'<div class="alert">Versi statis menyimpan semua perubahan di <b>localStorage browser ini</b>: '+Object.keys(S.comp).length+' realisasi, '+S.ppm.length+' formulir PPM, '
- +S.findings.length+' temuan, '+S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit, '+(S.deleted||[]).length+' unit dihapus (ikut ekspor/impor, bisa dipulihkan di menu ＋ Tambah Alat). Data <b>tidak tersinkron</b> antar HP/teknisi dan bisa hilang bila cache browser dibersihkan — ekspor JSON secara berkala (termasuk foto bukti). Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
+ +S.findings.length+' temuan, '+dmgEvents().length+' kejadian kerusakan, '+(S.emHistory||[]).length+' riwayat perubahan EM, '
+ +(S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+dmgEvents().reduce((a,x)=>a+((x.photos||[]).length)+((x.photosAfter||[]).length),0))+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit, '+(S.deleted||[]).length+' unit dihapus (ikut ekspor/impor, bisa dipulihkan di menu ＋ Tambah Alat). Data <b>tidak tersinkron</b> antar HP/teknisi dan bisa hilang bila cache browser dibersihkan — ekspor JSON secara berkala (termasuk foto bukti). Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
  +'<div class="row" style="margin-top:13px"><button class="primary" onclick="exportJson()">Ekspor data JSON (backup)</button>'
  +'<label class="ghost filelabel">Impor data JSON<input type="file" accept="application/json,.json" onchange="importJson(this)" aria-label="Impor data JSON"></label>'
  +'<button class="danger" onclick="resetData()">Reset data lokal</button></div>'
@@ -1692,7 +2503,7 @@ function importJson(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
   catch(e){toast('Impor gagal: file bukan backup JSON web ini ('+e.message+'). Pilih file hasil Ekspor data JSON dari menu Data.',8000)}};
  r.onerror=()=>toast('Impor gagal: file tidak bisa dibaca. Coba salin ulang file backup-nya lalu impor lagi.',8000);
  r.readAsText(f);inp.value=''}
-function resetData(){askConfirm('Reset SEMUA data lokal (realisasi, PPM, temuan, edit unit, alat tambahan, alat terhapus, template)? Data awal 656 unit kembali utuh (alat bawaan yang sempat dihapus muncul lagi). Tindakan ini tidak bisa dibatalkan.','Lanjut reset',()=>{askConfirm('Yakin? Sebaiknya ekspor JSON dulu sebagai backup.','Ya, reset semua',()=>{S=defState();save();toast('Data lokal sudah direset.');go('dash')},true)},true)}
+function resetData(){askConfirm('Reset SEMUA data lokal (realisasi, PPM, temuan, kejadian kerusakan, riwayat EM, edit unit, alat tambahan, alat terhapus, template)? Data awal 656 unit kembali utuh (alat bawaan yang sempat dihapus muncul lagi). Tindakan ini tidak bisa dibatalkan.','Lanjut reset',()=>{askConfirm('Yakin? Sebaiknya ekspor JSON dulu sebagai backup.','Ya, reset semua',()=>{S=defState();save();toast('Data lokal sudah direset.');go('dash')},true)},true)}
 // ---------- Scan QR alat + foto bukti PPM ----------
 const scriptCache={};
 function loadScriptOnce(src){if(scriptCache[src])return scriptCache[src];
@@ -1856,14 +2667,18 @@ function scanShowUnit(u){
  const crit=S.findings.filter(f=>f.unitId===u.id&&f.status==='terbuka'&&f.critical).length;
  openModal('<h3>'+esc(u.nama)+'</h3>'
  +'<p class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: <b>'+esc(u.serial)+'</b> · Kode unit: '+esc(u.id)+'</p>'
- +'<div class="grid"><div class="card"><div class="num">'+u.em+'</div><div class="lab">Nilai EM · '+esc(freqLabel(u.freq))+'</div></div>'
+ +'<div class="grid"><div class="card"><div class="num">'+u.em+'</div><div class="lab">EM aktif'+(u.dmg.naik?' (dasar '+u.emBase+', naik karena kerusakan)':'')+' · '+esc(freqLabel(u.freq))+'</div></div>'
  +'<div class="card"><div class="num" style="font-size:19px;line-height:1.3">'+MS[due.month-1]+' 2026</div><div class="lab">'+esc(due.label)+'</div></div></div>'
  +(crit?'<div class="alert red"><b>'+crit+' temuan KRITIS terbuka</b> — alat wajib tag-out sampai temuan ditutup.</div>':'')
+ +(u.dmg.tagout?'<div class="alert red"><b>TAG-OUT karena kerusakan</b> — alat tidak boleh digunakan sampai perbaikan terverifikasi.</div>'
+   :u.dmg.terbuka.length?'<div class="alert"><b>'+u.dmg.terbuka.length+' kerusakan terbuka</b> — EM aktif '+u.em+' (dasar '+u.emBase+').</div>':'')
+ +(u.dmg.berulang?'<div class="alert red"><b>Rusak berulang '+u.dmg.jumlah12+'× dalam 12 bulan</b> — perlu perhatian/analisis akar masalah.</div>':'')
  +(lastPpm?'<p class="muted">PPM terakhir '+esc(lastPpm.date)+' · '+esc(lastPpm.status)+' · oleh '+esc(lastPpm.by)+((lastPpm.photos||[]).length?' · '+lastPpm.photos.length+' foto bukti':'')+'</p>'
            :'<p class="muted">Belum ada riwayat PPM untuk unit ini.</p>')
  +(comp?'<p class="muted">Jadwal '+MN[due.month-1]+' sudah tercatat selesai '+esc(comp.date)+' oleh '+esc(comp.by||'-')+'.</p>':'')
  +'<div class="mbtns" style="justify-content:flex-start">'
  +'<button class="primary" onclick="scanStartPpm(\''+u.id+'\','+due.month+')">'+(draftExists?'Lanjutkan draft PPM':'Mulai PPM')+' — '+MN[due.month-1]+' 2026</button>'
+ +'<button class="danger" onclick="openDamageForm(\''+u.id+'\')">'+icon('alert')+' Lapor Kerusakan</button>'
  +'<button class="ghost" onclick="closeModal();openUnit(\''+u.id+'\')">Lihat riwayat</button>'
  +'<button class="ghost" onclick="printLabel(\''+u.id+'\')">Cetak stiker QR</button>'
  +'<button class="ghost" onclick="openScan()">Scan lagi</button>'
@@ -2227,11 +3042,13 @@ function docHead(title,subtitle,code,period){
 }
 function docFoot(extra){
  return '<div class="docfoot"><b>Sumber data:</b> jadwal IPM/kalibrasi 2026 dan data yang tercatat di <b>browser ini</b> '
-  +'(realisasi, formulir PPM, foto bukti, temuan). Versi statis ini <b>belum tersinkron antar teknisi</b>, jadi isian di perangkat lain tidak ikut terbaca. '
+  +'(realisasi, formulir PPM, foto bukti, temuan, kejadian kerusakan dan riwayat perubahan EM). Versi statis ini <b>belum tersinkron antar teknisi</b>, jadi isian di perangkat lain tidak ikut terbaca. '
   +'Checklist PPM bersifat panduan generik dan tidak menggantikan manual pabrikan, SPO MHKN, serta kalibrasi/uji resmi.'
  +'<div class="glossary"><b>Keterangan istilah:</b> <b>IPM</b> = Inspeksi &amp; Pemeliharaan Preventif; '
  +'<b>PPM</b> = Planned Preventive Maintenance (pemeliharaan preventif terjadwal dengan checklist); '
  +'<b>EM</b> = nilai Equipment Management (Fungsi + Risiko + Pemeliharaan + Insiden) untuk menentukan frekuensi IPM; '
+ +'<b>EM dasar</b> = nilai dari kategori awal, <b>EM aktif</b> = EM dasar yang Insidennya naik karena kerusakan tercatat '
+ +'(Ringan/Sedang +1, Berat/Keselamatan +2, rusak berulang dalam 12 bulan +2, batas Insiden +2; Risiko dasar tetap); '
  +'<b>laik operasi</b> = alat aman dan boleh digunakan; <b>laik dengan catatan</b> = boleh digunakan dengan tindak lanjut; '
  +'<b>tag-out</b> = alat ditandai, dikarantina, dan tidak boleh digunakan sampai diperbaiki dan diverifikasi ulang.</div>'
   +(extra?'<br>'+extra:'')+'</div>';
@@ -2256,7 +3073,10 @@ function resultRowsHtml(rows,showActivity){
   +'<th>Alat / No. seri</th><th>Ruangan</th><th class="num">EM</th><th>Tanggal</th><th>Pelaksana</th><th>Status hasil</th></tr></thead><tbody>'
   +rows.map(r=>'<tr>'+(showActivity?'<td><b>'+(r.t.type==='K'?'Kalibrasi':'IPM/PPM')+'</b><br><span class="small">'+MS[r.t.month-1]+' 2026</span></td>':'')
    +'<td><b>'+esc(r.t.u.nama)+'</b><br><span class="small">'+esc(r.t.u.merk)+' · Serial '+esc(r.t.u.serial)+'</span></td>'
-   +'<td>'+esc(r.t.u.ruangan)+'</td><td class="num"><b>'+r.t.u.em+'</b><br><span class="small">'+esc(r.t.u.freq)+'</span></td>'
+   +'<td>'+esc(r.t.u.ruangan)+'</td><td class="num"><b>'+r.t.u.em+'</b>'
+   +(r.t.u.dmg&&r.t.u.dmg.naik?'<br><span class="small">dasar '+r.t.u.emBase+' ↑ kerusakan</span>':'')
+   +(r.t.extra?'<br><span class="small">IPM tambahan</span>':'')
+   +'<br><span class="small">'+esc(r.t.u.freq)+'</span></td>'
    +'<td>'+esc(r.date?fmtDateId(r.date):'-')+'</td>'
    +'<td>'+esc(r.by||'-')+(r.verifier?'<br><span class="small">Verifikator: '+esc(r.verifier)+'</span>':'')
    +(r.cal&&r.cal.cert?'<br><span class="small">Sertifikat: '+esc(r.cal.cert)+'</span>':'')+'</td>'
@@ -2348,10 +3168,27 @@ function monthlyDocHtml(){
    +(month<CURM?' dan sudah melewati bulan jadwalnya (terlambat).':month===CURM?' pada bulan berjalan.':' (belum jatuh tempo).')
    +' Urutan ruangan, lalu EM tertinggi.</p>'+resultRowsHtml(unfinished,true);
  }else h+='<p>Tidak ada kegiatan yang belum selesai pada periode dan ruangan terpilih.</p>';
- h+='<h2>4. Temuan &amp; tindak lanjut</h2>'
+ const byIdM={};units().forEach(u=>byIdM[u.id]=u);
+ const dmgMonth=dmgEvents().filter(ev=>{const u=byIdM[ev.unitId];
+   return (room==='semua'||(u&&u.ruangan===room))
+    &&(String(ev.occurredAt||ev.reportedAt||'').slice(0,7)===monthKey||String(ev.reportedAt||'').slice(0,7)===monthKey||dmgIsOpen(ev))})
+  .sort((a,b)=>String(b.occurredAt||b.reportedAt).localeCompare(String(a.occurredAt||a.reportedAt)));
+ const dmgSum=dmgSummary();
+ h+='<h2>4. Kerusakan &amp; EM dinamis</h2>'
+  +'<p class="small">Kerusakan menaikkan komponen Insiden (Ringan/Sedang +1, Berat/Keselamatan +2, rusak kedua kali dalam 12 bulan +2, batas +2) sehingga EM aktif dan frekuensi IPM dapat berubah; Risiko dasar tetap. '
+  +'Saat laporan dicetak: <b>'+dmgSum.naik.length+' alat EM naik karena kerusakan</b>, <b>'+dmgSum.baru15.length+' baru masuk EM ≥ 15 karena kerusakan</b>, '
+  +'<b>'+dmgSum.berulang.length+' alat rusak berulang</b>, <b>'+dmgSum.open.length+' kerusakan terbuka</b> '
+  +'(Ringan '+dmgSum.bySev.ringan+', Sedang '+dmgSum.bySev.sedang+', Berat '+dmgSum.bySev.berat+', Keselamatan '+dmgSum.bySev.keselamatan+'). '
+  +'Tabel berikut: kejadian bulan ini dan yang masih terbuka'+(room==='semua'?'':(' di '+esc(room)))+'.</p>'
+  +damageTableHtml(dmgMonth,'Tidak ada kejadian kerusakan bulan ini dan tidak ada kerusakan terbuka pada cakupan ini.');
+ if(dmgSum.berulang.length)
+  h+='<div class="warnbox"><b>Rekomendasi rusak berulang:</b> '
+   +dmgSum.berulang.slice(0,8).map(u=>esc(u.nama)+' ('+esc(u.ruangan)+', '+u.dmg.jumlah12+'× dalam 12 bulan, EM '+u.emBase+' → '+u.em+')').join('; ')
+   +' — lakukan analisis akar masalah dan evaluasi kelayakan penggantian; interval IPM dipertahankan lebih rapat selama poin Insiden aktif.</div>';
+ h+='<h2>5. Temuan &amp; tindak lanjut</h2>'
   +'<p class="small">'+finds.length+' temuan terkait periode ini · '+openFinds.length+' masih terbuka · '+critFinds.length+' kritis terbuka.</p>'
   +findingsTableHtml(finds,'Tidak ada temuan yang tercatat untuk periode dan ruangan terpilih.');
- h+='<div class="sigsection"><h2>5. Pengesahan</h2><p class="small">Jakarta, '+esc(fmtDateId(today()))+'</p>'
+ h+='<div class="sigsection"><h2>6. Pengesahan</h2><p class="small">Jakarta, '+esc(fmtDateId(today()))+'</p>'
   +sigBlock([
    {role:'Penanggung Jawab Biomedis',name:V.printPJ,sub:'Nama & tanda tangan'},
    {role:'Verifikator',name:V.printVerifier,sub:'Nama & tanda tangan'},
@@ -2456,7 +3293,25 @@ function annualDocHtml(){
   +'tertutup <b>'+(finds.length-openFinds.length)+'</b> · alat tag-out/tidak laik <b>'+tagUnits.size+'</b>.</p>'
   +findingsTableHtml(openFinds.slice().sort((a,b)=>(b.critical-a.critical)||String(a.created).localeCompare(String(b.created))),
    'Tidak ada temuan terbuka pada cakupan ruangan terpilih.');
- h+='<div class="sigsection"><h2>4. Pengesahan</h2><p class="small">Jakarta, '+esc(fmtDateId(today()))+'</p>'
+ const byIdA={};units().forEach(u=>byIdA[u.id]=u);
+ const dmgAll=dmgEvents().filter(ev=>room==='semua'||(byIdA[ev.unitId]&&byIdA[ev.unitId].ruangan===room))
+  .sort((a,b)=>String(b.occurredAt||b.reportedAt).localeCompare(String(a.occurredAt||a.reportedAt)));
+ const dmgSumA=dmgSummary();
+ const dmgDown=dmgAll.filter(ev=>ev.downtimeHours!==''&&isFinite(parseFloat(ev.downtimeHours)))
+  .reduce((a,ev)=>a+parseFloat(ev.downtimeHours),0);
+ h+='<h2>4. Kerusakan &amp; EM dinamis</h2>'
+  +'<p>Kejadian kerusakan tercatat: <b>'+dmgAll.length+'</b> · terbuka <b>'+dmgAll.filter(dmgIsOpen).length+'</b> '
+  +'(Berat/Keselamatan terbuka '+dmgAll.filter(e=>dmgIsOpen(e)&&(e.severity==='berat'||e.severity==='keselamatan')).length+') · '
+  +'terverifikasi <b>'+dmgAll.filter(e=>e.status==='terverifikasi').length+'</b> · total downtime tercatat <b>'
+  +(Math.round(dmgDown*10)/10)+' jam</b>. Saat ini <b>'+dmgSumA.naik.length+' alat EM naik karena kerusakan</b>, '
+  +'<b>'+dmgSumA.baru15.length+' baru masuk EM ≥ 15 karena kerusakan</b>, dan <b>'+dmgSumA.berulang.length+' alat rusak berulang</b> '
+  +'(≥2 kejadian dalam 12 bulan). EM aktif = F + R dasar + M + Insiden aktif; Risiko dasar tidak berubah.</p>'
+  +damageTableHtml(dmgAll,'Tidak ada kejadian kerusakan tercatat pada cakupan ruangan terpilih.');
+ if(dmgSumA.berulang.length)
+  h+='<div class="warnbox"><b>Rekomendasi rusak berulang:</b> '
+   +dmgSumA.berulang.slice(0,8).map(u=>esc(u.nama)+' ('+esc(u.ruangan)+', '+u.dmg.jumlah12+'×, EM '+u.emBase+' → '+u.em+')').join('; ')
+   +' — analisis akar masalah dan evaluasi penggantian alat; pertahankan interval IPM lebih rapat selama poin Insiden aktif.</div>';
+ h+='<div class="sigsection"><h2>5. Pengesahan</h2><p class="small">Jakarta, '+esc(fmtDateId(today()))+'</p>'
   +sigBlock([
    {role:'Penanggung Jawab Biomedis',name:V.printPJ,sub:'Nama & tanda tangan'},
    {role:'Verifikator',name:V.printVerifier,sub:'Nama & tanda tangan'},
@@ -2514,7 +3369,7 @@ function unitDocHtml(p,u,isDraft){
  ]);
  h+='<h2>1. Identitas alat &amp; pelaksanaan</h2><div class="identity">'
   +[['Nama alat',p.unitNama],['Ruangan',p.ruangan],['Merk / model',u?u.merk:'-'],['No. seri',p.serial],
-    ['Nilai EM / frekuensi',u?(u.em+' · '+freqLabel(u.freq)):'-'],['Keluarga checklist',p.fam||'Universal'],
+    ['Nilai EM / frekuensi',u?('EM aktif '+u.em+' (dasar '+u.emBase+') · '+freqLabel(u.freq)):'-'],['Keluarga checklist',p.fam||'Universal'],
     ['Jadwal PPM',MN[(+p.month||1)-1]+' 2026'],['Tanggal pelaksanaan',fmtDateId(p.date)],
     ['Pelaksana / teknisi',p.by||'-'],['Verifikator ruangan',p.verifier||'-'],
     ['Status akhir',status],['PPM berikutnya',p.nextDate?fmtDateId(p.nextDate):'-']]
@@ -2551,6 +3406,8 @@ function unitDocHtml(p,u,isDraft){
     +'<figcaption>Foto '+(i+1)+(ph.name?' · '+esc(ph.name):'')+(ph.ts?' · '+esc(String(ph.ts).slice(0,16).replace('T',' ')):'')+'</figcaption></figure>').join('')
    +'</div>';
  }
+ const dmgDoc=u?unitDamageDocHtml(u):'';
+ if(dmgDoc)h+='<h2>Riwayat kerusakan &amp; perubahan EM unit ini</h2>'+dmgDoc;
  h+='<div class="sigsection"><h2>Pengesahan</h2><p class="small">Jakarta, '+esc(fmtDateId(p.date||today()))+'</p>'
   +sigBlock([
    {role:'Pelaksana / Teknisi',name:p.by,sig:p.sig,sub:'Nama & tanda tangan'},
@@ -2713,13 +3570,13 @@ function cetakView(){
 }
 
 // ---------- Versi, pengingat backup, kualitas data, bantuan ----------
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.9.0';
 const APP_UPDATED='16 Desember 2026';
 const EXPORT_KEY='ipm-ppm-mhkn-last-export';
 function lastExport(){try{return localStorage.getItem(EXPORT_KEY)||''}catch(e){return ''}}
 function markExport(){try{localStorage.setItem(EXPORT_KEY,new Date().toISOString())}catch(e){}}
 function hasLocalData(){
- return Object.keys(S.comp).length>0||S.ppm.length>0||S.findings.length>0||S.cals.length>0
+ return Object.keys(S.comp).length>0||S.ppm.length>0||S.findings.length>0||S.cals.length>0||dmgEvents().length>0
   ||Object.keys(S.drafts).length>0||S.added.length>0||Object.keys(S.edits).length>0;
 }
 function backupDue(){
@@ -2797,6 +3654,8 @@ function bantuanView(){
   +step(3,'Isi semua item checklist','Pilih Baik / Perlu perbaikan / Tidak baik / N/A untuk tiap item. Item gagal wajib diberi catatan. Isi hasil pengukuran bila ada kolomnya. Item bertanda KRITIS yang gagal membuat alat wajib Tidak Laik + tag-out.')
   +step(4,'Tambah foto bukti','Foto kondisi alat, nameplate/serial, hasil ukur, atau temuan (maksimal 6 foto). Foto otomatis dikompres dan ikut tampil di riwayat serta dokumen cetak.')
   +step(5,'Tanda tangan lalu Selesai & kunci PPM','Isi nama pelaksana dan verifikator ruangan, gambar tanda tangan, lalu tekan Selesai & kunci PPM. Realisasi IPM bulan itu otomatis tercatat selesai dan temuan dibuat dari item yang gagal.')
+  +step(6,'Alat rusak? Lapor Kerusakan','Tekan <b>Lapor Kerusakan</b> di kartu/detail Inventaris atau hasil scan QR. Isi gejala, dampak, dan kelasnya (Ringan/Sedang/Berat/Keselamatan) — pratinjau menunjukkan EM dan frekuensi IPM sebelum–sesudah sebelum disimpan. Temuan PPM yang gagal otomatis tercatat sebagai satu kejadian kerusakan, tidak dihitung dua kali.')
+  +step(7,'Selesai & verifikasi perbaikan','Setelah diperbaiki, buka detail alat → <b>Selesai &amp; verifikasi</b>: isi tindakan, komponen diganti, downtime, hasil uji fungsi, status akhir, pelaksana, verifikator, dan foto sesudah. Poin Insiden berlaku selama masa pengaruh kelasnya, lalu EM turun kembali bila tidak ada kerusakan baru.')
   +'</div>'
   +'<div class="sec">Alur admin: pantau, rekap, laporkan</div><div class="list">'
   +step(1,'Tambah / edit / hapus alat','Alat baru belum ada di daftar? Buka menu <b>＋ Tambah Alat</b> (kartu aksi cepat dashboard, tab atas, sheet Menu HP, atau tombol besar di kepala Inventaris), isi nama/jenis, serial, ruangan, dan kategori EM — nilai EM dan frekuensi IPM terhitung otomatis, lalu Simpan. Alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR; setelah simpan ada tawaran cetak stiker QR-nya. <b>Edit Alat</b> dan tombol merah <b>Hapus Alat</b> ada di setiap kartu daftar Inventaris dan di detail unit (alat bawaan maupun tambahan), dengan konfirmasi dua langkah dan tombol Urungkan; alat terhapus bisa dipulihkan dari menu ＋ Tambah Alat.')
@@ -2812,6 +3671,8 @@ function bantuanView(){
   +card('× Tidak laik - tag out','Alat ditandai dan dikarantina. Tidak boleh digunakan sampai diperbaiki dan diverifikasi ulang.')
   +card('○ Belum selesai / terlambat','Jadwal bulan berjalan belum dikerjakan, atau bulan jadwalnya sudah lewat.')
   +card('EM ≥ 15','Alat masuk indikator mutu target 90%. EM adalah nilai fungsi + risiko + pemeliharaan + insiden.')
+  +card('EM dasar vs EM aktif','EM dasar dari kategori F+R+M+Insiden awal. Kerusakan menaikkan Insiden aktif (Ringan/Sedang +1, Berat/Keselamatan +2, rusak kedua kali dalam 12 bulan langsung +2, batas +2) sehingga EM aktif naik dan frekuensi IPM bisa lebih rapat. Risiko dasar tidak berubah.')
+  +card('Rusak berulang','Dua kejadian atau lebih dalam 12 bulan: poin Insiden +2 dan alat ditandai rusak berulang. Tiga kali atau lebih perlu analisis akar masalah dan evaluasi penggantian alat.')
   +card('Temuan kritis','Item keselamatan/kinerja penting gagal. Wajib tag-out dan prioritas perbaikan tertinggi.')
   +'</div>'
   +'<div class="sec">Uji scan &amp; stiker QR di HP (2 menit)</div><div class="list">'
@@ -2989,6 +3850,20 @@ function excelTable(title,headers,rows){
   +rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c==null||c===''?' - ':c)+'</td>').join('')+'</tr>').join('')
   +'</tbody></table><br>';
 }
+function damageExcelTable(room){
+ const byId={};units().forEach(u=>byId[u.id]=u);
+ const list=dmgEvents().filter(ev=>room==='semua'||(byId[ev.unitId]&&byId[ev.unitId].ruangan===room))
+  .sort((a,b)=>String(b.occurredAt||b.reportedAt).localeCompare(String(a.occurredAt||a.reportedAt)));
+ return excelTable('Kerusakan & EM dinamis (EM aktif = F + R dasar + M + Insiden aktif)',
+  ['Tanggal kejadian','Nama alat','No. seri','Ruangan','Kelas','Sumber','Gejala','Dampak','Status','EM dasar','EM aktif','Downtime (jam)','Tindakan','Komponen diganti','Selesai','Terverifikasi','Verifikator','Status akhir','Poin berlaku s.d.'],
+  list.map(ev=>{const u=byId[ev.unitId];
+   return [fmtDateId(ev.occurredAt||ev.reportedAt),u?u.nama:'(alat terhapus)',ev.serialSnapshot||'',u?u.ruangan:'',
+    (DMG_SEV[ev.severity]||{}).label||ev.severity,DMG_SOURCE[ev.source]||ev.source||'',ev.symptom,
+    DMG_IMPACT[ev.impact]||ev.impact||'',DMG_STATUS[ev.status]||ev.status,
+    u?u.emBase:'',u?u.em:'',ev.downtimeHours||'',ev.repairAction||'',ev.replacedParts||'',
+    ev.completedAt?fmtDateId(ev.completedAt):'',ev.verifiedAt?fmtDateId(ev.verifiedAt):'',
+    ev.verifier||'',ev.finalStatus||'',dmgExpiry(ev)?fmtDateId(dmgExpiry(ev)):'']}));
+}
 function downloadExcelCurrent(){
  const doc=V.printDoc;
  let title,body,file;
@@ -3008,9 +3883,10 @@ function downloadExcelCurrent(){
       ['Kalibrasi',kal.length,kal.filter(r=>r.done).length,kal.filter(r=>!r.done).length,pctText(kal.filter(r=>r.done).length,kal.length)],
       ['Mutu IPM EM >= 15 (target 90%)',mi.den+' alat',mi.num+' patuh','',pctId(mi.pct)],
       ['Mutu kalibrasi EM >= 15 (target 90%)',mk.den+' alat',mk.num+' patuh','',pctId(mk.pct)]])
-    +excelTable('Hasil per unit',['Kegiatan','Nama alat','Merk/model','No. seri','Ruangan','EM','Frekuensi','Tanggal','Pelaksana','Verifikator','Status hasil'],
-      all.map(r=>[r.t.type==='K'?'Kalibrasi':'IPM/PPM',r.t.u.nama,r.t.u.merk,r.t.u.serial,r.t.u.ruangan,r.t.u.em,r.t.u.freq,
-       r.date?fmtDateId(r.date):'-',r.by||'-',r.verifier||'-',r.status]));
+    +excelTable('Hasil per unit',['Kegiatan','Nama alat','Merk/model','No. seri','Ruangan','EM dasar','EM aktif','Frekuensi','Tanggal','Pelaksana','Verifikator','Status hasil'],
+      all.map(r=>[r.t.type==='K'?'Kalibrasi':'IPM/PPM'+(r.t.extra?' (tambahan, EM naik karena kerusakan)':''),r.t.u.nama,r.t.u.merk,r.t.u.serial,r.t.u.ruangan,r.t.u.emBase,r.t.u.em,r.t.u.freq,
+       r.date?fmtDateId(r.date):'-',r.by||'-',r.verifier||'-',r.status]))
+    +damageExcelTable(V.printRoom);
    file='Laporan-IPM-PPM-MHKN-'+MN[month-1]+'-2026.xls';
   }else if(doc==='ruangan'){
    const stats=roomStats(month).filter(x=>V.printRoom==='semua'||x.room===V.printRoom);
@@ -3043,7 +3919,8 @@ function downloadExcelCurrent(){
   title='Rekap Tahunan IPM/PPM MHKN 2026';
   body=head(title,'Evaluasi s.d. '+MN[V.printEval-1]+' 2026 - '+(V.printRoom==='semua'?'Semua ruangan':V.printRoom))
    +excelTable('Rencana vs realisasi per bulan',
-    ['Bulan','IPM rencana','IPM realisasi','% IPM','Kalibrasi rencana','Kalibrasi realisasi','% kalibrasi','Mutu IPM EM >= 15','Mutu kalibrasi EM >= 15'],rows);
+    ['Bulan','IPM rencana','IPM realisasi','% IPM','Kalibrasi rencana','Kalibrasi realisasi','% kalibrasi','Mutu IPM EM >= 15','Mutu kalibrasi EM >= 15'],rows)
+   +damageExcelTable(V.printRoom);
   file='Rekap-Tahunan-IPM-PPM-MHKN-2026.xls';
  }else{
   const cur=currentPrintDoc();
@@ -3092,12 +3969,12 @@ function openMenu(){const urg=reminderData().urgent;openModal('<h3>Menu</h3><div
 const TABS=[['dash','Dashboard'],['pengingat','Pengingat'],['inventaris','Inventaris'],['tambah','＋ Tambah Alat'],['jadwal','Jadwal & Realisasi'],['ppm','PPM & Checklist'],['temuan','Temuan'],['evaluasi','Evaluasi Mutu'],['cetak','Cetak Hasil'],['qrlabel','Cetak Stiker QR'],['bantuan','Bantuan'],['template','Template'],['data','Data']];
 const PAGEHEAD={
  pengingat:['Pengingat & Rekap Mingguan','Yang jatuh tempo, terlambat, kalibrasi terdekat, temuan kritis, dan teks rekap siap kirim.'],
- inventaris:['Inventaris Alat Kesehatan','Cari, saring, tambah, edit, atau hapus alat dan nilai EM-nya.'],
+ inventaris:['Inventaris Alat Kesehatan','Cari, saring, tambah, edit, hapus alat, dan laporkan kerusakan — EM aktif bergerak mengikuti komponen Insiden.'],
  tambah:['＋ Tambah Alat','Masukkan alat baru ke daftar, edit alat yang ada, pulihkan alat terhapus — EM dan jadwal terhitung otomatis.'],
  jadwal:['Jadwal & Realisasi','Rencana IPM dan kalibrasi per bulan 2026 beserta centang realisasinya.'],
  ppm:['PPM & Checklist','Daftar kerja PPM dari jadwal, formulir checklist per keluarga alat, foto bukti, dan tanda tangan.'],
  ppmform:['Formulir PPM','Isi checklist, foto bukti, dan tanda tangan. Draft tersimpan otomatis di browser ini.'],
- temuan:['Temuan & Tindak Lanjut','Temuan dari PPM, penanggung jawab, target selesai, dan status tag-out alat.'],
+ temuan:['Temuan & Tindak Lanjut','Temuan dari PPM terhubung ke kejadian kerusakan dan EM dinamis, penanggung jawab, target selesai, dan status tag-out alat.'],
  evaluasi:['Evaluasi Mutu','Kepatuhan IPM dan kalibrasi alat EM ≥ 15 terhadap target mutu 90%.'],
  cetak:['Cetak Hasil','Lima dokumen A4 siap dilaporkan: pratinjau, cetak/PDF, unduh HTML, dan Excel.'],
  qrlabel:['Cetak Stiker QR Alat','Saring, centang, pratinjau, lalu cetak A4 massal atau unduh PNG label QR untuk ditempel di alat.'],

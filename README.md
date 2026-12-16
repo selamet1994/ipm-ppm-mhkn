@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.8.0)
+# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.9.0)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
@@ -15,8 +15,28 @@ EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 - **Dashboard** — KPI, grafik beban IPM/kalibrasi per bulan, peringatan
   (penumpukan September, 226 unit tanpa bulan kalibrasi, puncak April/Oktober).
 - **Inventaris** — cari/filter 656 unit, detail EM (Fungsi + Risiko +
-  Pemeliharaan + Insiden) dan jadwal 12 bulan, tambah/edit unit dengan EM
-  terhitung otomatis, riwayat per unit.
+  Pemeliharaan + Insiden) dan jadwal 12 bulan, tambah/edit/hapus unit dengan
+  EM terhitung otomatis, riwayat per unit, filter kerusakan/EM dinamis.
+- **EM dinamis — kerusakan masuk komponen Insiden** (baru di 1.9.0) — tombol
+  **Lapor Kerusakan** di kartu/detail Inventaris, hasil scan QR, dan menu
+  Temuan. EM aktif = F + R dasar + M + Insiden aktif, dengan Insiden aktif =
+  clamp(Insiden awal + poin kerusakan aktif, −2, +2); Risiko dasar tidak
+  berubah. Poin: Ringan +1/6 bulan, Sedang +1/12 bulan, Berat/tag-out/
+  downtime >24 jam +2/12 bulan, Keselamatan/near miss +2/24 bulan; kejadian
+  kedua dalam 12 bulan langsung +2, ketiga ditandai rusak berulang perlu
+  analisis akar masalah. Poin berlaku sejak dilaporkan, masa pengaruh
+  dihitung sejak perbaikan terverifikasi, dan turun otomatis setelahnya.
+  Formulir berisi tanggal, sumber, gejala, dampak, kelas, tiket opsional,
+  foto bukti, pelapor, penanggung jawab, target, dan pratinjau EM/frekuensi
+  sebelum–sesudah. Status Dilaporkan → Dikerjakan → Menunggu suku
+  cadang/vendor → Selesai diperbaiki → Terverifikasi; penutupan wajib
+  tindakan, komponen diganti, downtime, hasil uji (wajib untuk
+  Berat/Keselamatan), status akhir, pelaksana, verifikator, dan foto
+  sesudah. Koreksi kelas tercatat dengan alasan/pengubah. Temuan PPM yang
+  gagal dan kalibrasi Tidak laik otomatis menjadi satu kejadian kerusakan
+  (anti dobel hitung). Bila interval IPM menjadi lebih rapat, IPM tambahan
+  dihitung dari IPM terakhir selesai (maks 30 hari sejak EM berubah bila
+  sudah lewat, kecuali alat masih tag-out).
 - **Jadwal & Realisasi** — per bulan, filter IPM/kalibrasi/ruangan, centang
   selesai + tanggal + pelaksana + catatan, unduh CSV per bulan dan setahun.
 - **PPM & Checklist** — daftar kerja dari jadwal (jatuh tempo/terlambat/
@@ -25,14 +45,16 @@ EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
   pengukuran angka, item KRITIS yang gagal memblokir status laik operasi dan
   wajib Tidak Laik + tag-out, temuan tindak lanjut otomatis, draft tersimpan
   otomatis, tanda tangan di layar, PPM selesai otomatis menandai realisasi IPM.
-- **Temuan** — daftar temuan terbuka/tertutup, target selesai, penanggung jawab.
+- **Temuan** — daftar temuan terbuka/tertutup, target selesai, penanggung
+  jawab, kaitan ke kejadian kerusakan dan EM dinamis.
 - **Evaluasi Mutu** — kepatuhan IPM & kalibrasi alat EM ≥ 15 terhadap target
   90% per bulan evaluasi + tabel pencapaian per bulan.
 - **Template** — lihat/edit/tambah/nonaktifkan item checklist per keluarga,
   cakupan 122/122 jenis, versi & status pengesahan.
 - **Cetak** — formulir PPM A4, label satuan dan label massal bulan terpilih,
   rekap CSV PPM.
-- **Data** — ekspor/impor JSON (backup & pindah perangkat), reset data lokal.
+- **Data** — ekspor/impor JSON (backup & pindah perangkat, termasuk
+  kejadian kerusakan, foto, dan riwayat perubahan EM), reset data lokal.
 
 ## Deploy ke GitHub Pages
 
@@ -48,7 +70,8 @@ mandiri, bisa juga dibuka langsung dari file (offline) di HP/PC.
 ## Keterbatasan versi statis (penting)
 
 - **Data hanya tersimpan di browser perangkat ini** (`localStorage`):
-  realisasi, formulir PPM, temuan, edit unit, dan template **belum tersinkron
+  realisasi, formulir PPM, temuan, kejadian kerusakan/riwayat EM, edit unit,
+  dan template **belum tersinkron
   antar teknisi/HP**, dan hilang bila cache browser dibersihkan. Ekspor JSON
   secara berkala dari menu **Data** sebagai backup.
 - **Data awal 656 unit tertanam di kode** — bila repository publik, daftar
