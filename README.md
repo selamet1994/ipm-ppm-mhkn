@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.0.1 — Database Terpusat)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.0.2 — Database Terpusat)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
