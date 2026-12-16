@@ -246,6 +246,40 @@ footer{max-width:1180px;margin:8px auto 0;padding:18px 14px 38px;color:var(--mut
 .plabel .qr{flex:none;width:25mm;height:25mm}.plabel .qr svg{width:100%;height:100%;display:block}
 .printphotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.printphotos img{width:100%;max-height:62mm;object-fit:contain;border:1px solid #999}.pagebreak{break-after:page}}
 
+
+/* ===== Pusat belajar / Bantuan (v1.9.1) ===== */
+.help-hero{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;background:linear-gradient(118deg,rgba(15,118,110,.13),rgba(8,145,178,.12));border:1.5px solid var(--teal);border-radius:22px;padding:19px;margin-bottom:6px;box-shadow:var(--shadow-sm)}
+.help-h1{font-size:20px;font-weight:800;letter-spacing:-.01em;display:block;margin-bottom:6px}
+.help-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.help-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.help-path{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:17px;padding:14px 15px;min-height:76px;box-shadow:var(--shadow-sm);transition:border-color .13s,transform .13s}
+.help-path:hover{border-color:var(--teal);transform:translateY(-1px)}
+.help-path:active{transform:scale(.98)}
+.help-path b{display:block;font-size:14.5px;margin-bottom:4px}
+.help-path span{display:block;font-size:12.5px;color:var(--mut);line-height:1.55}
+.help-path.on{border-color:var(--teal);background:linear-gradient(135deg,rgba(15,118,110,.15),rgba(8,145,178,.11))}
+.help-topic{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:10px;box-shadow:var(--shadow-sm);overflow:hidden}
+.help-topic summary{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;min-height:54px}
+.help-topic summary::-webkit-details-marker{display:none}
+.help-topic summary:hover{background:rgba(15,118,110,.05)}
+.help-tno{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--teal),var(--cyan))}
+.help-ttitle{flex:1;font-weight:800;font-size:15.5px;line-height:1.35}
+.help-chev{flex:none;font-size:22px;font-weight:800;color:var(--teal);transition:transform .18s;line-height:1}
+.help-topic[open] .help-chev{transform:rotate(90deg)}
+.help-body{padding:2px 18px 18px 62px;font-size:14.5px;line-height:1.7}
+.help-body p{margin:9px 0}
+.help-body ul,.help-body ol{margin:9px 0;padding-left:22px}
+.help-body li{margin:6px 0}
+.help-tbl{margin:12px 0;font-size:13px;table-layout:fixed;width:100%}
+.help-tbl th,.help-tbl td{overflow-wrap:break-word}
+.help-tbl th{text-transform:none;letter-spacing:0;font-size:12.5px}
+.help-note{background:#effaf2;border:1px solid #a7e3c0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13.5px;line-height:1.65}
+.help-warn{background:#fef1f1;border:1px solid #f3b4b4;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13.5px;line-height:1.65}
+html[data-theme=dark] .help-note{background:rgba(22,163,74,.14);border-color:rgba(74,222,128,.4)}
+html[data-theme=dark] .help-warn{background:rgba(220,38,38,.13);border-color:rgba(220,38,38,.42)}
+@media(max-width:640px){.help-body{padding:2px 15px 16px}.help-paths{grid-template-columns:1fr 1fr}.help-tbl{font-size:12.5px}.help-tbl th,.help-tbl td{padding:7px 6px}}
+@media(max-width:420px){.help-paths{grid-template-columns:1fr}}
+@media print{#printArea .help-printdoc h1{font-size:19px}#printArea .help-printdoc h2{font-size:14.5px;margin:20px 0 6px;break-after:avoid}#printArea .help-printdoc table{break-inside:avoid}#printArea .help-note,#printArea .help-warn{border:1px solid #999;border-radius:8px;padding:9px 11px;margin:9px 0}}
 </style>
 <style>
 /* ===== Redesign 1.6 — command center sinematik (visual saja) ===== */
@@ -657,14 +691,14 @@ html[data-theme=dark] .bAdded{background:rgba(15,118,110,.3);color:#5eead4;borde
 <div class="k">FMS MHKN · BIOMEDIS · MAYAPADA HOSPITAL KUNINGAN</div>
 <h1>IPM &amp; PPM Alat Kesehatan — Metode EM</h1>
 <p class="hsub">Command center jadwal IPM &amp; kalibrasi 2026 dan checklist PPM alat kesehatan: scan QR label alat, formulir + foto bukti, sampai evaluasi target mutu 90%.</p>
-<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>＋ Tambah Alat</span><span>Lapor Kerusakan · EM dinamis</span><span>Versi 1.9.0</span></div>
+<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>＋ Tambah Alat</span><span>Lapor Kerusakan · EM dinamis</span><span>Versi 1.9.1</span></div>
 </div>
 </header>
 <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div><b>Versi statis (link publik):</b> data realisasi, formulir PPM, foto bukti, temuan, laporan kerusakan (EM dinamis), dan perubahan unit hanya tersimpan di <b>browser perangkat ini</b> (localStorage) dan <b>belum tersinkron antar teknisi</b>. Gunakan menu <b>Data</b> untuk ekspor/impor JSON sebagai backup atau pindah HP. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.</div></div>
 <nav id="tabs"></nav>
 <nav id="bnav" aria-label="Navigasi bawah"></nav>
 <main id="app"><div class="skel" aria-label="Memuat data"><i style="height:210px"></i><i style="height:96px"></i><i style="height:150px"></i></div></main>
-<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Kerusakan alat menaikkan komponen Insiden sehingga EM aktif dan frekuensi IPM bisa berubah (Risiko dasar tetap). Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.9.0 · diperbarui 16 Desember 2026.</footer>
+<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Kerusakan alat menaikkan komponen Insiden sehingga EM aktif dan frekuensi IPM bisa berubah (Risiko dasar tetap). Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.9.1 · diperbarui 16 Desember 2026.</footer>
 <div id="modal" hidden></div>
 <div id="toast" hidden role="status"></div>
 <div id="printArea"></div>
@@ -3570,7 +3604,7 @@ function cetakView(){
 }
 
 // ---------- Versi, pengingat backup, kualitas data, bantuan ----------
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 const APP_UPDATED='16 Desember 2026';
 const EXPORT_KEY='ipm-ppm-mhkn-last-export';
 function lastExport(){try{return localStorage.getItem(EXPORT_KEY)||''}catch(e){return ''}}
@@ -3641,58 +3675,358 @@ function dataQualityHtml(){
   h+='<div class="alert green">Tidak ada realisasi tanpa pelaksana/tanggal dan tidak ada serial dobel pada data browser ini.</div>';
  return h;
 }
+// ---------- Pusat belajar / manual lengkap (v1.9.1) ----------
+const HELP_PATHS=[
+ ['semua','Semua topik','Daftar isi lengkap manual web ini.'],
+ ['baru','Pengguna baru','Baru pertama kali membuka web? Mulai dari sini.'],
+ ['teknisi','Teknisi PPM','Alur kerja di depan alat: scan, checklist, kerusakan.'],
+ ['admin','Admin / Biomedis','Kelola alat, EM, temuan, mutu, dan data.'],
+ ['laporan','Laporan & cetak','Rekap, dokumen A4, Excel, dan stiker QR.']];
+const HELP_TOPICS=[
+{id:'gambaran',g:'Mulai dari sini',t:'1. Gambaran umum web IPM/PPM MHKN',tab:'dash',tabLabel:'Buka Dashboard',paths:'baru admin teknisi laporan',kw:'ipm ppm em tujuan 656 unit jenis ruangan tahun 2026 siapa memakai',
+b:`<p>Web ini adalah alat bantu kerja tim FMS/Biomedis Mayapada Hospital Kuningan untuk merencanakan, mengerjakan, dan melaporkan pemeliharaan alat kesehatan.</p>
+<ul>
+<li><b>IPM</b> = Inspeksi &amp; Pemeliharaan Preventif: pemeriksaan berkala agar alat tetap aman dan berfungsi.</li>
+<li><b>PPM</b> = <i>Planned Preventive Maintenance</i>: pelaksanaan IPM yang terjadwal, di web ini dikerjakan lewat formulir checklist per alat.</li>
+<li><b>EM</b> = <i>Equipment Management</i>: nilai prioritas alat dari rumus <b>Fungsi + Risiko + Pemeliharaan + Insiden</b>. EM menentukan seberapa sering alat di-IPM.</li>
+</ul>
+<p>Data awal yang tertanam di web: <b>656 unit, 122 jenis alat, 28 ruangan</b>, tahun acuan <b>2026</b>, dan <b>207 unit EM ≥ 15</b> (kelompok prioritas indikator mutu). Rencana IPM setahun dan bulan kalibrasi tiap alat sudah terisi dari file jadwal MHKN metode EM.</p>
+<p><b>Siapa memakai apa:</b> teknisi memakai Scan QR, PPM &amp; Checklist, dan Lapor Kerusakan di lapangan; admin/Biomedis memakai Inventaris, Tambah Alat, Temuan, Evaluasi Mutu, Template, dan Data; pimpinan/admin laporan memakai Pengingat (rekap mingguan) dan Cetak Hasil.</p>
+<div class="help-note">Web ini versi statis: isian tersimpan di browser HP/komputer masing-masing dan belum tersinkron antar teknisi. Penjelasannya ada di topik 18 — baca sebelum mulai mengisi data penting.</div>`},
+{id:'mulai',g:'Mulai dari sini',t:'2. Cara mulai: navigasi, tema, dan mencari alat',tab:'inventaris',tabLabel:'Buka Inventaris',paths:'baru teknisi admin',kw:'buka web navigasi hp desktop menu bawah tema gelap terang cari alat badge pengingat',
+b:`<ol>
+<li>Buka alamat web dari browser HP atau komputer. Tidak perlu login dan tidak perlu memasang aplikasi.</li>
+<li><b>Di HP</b> navigasi ada di bawah layar: Dashboard, Inventaris, tombol besar <b>Scan QR</b> di tengah, PPM, dan <b>Menu</b> (membuka semua menu: Pengingat, ＋ Tambah Alat, Jadwal &amp; Realisasi, Temuan, Evaluasi Mutu, Cetak Hasil, Cetak Stiker QR, Bantuan, Template, Data).</li>
+<li><b>Di komputer</b> semua menu tampil sebagai tab di bagian atas halaman.</li>
+<li>Tombol bulan/matahari di kanan atas header mengganti <b>mode terang/gelap</b>. Pilihan tersimpan di browser ini.</li>
+<li>Mencari alat: buka <b>Inventaris</b>, ketik nama alat, merk, ruangan, atau serial pada kotak pencarian. Bisa juga langsung <b>Scan QR</b> pada stiker alat.</li>
+<li>Angka merah pada tombol <b>Menu</b> di HP (dan pada tab <b>Pengingat</b> di komputer) adalah jumlah hal yang perlu perhatian (jatuh tempo, terlambat, temuan kritis, tag-out, kerusakan terbuka). Semakin besar angkanya, semakin banyak yang harus ditindaklanjuti.</li>
+</ol>
+<div class="help-note">Header halaman menampilkan ringkasan 656 unit · 122 jenis · 28 ruangan · target mutu 90% · versi web. Pastikan penanda versinya yang terbaru sebelum bekerja (lihat topik 21 bila versi belum berubah).</div>`},
+{id:'dashboard',g:'Menu demi menu',t:'3. Dashboard: membaca semua kartu dan grafik',tab:'dash',tabLabel:'Buka Dashboard',paths:'baru admin teknisi',kw:'dashboard kpi kartu gauge mutu beban bulanan grafik temuan tag out kerusakan aksi cepat',
+b:`<p>Dashboard adalah ringkasan kondisi pemeliharaan saat ini. Bagian-bagiannya:</p>
+<ul>
+<li><b>Lingkaran persen (gauge) Mutu IPM EM ≥ 15</b>: persentase alat EM ≥ 15 yang seluruh jadwal IPM-nya sampai bulan berjalan sudah selesai. Targetnya <b>90%</b>.</li>
+<li><b>Kartu aksi cepat</b>: Scan QR Alat, Pengingat, Cetak Hasil, Rekap Mingguan, Cetak Stiker QR, dan ＋ Tambah Alat — jalan pintas ke pekerjaan paling sering.</li>
+<li><b>Kartu KPI</b>: total unit/jenis/ruangan; alat EM ≥ 15; rencana IPM 2026 dan yang sudah tercatat selesai; rencana kalibrasi (termasuk jumlahnya di September); IPM/PPM bulan berjalan selesai dari total jatuh tempo; temuan terbuka dan yang kritis.</li>
+<li><b>Kerusakan &amp; EM dinamis</b>: jumlah alat yang EM-nya naik karena kerusakan, yang baru masuk EM ≥ 15 karena kerusakan, kerusakan terbuka per kelas, dan alat rusak berulang. Klik kartunya untuk melihat daftar alatnya di Inventaris.</li>
+<li><b>Beban IPM per bulan</b>: grafik batang 12 bulan. Batang merah = puncak IPM, kuning = bulan kalibrasi menumpuk (September), garis biru = bulan berjalan. Klik batang untuk membuka Jadwal bulan itu.</li>
+<li><b>Komposisi frekuensi IPM</b>: berapa unit T (tiap 4 bulan), S (tiap 6 bulan), A (1×/tahun), dan – (sesuai keperluan).</li>
+<li><b>Ruangan dengan alat terbanyak</b> dan <b>Perlu ditinjau</b>: peringatan penumpukan September, unit tanpa bulan kalibrasi, puncak IPM, dan temuan kritis terbuka.</li>
+</ul>`},
+{id:'pengingat',g:'Menu demi menu',t:'4. Pengingat & Rekap Mingguan',tab:'pengingat',tabLabel:'Buka Pengingat',paths:'admin teknisi laporan baru',kw:'pengingat rekap mingguan jatuh tempo terlambat kalibrasi temuan kritis tag out draft rusak berulang salin whatsapp unduh',
+b:`<p>Menu <b>Pengingat</b> mengumpulkan semua yang butuh tindakan, supaya tidak ada jadwal terlewat:</p>
+<ul>
+<li><b>IPM/PPM bulan ini belum selesai</b> — sisa jatuh tempo bulan berjalan, termasuk berapa yang EM ≥ 15, dirinci per ruangan. Klik untuk membuka daftar kerja PPM ruangan/bulan itu.</li>
+<li><b>Kegiatan terlambat</b> — jadwal bulan-bulan sebelumnya yang belum selesai.</li>
+<li><b>Kalibrasi belum selesai</b> bulan ini dan bulan depan.</li>
+<li><b>Temuan kritis / temuan terbuka</b>, <b>alat tag-out</b>, dan <b>draft PPM menggantung</b> (formulir yang belum dikunci).</li>
+<li><b>Kerusakan berat/keselamatan belum terverifikasi</b>, <b>alat EM naik karena kerusakan</b>, dan <b>alat rusak berulang</b>.</li>
+</ul>
+<p><b>Rekap Mingguan</b> di menu ini adalah teks siap kirim berisi pencapaian, sisa pekerjaan, keterlambatan, mutu EM ≥ 15, temuan, dan kerusakan. Cara mengirimnya:</p>
+<ol>
+<li>Buka Pengingat, gulir ke kotak Rekap Mingguan, periksa isinya (teks dibuat dari data terbaru browser ini).</li>
+<li>Tekan <b>Salin</b> lalu tempel di WhatsApp, atau <b>Bagikan</b> bila browser mendukung, atau <b>Unduh .txt</b> untuk disimpan/dilampirkan.</li>
+</ol>
+<div class="help-note">Karena data belum tersinkron, rekap dari HP teknisi hanya berisi isian HP itu. Rekap resmi tim sebaiknya dibuat dari perangkat admin yang datanya paling lengkap (atau setelah impor JSON dari teknisi).</div>`},
+{id:'inventaris',g:'Menu demi menu',t:'5. Inventaris: cari, filter, dan detail alat',tab:'inventaris',tabLabel:'Buka Inventaris',paths:'teknisi admin baru',kw:'inventaris cari filter kartu detail em dasar aktif riwayat edit hapus cetak qr lapor kerusakan urutan',
+b:`<ol>
+<li>Ketik kata kunci (nama/merk/ruangan/serial), saring per <b>ruangan</b> dan <b>frekuensi</b> (T/S/A/–), lalu atur <b>urutan</b>: bawaan, nama A–Z, EM tertinggi, ruangan, atau jadwal IPM terdekat.</li>
+<li>Filter khusus kerusakan: <b>Semua alat</b>, <b>EM naik karena kerusakan</b>, <b>Rusak berulang</b>, <b>Kerusakan terbuka</b>, <b>Tag-out</b>, <b>Baru masuk EM ≥ 15</b>.</li>
+<li>Setiap kartu menampilkan nama, ruangan, merk, serial, EM aktif (dan EM dasar bila berbeda), frekuensi, jadwal IPM terdekat, bulan kalibrasi, serta tanda kerusakan/tag-out/rusak berulang bila ada.</li>
+<li>Tombol di kartu: <b>Detail</b>, <b>Edit Alat</b>, <b>Hapus Alat</b> (merah), <b>Cetak QR</b>, dan <b>Lapor Kerusakan</b>.</li>
+<li><b>Detail alat</b> menampilkan rincian EM (F + R + M + Insiden aktif = EM aktif, dibandingkan EM dasar), kategori tiap komponen, peta jadwal 12 bulan (IPM dan kalibrasi), riwayat kerusakan &amp; perubahan EM, riwayat PPM (dengan foto bukti dan tombol Cetak hasil), riwayat kalibrasi, dan temuan alat itu.</li>
+</ol>
+<div class="help-note">Contoh membaca kartu: “EM 15 (dasar 13)” berarti EM dasar alat 13, tetapi kerusakan menaikkan Insiden aktif +2 sehingga EM aktif 15 dan alat masuk kelompok prioritas EM ≥ 15.</div>`},
+{id:'tambah',g:'Menu demi menu',t:'6. Tambah / Edit / Hapus / Pulihkan Alat',tab:'tambah',tabLabel:'Buka ＋ Tambah Alat',paths:'admin',kw:'tambah alat edit hapus pulihkan urungkan serial duplikat field wajib kategori pratinjau em frekuensi',
+b:`<p><b>Menambah alat baru:</b></p>
+<ol>
+<li>Buka menu <b>＋ Tambah Alat</b> (tab atas, sheet Menu HP, kartu aksi cepat Dashboard, atau tombol besar di kepala Inventaris).</li>
+<li>Isi <b>nama/jenis alat</b> (boleh memilih jenis yang sudah ada atau mengetik jenis baru), <b>merk</b>, <b>serial</b>, dan <b>ruangan</b> (boleh ruangan baru). Nama, serial, dan ruangan wajib diisi.</li>
+<li>Pilih kategori <b>Fungsi (F)</b>, <b>Risiko (R)</b>, <b>Pemeliharaan (M)</b>, dan <b>Insiden awal</b>. Pratinjau EM, frekuensi IPM, dan bulan-bulan jadwal langsung terhitung saat kategori diubah.</li>
+<li>Tentukan <b>bulan mulai jadwal IPM</b> dan <b>bulan kalibrasi</b> (boleh dikosongkan bila belum tahu), tambah catatan bila perlu, lalu <b>Simpan Alat Baru</b>.</li>
+<li>Alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR. Setelah simpan ada tawaran mencetak stiker QR-nya — cetak dan tempel di alat.</li>
+</ol>
+<p><b>Serial duplikat:</b> bila serial yang sama sudah dipakai alat lain, web memberi peringatan. Periksa dulu — bisa jadi alat yang sama sudah terdaftar, atau serial tertukar. Jangan memaksa simpan sebelum yakin.</p>
+<p><b>Edit Alat</b> (di kartu/detail Inventaris) membuka formulir yang sama dengan data terisi; simpan dengan <b>Simpan Perubahan Alat</b>. Mengubah kategori F/R/M/Insiden mengubah EM dasar dan jadwal berikutnya, tetapi riwayat PPM/temuan/kerusakan yang sudah tercatat tidak hilang.</p>
+<p><b>Hapus Alat</b> memakai konfirmasi dua langkah agar tidak terhapus karena salah sentuh. Setelah terhapus muncul tombol <b>Urungkan</b>. Alat yang terhapus juga bisa <b>dipulihkan</b> dari daftar alat terhapus di menu ＋ Tambah Alat. Selama terhapus, alat tidak muncul di inventaris/jadwal/laporan; riwayatnya ikut kembali saat dipulihkan.</p>`},
+{id:'em',g:'Metode EM',t:'7. Metode EM lengkap: rumus, kategori, dan frekuensi',tab:'inventaris',tabLabel:'Lihat EM di Inventaris',paths:'admin baru teknisi',kw:'metode em rumus fungsi risiko pemeliharaan insiden kategori ambang frekuensi t s a target mutu 90 contoh hitung',
+b:`<p><b>Rumus: EM = Fungsi (F) + Risiko (R) + Pemeliharaan (M) + Insiden.</b> Semakin tinggi EM, semakin penting/kritis alat itu dan semakin sering harus di-IPM.</p>
+<table class="help-tbl"><tr><th>Komponen</th><th>Nilai</th><th>Arti kategori (dari rendah ke tinggi)</th></tr>
+<tr><td><b>F — Fungsi</b></td><td>1–10</td><td>1 Lain-lain tidak berhubungan dengan pasien · 2 Lain-lain berhubungan dengan pasien · 3 Komputer &amp; terkait · 4 Aksesori lab · 5 Analisa di laboratorium · 6 Monitoring kondisi fisik &amp; USG diagnostik · 7 Monitoring bedah/ICU &amp; radiologi · 8 Terapi fisik &amp; pengobatan · 9 Peralatan bedah &amp; perawatan intensif · 10 Penunjang kehidupan / terapi radiasi</td></tr>
+<tr><td><b>R — Risiko</b></td><td>1–5</td><td>1 Tidak menyebabkan risiko signifikan · 2 Risiko minimal · 3 Terapi tidak tepat &amp; kesalahan diagnosis · 4 Pasien/operator luka · 5 Kematian pasien</td></tr>
+<tr><td><b>M — Pemeliharaan</b></td><td>1–5</td><td>1 Minimal · 2 Di bawah rata-rata · 3 Rata-rata · 4 Di atas rata-rata · 5 Perlu perhatian khusus</td></tr>
+<tr><td><b>Insiden</b></td><td>−2 s.d. +2</td><td>−2 jauh di bawah rata-rata · −1 di bawah rata-rata · 0 rata-rata/belum ada data · +1 di atas rata-rata · +2 sering/berulang</td></tr></table>
+<table class="help-tbl"><tr><th>EM aktif</th><th>Frekuensi IPM</th><th>Arti</th></tr>
+<tr><td>≥ 20</td><td><b>T</b></td><td>Tiap 4 bulan (3×/tahun)</td></tr>
+<tr><td>15–19</td><td><b>S</b></td><td>Tiap 6 bulan (2×/tahun) — masuk indikator mutu</td></tr>
+<tr><td>12–14</td><td><b>A</b></td><td>1×/tahun</td></tr>
+<tr><td>&lt; 12</td><td><b>–</b></td><td>Sesuai keperluan (tidak terjadwal rutin)</td></tr></table>
+<p><b>EM ≥ 15</b> adalah kelompok prioritas: kepatuhan IPM dan kalibrasinya diukur sebagai indikator mutu dengan <b>target 90%</b> (lihat topik 14).</p>
+<p><b>Contoh hitung:</b> Defibrillator F=10 (penunjang kehidupan) + R=5 + M=3 + Insiden 0 = <b>EM 18</b> → frekuensi S (tiap 6 bulan) dan masuk EM ≥ 15. Alat lain F=6 + R=3 + M=3 + Insiden 0 = EM 12 → frekuensi A (1×/tahun); bila rusak berat, Insiden aktif naik +2 menjadi EM 14 (tetap A), dan bila rusak lagi dalam 12 bulan tetap +2 (batas maksimum).</p>`},
+{id:'emdinamis',g:'Metode EM',t:'8. EM dinamis: kerusakan menaikkan komponen Insiden',tab:'inventaris',tabLabel:'Buka Inventaris',paths:'teknisi admin',kw:'em dinamis lapor kerusakan ringan sedang berat keselamatan poin masa pengaruh rusak berulang batas pratinjau verifikasi koreksi batal anti dobel ipm tambahan 30 hari',
+b:`<p>Sejak versi 1.9.0, kerusakan alat <b>menaikkan komponen Insiden</b> sehingga EM aktif dan frekuensi IPM bisa berubah. <b>Risiko dasar tidak diubah</b> — yang bergerak hanya Insiden aktif, dibatasi <b>−2 sampai +2</b>.</p>
+<p><b>Cara melapor:</b> tekan <b>Lapor Kerusakan</b> di kartu/detail Inventaris, hasil scan QR, atau <b>Catat sebagai kerusakan</b> di menu Temuan. Isi tanggal, sumber laporan, gejala, dampak ke pemakaian, kelas kerusakan, nomor tiket (bila ada), foto bukti, pelapor, penanggung jawab, dan target selesai. <b>Pratinjau</b> menunjukkan EM dan frekuensi sebelum–sesudah sebelum disimpan — periksa dulu, baru simpan.</p>
+<table class="help-tbl"><tr><th>Kelas</th><th>Poin Insiden</th><th>Masa pengaruh</th><th>Kapan dipakai</th></tr>
+<tr><td><b>Ringan</b></td><td>+1</td><td>6 bulan</td><td>Alat masih bisa dipakai aman, gangguan kecil, selesai tanpa ganti komponen utama.</td></tr>
+<tr><td><b>Sedang</b></td><td>+1</td><td>12 bulan</td><td>Fungsi utama terganggu, alat tidak bisa dipakai sementara, perlu ganti komponen, atau downtime &gt;4–24 jam.</td></tr>
+<tr><td><b>Berat</b></td><td>+2</td><td>12 bulan</td><td>Alat berhenti/tag-out, downtime &gt;24 jam, komponen utama rusak, atau hasil ukur/kalibrasi tidak laik.</td></tr>
+<tr><td><b>Keselamatan</b></td><td>+2</td><td>24 bulan</td><td>Menimbulkan insiden keselamatan, near miss, atau potensi cedera/kesalahan terapi/diagnosis.</td></tr></table>
+<ul>
+<li>Poin berlaku <b>sejak kerusakan dilaporkan</b>; masa pengaruh dihitung sejak <b>perbaikan terverifikasi</b>. Setelah masa itu lewat tanpa kerusakan baru, poin turun dan EM kembali seperti semula — riwayatnya tetap tersimpan.</li>
+<li><b>Rusak kedua kali dalam 12 bulan</b> langsung poin +2. <b>Ketiga kali</b> tetap +2 dan alat ditandai <b>rusak berulang — perlu analisis akar masalah</b> dan evaluasi penggantian.</li>
+<li>Status perbaikan berjalan: <b>Dilaporkan → Dikerjakan → Menunggu suku cadang/vendor → Selesai diperbaiki → Terverifikasi</b>. Penutupan lewat <b>Selesai &amp; verifikasi</b> di detail alat: isi tindakan, komponen diganti, downtime, hasil uji fungsi (wajib untuk Berat/Keselamatan), status akhir, pelaksana, verifikator, dan foto sesudah.</li>
+<li>Salah kelas? Gunakan <b>koreksi kelas</b> dengan alasan (tercatat siapa mengubah). Salah catat sama sekali? <b>Batalkan</b> kejadian — poinnya tidak dihitung, tetapi catatannya tetap ada sebagai jejak audit.</li>
+<li><b>Anti dobel:</b> temuan PPM yang gagal dan kalibrasi tidak laik otomatis menjadi <i>satu</i> kejadian kerusakan; jangan melapor ulang kejadian yang sama secara manual.</li>
+<li><b>Dampak jadwal:</b> bila interval IPM menjadi lebih rapat (mis. A→S), IPM tambahan dihitung dari IPM terakhir selesai; bila tanggal hasil hitung sudah lewat, batasnya <b>maksimal 30 hari sejak EM berubah</b> (kecuali alat masih tag-out). IPM tambahan ini muncul di Jadwal, Pengingat, dan rekap.</li>
+</ul>
+<div class="help-warn">Alat rusak berat/keselamatan wajib tag-out dan tidak boleh dipakai, berapa pun EM-nya. Keselamatan tidak menunggu skor.</div>`},
+{id:'jadwal',g:'Menu demi menu',t:'9. Jadwal & Realisasi',tab:'jadwal',tabLabel:'Buka Jadwal & Realisasi',paths:'teknisi admin laporan',kw:'jadwal realisasi bulanan ruangan frekuensi interval centang selesai terlambat unduh csv hubungan ppm',
+b:`<ol>
+<li>Pilih <b>bulan</b>, saring jenis kegiatan (<b>Semua / IPM / Kalibrasi</b>) dan <b>ruangan</b>, atau cari nama/serial alat.</li>
+<li>Setiap baris adalah satu kegiatan terjadwal: alat, ruangan, merk, serial, EM, dan tanda kerusakan/tag-out/IPM tambahan bila ada. Ringkasan di atas menunjukkan berapa selesai, belum, dan persennya.</li>
+<li>Untuk mencatat selesai manual: isi <b>tanggal</b> dan <b>pelaksana</b> di bagian atas, lalu centang kegiatan. Catatan bisa diubah lewat <b>Ubah catatan</b>.</li>
+<li><b>Unduh CSV</b> tersedia per bulan dan setahun untuk diolah di Excel.</li>
+</ol>
+<p><b>Hubungan dengan PPM:</b> cara resmi mencatat IPM adalah lewat formulir PPM (topik 10) — PPM yang dikunci otomatis menandai realisasi IPM bulan itu selesai, lengkap dengan checklist dan foto bukti. Centang manual di Jadwal hanya untuk kegiatan tanpa formulir, misalnya kalibrasi vendor atau IPM yang sudah dikerjakan sebelum memakai web ini.</p>
+<p>Kegiatan bulan yang sudah lewat dan belum dicentang berstatus <b>terlambat</b> dan muncul di Pengingat serta rekap mingguan. Frekuensi alat menentukan intervalnya: T tiap 4 bulan, S tiap 6 bulan, A 1×/tahun, – sesuai keperluan.</p>`},
+{id:'ppm',g:'Menu demi menu',t:'10. PPM & Checklist langkah demi langkah',tab:'ppm',tabLabel:'Buka PPM & Checklist',paths:'teknisi baru',kw:'ppm checklist daftar kerja penugasan scan pilih alat baik perlu perbaikan tidak baik na catatan pengukuran kritis foto bukti draft tanda tangan verifikator laik tag out kunci temuan otomatis',
+b:`<ol>
+<li>Buka <b>PPM &amp; Checklist</b>. Daftar kerja berasal dari jadwal: saring <b>Bulan terpilih / Terlambat / Mendatang / Semua belum / Selesai</b>, bulan, ruangan, frekuensi, atau cari alat. Urutannya bulan terdekat dan EM tertinggi dulu. Nama teknisi penanggung jawab bisa diisi pada tiap tugas (penugasan).</li>
+<li>Di depan alat, lebih cepat <b>Scan QR</b> labelnya lalu tekan <b>Mulai/Lanjutkan PPM</b>; atau tekan <b>Mulai PPM</b> pada tugas di daftar. <b>Periksa serial di layar sama dengan serial di alat</b> sebelum mulai.</li>
+<li>Formulir berisi checklist universal + item khusus keluarga alat. Isi tanggal, pelaksana, verifikator ruangan, dan kondisi awal/keluhan.</li>
+<li>Untuk tiap item pilih <b>Baik / Perlu perbaikan / Tidak baik / N/A</b>. Item yang gagal (Perlu perbaikan/Tidak baik) <b>wajib diberi catatan</b>. Bila ada kolom pengukuran, isi angka hasil ukur beserta satuannya.</li>
+<li>Item bertanda <b>KRITIS</b> yang gagal membuat alat wajib <b>Tidak Laik + tag-out</b> — pilihan status laik terkunci sampai item itu diperbaiki dan diverifikasi ulang.</li>
+<li>Tambahkan <b>foto bukti maksimal 6</b>: kondisi alat, nameplate/serial, hasil ukur, atau temuan. Foto otomatis dikompres, tampil di riwayat, dan ikut dokumen cetak. Jangan memotret pasien/data pasien.</li>
+<li>Isi suku cadang/consumable, tindakan, dan rekomendasi. <b>Draft tersimpan otomatis</b> di browser ini setiap perubahan — aman bila halaman tertutup atau HP terkunci; draft menggantung terlihat di Pengingat.</li>
+<li>Gambar <b>tanda tangan</b> pelaksana di layar, tentukan <b>status akhir</b>: <b>Laik operasi</b>, <b>Laik dengan catatan</b> (boleh dipakai, ada tindak lanjut), atau <b>Tidak laik - tag out</b> (dikarantina, tidak boleh dipakai).</li>
+<li>Tekan <b>Selesai &amp; kunci PPM</b>. Formulir terkunci, realisasi IPM bulan itu otomatis selesai, temuan tindak lanjut dibuat otomatis dari item gagal, dan temuan gagal tercatat sebagai satu kejadian kerusakan untuk EM dinamis.</li>
+</ol>
+<div class="help-warn">Checklist di web adalah panduan generik dan belum menggantikan manual pabrikan, SPO MHKN, serta kalibrasi/uji resmi. Bila ragu pada item keselamatan, perlakukan sebagai gagal dan tag-out.</div>`},
+{id:'scanqr',g:'Menu demi menu',t:'11. Scan QR alat',tab:'qrlabel',tabLabel:'Buka Cetak Stiker QR',paths:'teknisi baru',kw:'scan qr kamera belakang izin fallback ketik serial unggah gambar label lama hasil scan masalah kamera',
+b:`<ol>
+<li>Tekan <b>Scan QR Alat</b> (tombol besar tengah navigasi bawah HP, kartu Dashboard, atau di menu Bantuan ini).</li>
+<li>Izinkan kamera bila browser meminta. Kamera belakang menyala; arahkan ke stiker QR jarak ±15–30 cm, cahaya cukup, QR memenuhi kotak bingkai, tahan sebentar sampai terbaca.</li>
+<li>Kartu unit muncul: nama, serial, ruangan, EM, jadwal terdekat. Dari situ bisa <b>Mulai/Lanjutkan PPM</b>, membuka detail, atau <b>Lapor Kerusakan</b>. Selalu cocokkan serial di layar dengan serial fisik alat.</li>
+</ol>
+<p><b>Kamera tidak bisa dipakai?</b> Di jendela scan selalu ada cadangan: <b>ketik serial/kode alat</b> atau <b>unggah foto/gambar QR</b>. Keduanya membuka unit yang sama.</p>
+<p><b>Pemecahan masalah kamera:</b> pastikan membuka alamat HTTPS (GitHub Pages/Muse sudah HTTPS); izinkan kamera di pengaturan situs browser; tutup aplikasi lain yang memakai kamera; bersihkan lensa; hindari pantulan cahaya pada stiker; bila stiker rusak/pudar, cetak ulang di menu Cetak Stiker QR. Label lama yang kodenya berisi serial tetap dikenali selama serialnya sama dengan data.</p>
+<div class="help-note">Pembuat dan pembaca QR tertanam di web, jadi scan dan cetak stiker tetap jalan tanpa internet setelah halaman termuat. Kamera tetap butuh izin browser.</div>`},
+{id:'temuan',g:'Menu demi menu',t:'12. Temuan & tindak lanjut',tab:'temuan',tabLabel:'Buka Temuan',paths:'teknisi admin',kw:'temuan tindak lanjut sumber penanggung jawab target tutup verifikasi ulang tag out karantina kerusakan em kritis',
+b:`<p><b>Temuan</b> adalah masalah yang ditemukan saat PPM (item checklist gagal) dan harus ditindaklanjuti sampai tuntas. Temuan kritis berasal dari item KRITIS yang gagal.</p>
+<ol>
+<li>Buka menu <b>Temuan</b>: daftar temuan terbuka (kritis ditandai merah) dan yang sudah tertutup, lengkap dengan alat, ruangan, serial, dan prioritas.</li>
+<li>Tetapkan <b>penanggung jawab</b> dan <b>target selesai</b> pada tiap temuan.</li>
+<li>Alat dengan temuan kritis terbuka wajib <b>tag-out/karantina</b>: beri tanda fisik di alat dan jangan digunakan sampai selesai.</li>
+<li>Setelah diperbaiki, lakukan <b>verifikasi ulang</b> (uji fungsi/item yang gagal dicek kembali), lalu <b>Tutup temuan</b> dengan catatan tindak lanjutnya.</li>
+</ol>
+<p><b>Hubungan ke kerusakan &amp; EM:</b> temuan PPM yang gagal otomatis tercatat sebagai satu kejadian kerusakan sehingga EM aktif naik sesuai kelasnya (topik 8) — tidak dihitung dua kali. Tombol <b>Catat sebagai kerusakan</b> dipakai bila temuan lama belum terhubung ke kejadian kerusakan. Menutup temuan tidak langsung menurunkan EM; poin Insiden turun setelah masa pengaruhnya lewat.</p>`},
+{id:'kalibrasi',g:'Menu demi menu',t:'13. Kalibrasi: jadwal dan pencatatan hasil',tab:'jadwal',tabLabel:'Buka Jadwal & Realisasi',paths:'admin teknisi',kw:'kalibrasi bulan hasil vendor sertifikat tidak laik september 430 226 tanpa bulan kualitas data',
+b:`<ul>
+<li>Tiap alat punya <b>bulan kalibrasi</b> tahunan (ditampilkan di kartu Inventaris, detail alat, dan stiker QR). Kegiatan kalibrasi muncul di Jadwal &amp; Realisasi dan Pengingat.</li>
+<li>Mencatat hasil: buka <b>detail alat</b> di Inventaris, isi formulir kalibrasi — tanggal, pelaksana/vendor, nomor sertifikat, hasil (laik/tidak laik), dan bulan kalibrasi berikutnya — lalu <b>Simpan kalibrasi</b>. Riwayatnya tampil di detail alat dan laporan.</li>
+<li>Hasil <b>tidak laik</b> wajib tag-out dan otomatis tercatat sebagai kejadian kerusakan kelas Berat untuk EM dinamis, sampai diperbaiki/dikalibrasi ulang dan terverifikasi.</li>
+</ul>
+<div class="help-note"><b>Catatan kualitas data:</b> data awal memuat <b>430 kalibrasi menumpuk di September</b> dan <b>226 unit tanpa bulan kalibrasi</b>. Ini bukan kesalahan web — perlu pemerataan jadwal dan keputusan tim Biomedis. Panel cek kualitas data di menu Data mendaftar unit-unit itu, dengan prioritas EM ≥ 15 tanpa bulan kalibrasi.</div>`},
+{id:'mutu',g:'Menu demi menu',t:'14. Evaluasi Mutu EM ≥ 15 (target 90%)',tab:'evaluasi',tabLabel:'Buka Evaluasi Mutu',paths:'admin laporan',kw:'evaluasi mutu em 15 target 90 kepatuhan ipm kalibrasi pencapaian membaca angka',
+b:`<p>Menu <b>Evaluasi Mutu</b> mengukur kepatuhan alat prioritas <b>EM ≥ 15</b> terhadap <b>target 90%</b>, terpisah untuk IPM dan kalibrasi.</p>
+<ul>
+<li>Pilih <b>bulan evaluasi</b>. Alat dinyatakan <b>patuh</b> bila <i>seluruh</i> jadwalnya sampai bulan itu tercatat selesai — satu jadwal terlewat membuat alat tidak patuh.</li>
+<li>Kartu menampilkan persen, jumlah alat patuh dari total EM ≥ 15, dan status Tercapai/Belum tercapai. Tabel di bawahnya menunjukkan rencana vs realisasi tiap bulan.</li>
+<li>Angka dipengaruhi oleh: realisasi IPM (PPM terkunci/centang Jadwal), pencatatan kalibrasi, alat yang baru masuk EM ≥ 15 karena kerusakan (penyebut bertambah), dan alat tambah/hapus/edit kategori.</li>
+</ul>
+<p>Cara menaikkan angka: selesaikan sisa jadwal EM ≥ 15 bulan berjalan dan yang terlambat lebih dulu — daftarnya ada di Pengingat dan rekap mingguan. Jangan mengarang realisasi: angka mutu hanya sah bila pekerjaannya benar-benar dilakukan dan tercatat.</p>`},
+{id:'cetak',g:'Laporan & cetak',t:'15. Cetak Hasil: lima dokumen A4',tab:'cetak',tabLabel:'Buka Cetak Hasil',paths:'laporan admin',kw:'cetak hasil laporan bulanan ppm per unit rekap tahunan per ruangan per teknisi filter pratinjau unduh html excel pdf hp desktop kerusakan em aktif',
+b:`<p>Menu <b>Cetak Hasil</b> membuat lima dokumen A4 siap dilaporkan:</p>
+<ol>
+<li><b>Laporan Bulanan</b> — rencana vs realisasi, hasil per unit, yang belum selesai, temuan, kerusakan/EM aktif, dan pengesahan.</li>
+<li><b>Hasil PPM per Unit</b> — checklist, pengukuran, foto bukti, kesimpulan, dan tanda tangan satu formulir PPM.</li>
+<li><b>Rekap Tahunan</b> — 12 bulan rencana vs realisasi, mutu EM ≥ 15, dan grafik.</li>
+<li><b>Laporan per Ruangan</b> — beban &amp; penyelesaian tiap ruangan, sisa EM ≥ 15, temuan.</li>
+<li><b>Laporan per Teknisi</b> — beban &amp; penyelesaian tiap pelaksana, hasil PPM, temuan.</li>
+</ol>
+<ol>
+<li>Pilih jenis dokumen, atur <b>filter</b> (bulan, ruangan, status, teknisi, kata kunci) dan nama penanggung jawab/verifikator/pencetak untuk tanda tangan.</li>
+<li>Periksa <b>pratinjau A4</b> di layar — yang tercetak persis seperti pratinjau, lengkap header/footer dan nomor halaman.</li>
+<li>Tekan <b>Cetak / Simpan PDF</b>, atau <b>Unduh HTML mandiri</b> (file tunggal yang bisa dibuka/dicetak di mana saja), atau <b>Unduh Excel (.xls)</b> untuk diolah lagi.</li>
+</ol>
+<p>Di HP, dialog cetak membuka pilihan printer/PDF bawaan; di komputer tekan tombol yang sama atau Ctrl+P setelah dokumen disiapkan. Bila hasil kosong, longgarkan filter — pratinjau kosong berarti memang tidak ada data yang cocok.</p>`},
+{id:'stiker',g:'Laporan & cetak',t:'16. Cetak Stiker QR alat',tab:'qrlabel',tabLabel:'Buka Cetak Stiker QR',paths:'admin teknisi laporan',kw:'cetak stiker qr label filter pilih ukuran kecil 50x30 sedang 62x40 cetak a4 massal unduh png satuan tips printer kertas uji scan',
+b:`<ol>
+<li>Buka <b>Cetak Stiker QR</b>, saring alat per kata kunci, <b>ruangan</b>, <b>bulan jadwal IPM</b>, atau <b>Hanya EM ≥ 15</b> (contoh: ruangan MCU bulan Desember).</li>
+<li>Centang unit yang mau dicetak, atau <b>Pilih semua hasil filter</b>. Periksa <b>pratinjau label</b>: nama alat, serial, ruangan, EM, IPM terdekat, bulan kalibrasi, dan QR.</li>
+<li>Pilih ukuran: <b>Kecil 50×30 mm</b> (bawaan, QR ±23 mm, ±24 label/lembar A4) atau <b>Sedang 62×40 mm</b> (QR ±32 mm, ±18 label/lembar A4) untuk alat besar/sulit dipindai.</li>
+<li><b>Cetak A4 (n label)</b> untuk cetak massal, <b>Unduh PNG massal</b> untuk file gambar per lembar, atau per unit <b>Cetak label ini / Unduh PNG</b>.</li>
+</ol>
+<p><b>Tips:</b> cetak skala 100% (jangan “fit to page”) agar ukuran label tepat; kertas stiker A4 atau kertas biasa + laminasi lebih awet; gunting mengikuti garis putus-putus; tempel di permukaan rata yang tidak melengkung tajam dan tidak menutupi nameplate/ventilasi; <b>uji scan</b> satu label sebelum mencetak massal. Cetak hitam-putih tetap terbaca.</p>`},
+{id:'template',g:'Menu demi menu',t:'17. Template checklist',tab:'template',tabLabel:'Buka Template',paths:'admin',kw:'template checklist universal keluarga alat versi status pengesahan generik biomedis manual spo',
+b:`<p>Menu <b>Template</b> mengelola item checklist yang muncul di formulir PPM: item <b>universal</b> (semua alat) ditambah item <b>per keluarga alat</b> (122 jenis alat terpetakan ke keluarga-keluarganya).</p>
+<ul>
+<li>Pilih universal/keluarga untuk melihat itemnya: kelompok, nama item, cara cek, kriteria lulus, satuan pengukuran, tanda KRITIS, dan aktif/nonaktif.</li>
+<li>Admin dapat <b>mengedit, menambah, dan menonaktifkan</b> item. Perubahan tersimpan di browser ini dan berlaku untuk formulir PPM berikutnya; formulir yang sudah terkunci tidak berubah.</li>
+<li>Isi <b>versi template</b>, <b>status</b> (draft/disahkan), dan tanggal pengesahan agar jelas acuan yang dipakai.</li>
+</ul>
+<div class="help-warn">Checklist saat ini adalah <b>panduan generik yang belum disahkan tim Biomedis</b>. Ia tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi. Sebelum dipakai sebagai acuan resmi, tim Biomedis perlu meninjau dan mengesahkannya, lalu mengubah statusnya menjadi “disahkan”.</div>`},
+{id:'data',g:'Data & keamanan',t:'18. Data, backup, dan batasan versi statis',tab:'data',tabLabel:'Buka Data',paths:'admin teknisi baru',kw:'data backup localstorage browser hp belum tersinkron ekspor impor json kapan backup pindah hp cache reset penyimpanan foto',
+b:`<div class="help-warn"><b>Penting:</b> semua isian (realisasi, formulir PPM, foto bukti, temuan, kerusakan/EM dinamis, tambah/edit/hapus alat, template) tersimpan di <b>localStorage browser perangkat ini</b> dan <b>belum tersinkron antar teknisi/HP</b>. Isian di HP A tidak terlihat di HP B.</div>
+<ol>
+<li><b>Backup:</b> buka menu <b>Data</b> → <b>Ekspor data JSON</b>. Lakukan berkala (web mengingatkan bila lebih dari 7 hari), setelah pekerjaan besar, dan <b>sebelum membersihkan cache browser atau ganti HP</b>.</li>
+<li><b>Pindah HP / gabung data:</b> di perangkat tujuan buka Data → <b>Impor JSON</b> dan pilih file backup. Impor menggantikan data lokal perangkat itu — ekspor dulu data yang ada bila masih dibutuhkan.</li>
+<li><b>Risiko:</b> membersihkan cache/data browser, mode penyamaran, atau browser yang menghapus penyimpanan dapat menghilangkan isian yang belum diekspor. Data awal 656 unit selalu ada karena tertanam di web; yang hilang adalah isianmu.</li>
+<li><b>Reset data</b> di menu Data menghapus seluruh isian lokal dan kembali ke data awal. Hanya lakukan setelah ekspor dan yakin.</li>
+<li>Menu Data juga menampilkan jumlah isian, <b>ukuran penyimpanan</b> terpakai, versi web, dan <b>panel cek kualitas data</b> (unit tanpa bulan kalibrasi, serial kosong/duplikat, realisasi tanpa pelaksana/tanggal, PPM tanpa verifikator).</li>
+<li>Foto bukti dikompres otomatis, tetapi tetap memakai ruang penyimpanan browser yang terbatas. Bila penyimpanan penuh, ekspor JSON, lalu kurangi foto lama yang tidak perlu.</li>
+</ol>`},
+{id:'keamanan',g:'Data & keamanan',t:'19. Keamanan dan tanggung jawab pengguna',tab:'bantuan',tabLabel:'Tetap di Bantuan',paths:'teknisi admin baru',kw:'keamanan tanggung jawab data pasien verifikasi serial tag out tidak boleh dipakai koreksi alasan foto bukti',
+b:`<ul>
+<li><b>Jangan memasukkan data pasien</b> (nama, nomor rekam medis, foto pasien/layar berisi data pasien) ke catatan, foto bukti, atau nama file. Web ini untuk data alat, bukan data klinis.</li>
+<li><b>Verifikasi serial</b> di layar sama dengan nameplate alat sebelum PPM, Lapor Kerusakan, edit, atau hapus alat. Alat sejenis di ruangan yang sama mudah tertukar.</li>
+<li><b>Alat tag-out tidak boleh digunakan</b> untuk pasien sampai diperbaiki, diverifikasi ulang, dan tanda tag-out dilepas oleh yang berwenang. Sampaikan ke ruangan bahwa alat tidak laik.</li>
+<li><b>Koreksi data harus beralasan:</b> koreksi kelas kerusakan, pembatalan kejadian, edit kategori EM, dan penutupan temuan dicatat dengan alasan/pengubah agar bisa diaudit. Jangan mengubah data hanya agar angka terlihat bagus.</li>
+<li><b>Foto bukti yang tepat:</b> kondisi alat, nameplate/serial, hasil ukur, dan temuan — sebelum dan sesudah perbaikan. Foto harus jelas dan benar-benar dari alat itu.</li>
+<li>Data awal alat (nama, serial, ruangan) tertanam di web; perlakukan tautan web sesuai kebijakan RS dan jangan menyebarluaskan file ekspor JSON ke pihak yang tidak berkepentingan.</li>
+</ul>`},
+{id:'glosarium',g:'Rujukan',t:'20. Glosarium istilah',tab:'bantuan',tabLabel:'Tetap di Bantuan',paths:'baru teknisi admin laporan',kw:'glosarium istilah arti ipm ppm em f r m insiden em dasar aktif laik tag out temuan kritis downtime rusak berulang realisasi kalibrasi',
+b:`<table class="help-tbl"><tr><th>Istilah</th><th>Arti sederhana</th></tr>
+<tr><td><b>IPM</b></td><td>Inspeksi &amp; Pemeliharaan Preventif — pemeriksaan berkala alat.</td></tr>
+<tr><td><b>PPM</b></td><td><i>Planned Preventive Maintenance</i> — pelaksanaan IPM terjadwal lewat checklist.</td></tr>
+<tr><td><b>EM</b></td><td><i>Equipment Management</i> — nilai prioritas alat: F + R + M + Insiden.</td></tr>
+<tr><td><b>F / R / M / Insiden</b></td><td>Fungsi / Risiko / Pemeliharaan / riwayat insiden-kerusakan alat.</td></tr>
+<tr><td><b>EM dasar</b></td><td>EM dari kategori awal alat, sebelum poin kerusakan aktif.</td></tr>
+<tr><td><b>EM aktif</b></td><td>EM yang berlaku sekarang, termasuk poin Insiden dari kerusakan.</td></tr>
+<tr><td><b>Laik operasi</b></td><td>Alat aman dan boleh digunakan.</td></tr>
+<tr><td><b>Laik dengan catatan</b></td><td>Boleh digunakan, ada tindak lanjut yang harus diselesaikan.</td></tr>
+<tr><td><b>Tidak laik / tag-out</b></td><td>Alat ditandai &amp; dikarantina, tidak boleh digunakan sampai diverifikasi ulang.</td></tr>
+<tr><td><b>Temuan kritis</b></td><td>Item keselamatan/kinerja penting gagal; wajib tag-out, prioritas tertinggi.</td></tr>
+<tr><td><b>Downtime</b></td><td>Lama alat tidak bisa dipakai karena kerusakan/perbaikan.</td></tr>
+<tr><td><b>Rusak berulang</b></td><td>Kerusakan ≥2 kali dalam 12 bulan; ≥3 kali perlu analisis akar masalah.</td></tr>
+<tr><td><b>Realisasi</b></td><td>Catatan bahwa kegiatan terjadwal benar-benar sudah dikerjakan.</td></tr>
+<tr><td><b>Kalibrasi</b></td><td>Pengujian/pencocokan hasil ukur alat terhadap standar, dengan sertifikat.</td></tr>
+<tr><td><b>Jatuh tempo / terlambat</b></td><td>Jadwal bulan berjalan belum dikerjakan / bulan jadwalnya sudah lewat.</td></tr></table>`},
+{id:'faq',g:'Rujukan',t:'21. FAQ & pemecahan masalah',tab:'data',tabLabel:'Buka Data',paths:'baru teknisi admin laporan',kw:'faq masalah data tidak muncul hp lain kamera qr tidak terbaca em berubah jadwal berubah cetak kosong terpotong penyimpanan penuh salah hapus salah lapor versi cache',
+b:`<ul>
+<li><b>Data tidak muncul di HP lain?</b> Memang belum tersinkron. Ekspor JSON dari HP asal (menu Data), lalu impor di HP tujuan.</li>
+<li><b>Kamera tidak terbuka?</b> Izinkan kamera di pengaturan situs browser, pastikan alamat HTTPS, tutup aplikasi kamera lain, atau pakai cadangan ketik serial/unggah gambar QR.</li>
+<li><b>QR tidak terbaca?</b> Jarak ±15–30 cm, cahaya cukup tanpa pantulan, QR memenuhi bingkai, lensa bersih. Stiker rusak → cetak ulang ukuran Sedang.</li>
+<li><b>Kenapa EM alat berubah?</b> Ada kerusakan yang dilaporkan (poin Insiden naik) atau masa pengaruh kerusakan lama berakhir (poin turun). Lihat riwayat kerusakan &amp; perubahan EM di detail alat.</li>
+<li><b>Kenapa jadwal berubah / ada IPM tambahan?</b> EM naik membuat interval lebih rapat; IPM tambahan jatuh tempo maksimal 30 hari sejak EM berubah. Sebaliknya EM turun membuat jadwal berikutnya lebih renggang.</li>
+<li><b>Hasil cetak kosong/terpotong?</b> Periksa filter dan pratinjau A4; kosong berarti tidak ada data cocok. Atur kertas A4, skala 100%, dan margin bawaan; atau unduh HTML mandiri lalu cetak dari browser biasa.</li>
+<li><b>Penyimpanan penuh / gagal simpan foto?</b> Ekspor JSON sebagai backup, kurangi foto bukti yang tidak perlu, lalu coba lagi. Jangan membersihkan cache sebelum ekspor.</li>
+<li><b>Salah hapus alat?</b> Tekan <b>Urungkan</b> segera, atau pulihkan dari daftar alat terhapus di menu ＋ Tambah Alat.</li>
+<li><b>Salah lapor kerusakan?</b> Koreksi kelasnya dengan alasan, atau batalkan kejadian bila salah catat sama sekali — poinnya berhenti dihitung.</li>
+<li><b>Versi web belum berubah?</b> Muat ulang halaman; bila masih lama, tutup tab dan buka lagi, atau bersihkan cache situs ini saja (ekspor JSON dulu). Periksa penanda versi di header/footer/menu Data.</li>
+<li><b>Draft PPM hilang?</b> Draft tersimpan di browser yang sama; membuka dari HP/browser lain tidak akan menemukannya. Selesaikan dan kunci PPM di perangkat yang sama.</li>
+</ul>`},
+{id:'checklist',g:'Rujukan',t:'22. Checklist belajar & uji lapangan',tab:'pengingat',tabLabel:'Buka Pengingat',paths:'baru teknisi admin laporan',kw:'checklist belajar uji lapangan teknisi baru admin latihan praktik',
+b:`<p><b>Teknisi baru — anggap lulus bila bisa tanpa dibantu:</b></p>
+<ul>
+<li>☐ Membuka web, berpindah menu di HP, mengganti mode terang/gelap.</li>
+<li>☐ Mencari alat di Inventaris dan membaca kartu + detail EM-nya.</li>
+<li>☐ Scan QR stiker alat (dan cadangan ketik serial) sampai kartu unit benar muncul.</li>
+<li>☐ Mengisi satu PPM lengkap: checklist, catatan item gagal, pengukuran, foto bukti, tanda tangan, status akhir, lalu Selesai &amp; kunci.</li>
+<li>☐ Menjelaskan kapan alat wajib tag-out dan apa yang dilakukan ke ruangan.</li>
+<li>☐ Melaporkan kerusakan contoh, membaca pratinjau perubahan EM, dan menutupnya dengan Selesai &amp; verifikasi.</li>
+<li>☐ Mengekspor JSON backup dari menu Data.</li>
+</ul>
+<p><b>Admin/Biomedis — tambahan:</b></p>
+<ul>
+<li>☐ Tambah alat baru, edit kategori EM, hapus + Urungkan + pulihkan alat.</li>
+<li>☐ Membaca Pengingat dan mengirim Rekap Mingguan ke WhatsApp.</li>
+<li>☐ Menindaklanjuti temuan: penanggung jawab, target, verifikasi ulang, tutup temuan.</li>
+<li>☐ Mencatat kalibrasi beserta vendor/sertifikat/hasilnya.</li>
+<li>☐ Membaca Evaluasi Mutu dan menjelaskan kenapa angka berubah.</li>
+<li>☐ Mencetak kelima dokumen A4 + unduh Excel, dan mencetak stiker QR massal ukuran Kecil.</li>
+<li>☐ Meninjau Template checklist dan panel kualitas data di menu Data.</li>
+</ul>
+<div class="help-note">Latihan memakai data contoh sebaiknya di perangkat/browser terpisah atau diakhiri dengan ekspor lalu reset, agar data kerja tidak tercampur data latihan.</div>`}
+];
+let HELP_PATH='semua';
+function helpStrip(h){return String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase()}
+function helpTopicHtml(tp,open){
+ const btn=tp.tab==='scan'
+  ?'<button class="primary" onclick="openScan()">'+icon('qr')+'Scan QR Alat</button>'
+  :(tp.tab&&tp.tab!=='bantuan'?'<button class="ghost" onclick="go(\''+tp.tab+'\')">'+esc(tp.tabLabel||'Buka menu terkait')+' →</button>':'');
+ return '<details class="help-topic" data-paths="'+tp.paths+'" data-search="'+esc(helpStrip(tp.t+' '+tp.kw+' '+tp.b))+'"'+(open?' open':'')+'>'
+  +'<summary><span class="help-tno">'+esc(tp.t.split('.')[0])+'</span><span class="help-ttitle">'+esc(tp.t.replace(/^\d+\.\s*/,''))+'</span><span class="help-chev" aria-hidden="true">›</span></summary>'
+  +'<div class="help-body">'+tp.b+(btn?'<div class="help-actions">'+btn+'</div>':'')+'</div></details>';
+}
+function helpApplyFilter(){
+ const qEl=document.getElementById('helpQ');const q=qEl?qEl.value.trim().toLowerCase():'';
+ let shown=0;
+ document.querySelectorAll('.help-topic').forEach(el=>{
+  const okPath=HELP_PATH==='semua'||(' '+el.dataset.paths+' ').includes(' '+HELP_PATH+' ');
+  const okQ=!q||el.dataset.search.includes(q);
+  const show=okPath&&okQ;
+  el.style.display=show?'':'none';
+  if(show){shown++;if(q)el.open=true}
+ });
+ document.querySelectorAll('.help-group').forEach(g=>{
+  let any=false;let n=g.nextElementSibling;
+  while(n&&n.classList.contains('help-topic')){if(n.style.display!=='none')any=true;n=n.nextElementSibling}
+  g.style.display=any?'':'none';
+ });
+ const c=document.getElementById('helpCount');
+ if(c)c.textContent=shown+' dari '+HELP_TOPICS.length+' topik ditampilkan'+(q?' untuk pencarian “'+qEl.value.trim()+'”':'')+(HELP_PATH!=='semua'?' pada jalur ini':'')+'.';
+ const empty=document.getElementById('helpEmpty');
+ if(empty)empty.style.display=shown?'none':'';
+}
+function helpSetPath(p,btn){
+ HELP_PATH=p;
+ document.querySelectorAll('.help-path').forEach(b=>b.classList.toggle('on',b===btn));
+ helpApplyFilter();
+ const list=document.getElementById('helpList');
+ if(list)list.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function helpExpandAll(open){
+ document.querySelectorAll('.help-topic').forEach(el=>{if(el.style.display!=='none')el.open=!!open});
+}
+function helpDocHtml(){
+ return '<h1>Panduan Web IPM/PPM Alat Kesehatan MHKN</h1>'
+  +'<p>Mayapada Hospital Kuningan · FMS/Biomedis · Versi web '+APP_VERSION+' · diperbarui '+APP_UPDATED+'. '
+  +'Data awal 656 unit, 122 jenis, 28 ruangan, tahun acuan 2026. Isian web versi statis tersimpan di browser perangkat masing-masing dan belum tersinkron antar teknisi; checklist bersifat panduan generik dan tidak menggantikan manual pabrikan, SPO MHKN, serta kalibrasi/uji resmi.</p>'
+  +HELP_TOPICS.map(tp=>'<h2>'+esc(tp.t)+'</h2>'+tp.b).join('');
+}
+function downloadHelp(){
+ const html='<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  +'<title>Panduan Web IPM/PPM MHKN v'+APP_VERSION+'</title><style>'
+  +'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:820px;margin:0 auto;padding:28px 20px 48px;color:#0c2018;line-height:1.65}'
+  +'h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin:30px 0 8px;color:#065f46;border-top:2px solid #d8e6dd;padding-top:18px}'
+  +'table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #cbd5d1;padding:8px;text-align:left;vertical-align:top}th{background:#e7f1eb}'
+  +'.help-note{background:#effaf2;border:1px solid #a7e3c0;border-radius:12px;padding:12px 14px;margin:12px 0}'
+  +'.help-warn{background:#fef1f1;border:1px solid #f3b4b4;border-radius:12px;padding:12px 14px;margin:12px 0}'
+  +'@media print{body{padding:0}h2{break-after:avoid}table{break-inside:avoid}}'
+  +'</style></head><body>'+helpDocHtml()+'</body></html>';
+ download('Panduan-Web-IPM-PPM-MHKN-v'+APP_VERSION+'.html',html,'text/html;charset=utf-8');
+ toast('Panduan lengkap diunduh sebagai HTML mandiri — bisa dibuka dan dicetak dari browser mana saja.');
+}
+function printHelp(){
+ doPrint('<div class="help-printdoc">'+helpDocHtml()+'</div>');
+}
 function bantuanView(){
- const step=(n,t,d)=>'<div class="item"><span class="badge bA" style="margin:0">'+n+'</span><div class="grow"><div class="t">'+t+'</div><div class="s">'+d+'</div></div></div>';
- const card=(t,d)=>'<div class="card"><b>'+t+'</b><p class="muted" style="margin:7px 0 0">'+d+'</p></div>';
- return '<div class="scanstrip"><div class="grow"><b style="font-size:17px">Panduan penggunaan</b>'
-  +'<div class="muted">Bahasa sederhana untuk teknisi di lapangan dan admin yang membuat laporan. '
-  +'Web ini versi <b>'+APP_VERSION+'</b> ('+APP_UPDATED+'), data awal 656 unit jadwal 2026.</div></div>'
-  +'<button class="scanbtn" onclick="openScan()">'+icon('qr')+'Scan QR Alat</button></div>'
-  +'<div class="sec" style="margin-top:4px">Alur teknisi: dari label alat sampai selesai</div><div class="list">'
-  +step(1,'Scan QR pada label alat','Tekan tombol Scan QR (di tengah navigasi bawah HP), izinkan kamera bila diminta, lalu arahkan kamera belakang ke stiker QR sampai kartu unit muncul: nama, serial, ruangan, EM, dan jadwal terdekat. Kamera tidak bisa? Ketik serialnya atau unggah foto QR-nya — keduanya selalu tersedia di jendela scan. Belum ada stiker? Cetak dulu di menu Cetak Stiker QR.')
-  +step(2,'Mulai / lanjutkan PPM','Tekan Mulai PPM. Formulir checklist sesuai keluarga alat terbuka dan draft tersimpan otomatis di browser ini, jadi aman bila halaman tertutup.')
-  +step(3,'Isi semua item checklist','Pilih Baik / Perlu perbaikan / Tidak baik / N/A untuk tiap item. Item gagal wajib diberi catatan. Isi hasil pengukuran bila ada kolomnya. Item bertanda KRITIS yang gagal membuat alat wajib Tidak Laik + tag-out.')
-  +step(4,'Tambah foto bukti','Foto kondisi alat, nameplate/serial, hasil ukur, atau temuan (maksimal 6 foto). Foto otomatis dikompres dan ikut tampil di riwayat serta dokumen cetak.')
-  +step(5,'Tanda tangan lalu Selesai & kunci PPM','Isi nama pelaksana dan verifikator ruangan, gambar tanda tangan, lalu tekan Selesai & kunci PPM. Realisasi IPM bulan itu otomatis tercatat selesai dan temuan dibuat dari item yang gagal.')
-  +step(6,'Alat rusak? Lapor Kerusakan','Tekan <b>Lapor Kerusakan</b> di kartu/detail Inventaris atau hasil scan QR. Isi gejala, dampak, dan kelasnya (Ringan/Sedang/Berat/Keselamatan) — pratinjau menunjukkan EM dan frekuensi IPM sebelum–sesudah sebelum disimpan. Temuan PPM yang gagal otomatis tercatat sebagai satu kejadian kerusakan, tidak dihitung dua kali.')
-  +step(7,'Selesai & verifikasi perbaikan','Setelah diperbaiki, buka detail alat → <b>Selesai &amp; verifikasi</b>: isi tindakan, komponen diganti, downtime, hasil uji fungsi, status akhir, pelaksana, verifikator, dan foto sesudah. Poin Insiden berlaku selama masa pengaruh kelasnya, lalu EM turun kembali bila tidak ada kerusakan baru.')
-  +'</div>'
-  +'<div class="sec">Alur admin: pantau, rekap, laporkan</div><div class="list">'
-  +step(1,'Tambah / edit / hapus alat','Alat baru belum ada di daftar? Buka menu <b>＋ Tambah Alat</b> (kartu aksi cepat dashboard, tab atas, sheet Menu HP, atau tombol besar di kepala Inventaris), isi nama/jenis, serial, ruangan, dan kategori EM — nilai EM dan frekuensi IPM terhitung otomatis, lalu Simpan. Alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR; setelah simpan ada tawaran cetak stiker QR-nya. <b>Edit Alat</b> dan tombol merah <b>Hapus Alat</b> ada di setiap kartu daftar Inventaris dan di detail unit (alat bawaan maupun tambahan), dengan konfirmasi dua langkah dan tombol Urungkan; alat terhapus bisa dipulihkan dari menu ＋ Tambah Alat.')
-  +step(2,'Buka Pengingat','Lihat yang jatuh tempo bulan ini, terlambat, kalibrasi terdekat, temuan kritis, alat tag-out, dan draft menggantung. Badge merah menunjukkan jumlah yang perlu perhatian.')
-  +step(3,'Kirim Rekap Mingguan','Di menu Pengingat, teks rekap siap disalin/dibagikan ke WhatsApp atau diunduh .txt. Rekap otomatis juga dikirim Muse tiap Senin pagi ke chat Selamet berdasarkan jadwal.')
-  +step(4,'Cetak stiker QR alat','Menu Cetak Stiker QR: saring per ruangan/bulan jadwal/EM ≥ 15 (misalnya MCU bulan Desember), centang unitnya atau Pilih semua hasil filter, periksa pratinjau, lalu Cetak A4 massal atau Unduh PNG. Ukuran bawaan Kecil 50×30 mm (QR ±23 mm, ±24 label per lembar A4) agar ringkas ditempel di alat; pilihan Sedang 62×40 mm (±18 per lembar) bila butuh lebih besar.')
-  +step(5,'Cetak hasil untuk laporan','Menu Cetak Hasil: Laporan Bulanan, Hasil PPM per Unit, Rekap Tahunan, Laporan per Ruangan, dan Laporan per Teknisi. Atur filter, periksa pratinjau A4, lalu Cetak/Simpan PDF, unduh HTML mandiri, atau unduh Excel.')
-  +step(6,'Tindak lanjuti temuan','Menu Temuan: tetapkan penanggung jawab dan target selesai. Alat dengan temuan kritis terbuka wajib tag-out sampai temuan ditutup dan diverifikasi ulang.')
-  +'</div>'
-  +'<div class="sec">Arti status</div><div class="grid">'
-  +card('✓ Laik operasi','Alat aman dan boleh digunakan.')
-  +card('! Laik dengan catatan','Alat boleh digunakan, tetapi ada tindak lanjut yang harus diselesaikan (misalnya ganti baterai).')
-  +card('× Tidak laik - tag out','Alat ditandai dan dikarantina. Tidak boleh digunakan sampai diperbaiki dan diverifikasi ulang.')
-  +card('○ Belum selesai / terlambat','Jadwal bulan berjalan belum dikerjakan, atau bulan jadwalnya sudah lewat.')
-  +card('EM ≥ 15','Alat masuk indikator mutu target 90%. EM adalah nilai fungsi + risiko + pemeliharaan + insiden.')
-  +card('EM dasar vs EM aktif','EM dasar dari kategori F+R+M+Insiden awal. Kerusakan menaikkan Insiden aktif (Ringan/Sedang +1, Berat/Keselamatan +2, rusak kedua kali dalam 12 bulan langsung +2, batas +2) sehingga EM aktif naik dan frekuensi IPM bisa lebih rapat. Risiko dasar tidak berubah.')
-  +card('Rusak berulang','Dua kejadian atau lebih dalam 12 bulan: poin Insiden +2 dan alat ditandai rusak berulang. Tiga kali atau lebih perlu analisis akar masalah dan evaluasi penggantian alat.')
-  +card('Temuan kritis','Item keselamatan/kinerja penting gagal. Wajib tag-out dan prioritas perbaikan tertinggi.')
-  +'</div>'
-  +'<div class="sec">Uji scan &amp; stiker QR di HP (2 menit)</div><div class="list">'
-  +step(1,'Cetak atau unduh satu stiker','Menu Cetak Stiker QR, cari Defibrillator LDR serial EZ 94018955, lalu Cetak label ini atau Unduh PNG.')
-  +step(2,'Scan dari layar/kertas','Tekan Scan QR, izinkan kamera, arahkan ke QR stiker (di kertas atau layar HP lain) jarak ±15–30 cm, cahaya cukup, QR memenuhi kotak bingkai.')
-  +step(3,'Pastikan kartu unit benar','Harus muncul Defibrillator · LDR · serial EZ 94018955 · EM 18 dengan tombol Mulai/Lanjutkan PPM jadwal terdekat.')
-  +step(4,'Uji cadangan tanpa kamera','Tutup izin kamera lalu buka Scan QR lagi: pesan izin harus jelas, dan ketik EZ 94018955 atau unggah PNG label tadi harus tetap membuka unit yang sama.')
-  +step(5,'Tempel & laporkan','Tempel stiker di alat (permukaan rata, tidak melengkung tajam). Bila scan gagal, laporkan ke Selamet: merek HP, browser, dan pesan yang muncul.')
-  +'</div>'
-  +'<div class="sec">Backup data (penting)</div>'
-  +'<div class="alert"><b>Data isian hanya tersimpan di browser HP ini</b> dan belum tersinkron antar teknisi. '
-  +'Buka menu <b>Data</b> lalu <b>Ekspor data JSON</b> secara berkala (web akan mengingatkan bila lebih dari 7 hari). '
-  +'Untuk pindah HP, impor file JSON itu di HP baru lewat menu Data. Ekspor sebelum membersihkan cache browser.</div>'
-  +'<div class="sec">Batas versi statis ini</div><div class="grid">'
-  +card('Belum tersinkron','Isian tiap teknisi ada di HP masing-masing. Admin belum bisa melihat realisasi tim secara real-time; itu perlu backend + login (tahap berikutnya).')
-  +card('Checklist perlu pengesahan','Isi checklist adalah panduan generik. Tim Biomedis perlu mengesahkannya dan menyesuaikan manual pabrikan/SPO sebelum dipakai resmi.')
-  +card('Scan & cetak QR bisa offline','Pembuat dan pembaca QR tertanam di web ini, jadi cetak stiker dan scan tetap jalan tanpa internet. Kamera tetap butuh izin browser dan halaman HTTPS (alamat GitHub Pages/Muse sudah HTTPS).')
-  +card('Jadwal kalibrasi menumpuk','430 kalibrasi terjadwal di September dan 226 unit belum punya bulan kalibrasi. Perlu pemerataan dan keputusan tim Biomedis.')
-  +'</div>'
-  +'<p class="muted" style="margin-top:14px">Butuh perubahan tampilan/fitur? Sampaikan ke Selamet (admin) untuk diteruskan ke Muse.</p>';
+ let lastGroup='';
+ const topics=HELP_TOPICS.map((tp,i)=>{
+  let head='';
+  if(tp.g!==lastGroup){lastGroup=tp.g;head='<div class="sec help-group">'+esc(tp.g)+'</div>'}
+  return head+helpTopicHtml(tp,i===0);
+ }).join('');
+ return '<div class="help-hero"><div class="grow"><b class="help-h1">Pusat belajar web IPM/PPM MHKN</b>'
+  +'<div class="muted">Manual lengkap berbahasa sederhana untuk teknisi di lapangan dan admin yang membuat laporan — '
+  +'dari gambaran umum, metode EM dan EM dinamis, sampai cetak laporan, backup, dan pemecahan masalah. '
+  +'Web versi <b>'+APP_VERSION+'</b> ('+APP_UPDATED+'), data awal 656 unit · 122 jenis · 28 ruangan · tahun acuan 2026.</div>'
+  +'<div class="help-actions"><button class="scanbtn" onclick="openScan()">'+icon('qr')+'Scan QR Alat</button>'
+  +'<button class="ghost" onclick="downloadHelp()">'+icon('file')+'Unduh panduan (HTML)</button>'
+  +'<button class="ghost" onclick="printHelp()">'+icon('printer')+'Cetak panduan</button></div></div></div>'
+  +'<label class="f" for="helpQ">Cari di panduan</label>'
+  +'<input id="helpQ" type="search" placeholder="Contoh: tag-out, EM naik, kamera, backup, stiker…" autocomplete="off" '
+  +'style="width:100%" oninput="helpApplyFilter()">'
+  +'<div class="sec" style="margin-top:18px">Jalur belajar cepat</div>'
+  +'<div class="help-paths">'+HELP_PATHS.map(p=>'<button class="help-path'+(p[0]==='semua'?' on':'')+'" onclick="helpSetPath(\''+p[0]+'\',this)"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></button>').join('')+'</div>'
+  +'<div class="row" style="margin-top:14px"><span class="muted grow" id="helpCount">'+HELP_TOPICS.length+' dari '+HELP_TOPICS.length+' topik ditampilkan.</span>'
+  +'<button class="chip" onclick="helpExpandAll(true)">Buka semua</button>'
+  +'<button class="chip" onclick="helpExpandAll(false)">Tutup semua</button></div>'
+  +'<div id="helpList">'+topics+'</div>'
+  +'<div class="alert" id="helpEmpty" style="display:none">Tidak ada topik yang cocok. Coba kata yang lebih pendek, misalnya “EM”, “QR”, “cetak”, atau “backup”, atau pilih jalur <b>Semua topik</b>.</div>'
+  +'<p class="muted" style="margin-top:16px">Masih belum ketemu jawabannya, atau butuh perubahan tampilan/fitur? Sampaikan ke Selamet (admin) untuk diteruskan ke Muse.</p>';
 }
 // ---------- Laporan per ruangan & per teknisi ----------
 function roomStats(month){
@@ -3978,7 +4312,7 @@ const PAGEHEAD={
  evaluasi:['Evaluasi Mutu','Kepatuhan IPM dan kalibrasi alat EM ≥ 15 terhadap target mutu 90%.'],
  cetak:['Cetak Hasil','Lima dokumen A4 siap dilaporkan: pratinjau, cetak/PDF, unduh HTML, dan Excel.'],
  qrlabel:['Cetak Stiker QR Alat','Saring, centang, pratinjau, lalu cetak A4 massal atau unduh PNG label QR untuk ditempel di alat.'],
- bantuan:['Bantuan','Panduan bahasa sederhana untuk teknisi di lapangan dan admin yang membuat laporan.'],
+ bantuan:['Bantuan','Pusat belajar: manual lengkap web ini — cari topik, ikuti jalur belajar, unduh atau cetak panduannya.'],
  template:['Template Checklist','Item cek universal dan per keluarga alat, versi, dan status pengesahannya.'],
  data:['Data & Backup','Ekspor/impor JSON, panel kualitas data, dan info versi web.']};
 function pageHeadHtml(){

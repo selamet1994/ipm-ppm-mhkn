@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.9.0)
+# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.9.1)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
@@ -12,6 +12,15 @@ EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 
 ## Fitur
 
+- **Bantuan / pusat belajar** (baru di 1.9.1) — manual lengkap berbahasa
+  Indonesia di menu Bantuan: 22 topik accordion (gambaran umum, cara mulai,
+  semua menu, metode EM, EM dinamis kerusakan, jadwal, PPM langkah demi
+  langkah, scan QR, temuan, kalibrasi, mutu, cetak hasil & stiker QR,
+  template, data/backup & batasan statis, keamanan, glosarium, FAQ/
+  pemecahan masalah, checklist belajar), pencarian topik langsung, jalur
+  belajar Pengguna baru / Teknisi PPM / Admin-Biomedis / Laporan & cetak,
+  tombol membuka menu terkait, serta unduh panduan HTML mandiri dan cetak
+  panduan A4.
 - **Dashboard** — KPI, grafik beban IPM/kalibrasi per bulan, peringatan
   (penumpukan September, 226 unit tanpa bulan kalibrasi, puncak April/Oktober).
 - **Inventaris** — cari/filter 656 unit, detail EM (Fungsi + Risiko +
