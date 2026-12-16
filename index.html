@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('ipm-ppm-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
-<meta name="description" content="Web statis jadwal IPM, kalibrasi, dan PPM alat kesehatan Mayapada Hospital Kuningan metode EM.">
+<meta name="description" content="Web database terpusat jadwal IPM, kalibrasi, dan PPM alat kesehatan Mayapada Hospital Kuningan metode EM.">
 <style>
 :root{color-scheme:light;--green:#065f46;--teal:#0f766e;--cyan:#0891b2;--bg:#edf4f0;--card:#fff;--ink:#0c2018;--mut:#476154;--line:#d8e6dd;--red:#dc2626;--amber:#b45309;--orange:#ea580c;--ok:#15803d;--inputbg:#fff;--navbg:rgba(255,255,255,.88);--theadbg:#e7f1eb;--warnbg:#fff6e0;--warnink:#6b4e00;--warnline:#eed9a4;--shadow:0 12px 30px rgba(5,60,45,.09);--shadow-sm:0 2px 10px rgba(5,60,45,.06)}
 html[data-theme=dark]{color-scheme:dark;--green:#0b3d2c;--teal:#14b8a6;--cyan:#22d3ee;--bg:#06120d;--card:#0d2018;--ink:#e9f5ee;--mut:#a9c6b6;--line:#1e382c;--red:#f87171;--amber:#fbbf24;--orange:#fb923c;--ok:#4ade80;--inputbg:#0a1b13;--navbg:rgba(8,23,17,.9);--theadbg:#112a1f;--warnbg:#2b2110;--warnink:#f6daa2;--warnline:#57431a;--shadow:0 14px 34px rgba(0,0,0,.42);--shadow-sm:0 2px 12px rgba(0,0,0,.35)}
@@ -282,6 +282,24 @@ html[data-theme=dark] .help-warn{background:rgba(220,38,38,.13);border-color:rgb
 @media(max-width:640px){.help-body{padding:2px 15px 16px}.help-paths{grid-template-columns:1fr 1fr}.help-tbl{font-size:12.5px}.help-tbl th,.help-tbl td{padding:7px 6px}}
 @media(max-width:420px){.help-paths{grid-template-columns:1fr}}
 @media print{#printArea .help-printdoc h1{font-size:19px}#printArea .help-printdoc h2{font-size:14.5px;margin:20px 0 6px;break-after:avoid}#printArea .help-printdoc table{break-inside:avoid}#printArea .help-note,#printArea .help-warn{border:1px solid #999;border-radius:8px;padding:9px 11px;margin:9px 0}}
+
+#syncbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1180px;margin:10px auto 0;padding:0 14px}
+.sypill{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sypill i{width:9px;height:9px;border-radius:50%;background:#94a3b8;display:inline-block}
+.sypill.ok i{background:#16a34a}.sypill.busy i{background:#0284c7}.sypill.warn i{background:#d97706}.sypill.bad i{background:#dc2626}
+.syuser{font-size:13px;color:var(--ink)}.symut{font-size:12px;color:var(--mut)}.syflex{flex:1}
+.syoff{flex-basis:100%;font-size:13px;background:var(--warnbg);color:var(--warnink);border:1px solid var(--warnline);border-radius:10px;padding:8px 12px}
+.chip.sybad{background:#dc2626;color:#fff;border-color:#dc2626}
+#authOverlay{position:fixed;inset:0;z-index:200;background:rgba(3,32,24,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#authOverlay[hidden]{display:none}
+.authcard{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);max-width:430px;width:100%;padding:24px}
+.authcard h2{margin:14px 0 4px}
+.authbrand{display:flex;gap:12px;align-items:center}
+.authbrand .brandplate{display:inline-flex;padding:6px}
+.authbrand .brandplate img{width:52px;height:52px;object-fit:contain}
+.authbrand b{display:block}.authbrand span{font-size:12px;color:var(--mut)}
+.authbtn{width:100%;margin-top:10px;justify-content:center}
+@media print{#syncbar,#authOverlay{display:none!important}}
 </style>
 <style>
 /* ===== Redesign 1.6 — command center sinematik (visual saja) ===== */
@@ -730,14 +748,16 @@ footer .footbrand b{font-size:15px}
 <div class="brandrow"><span class="brandplate"><img src="data:image/png;base64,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" alt="Logo Mayapada Hospital Kuningan" width="224" height="176"></span><span><span class="brandname">Mayapada Hospital Kuningan</span><span class="brandsub" style="display:block">FMS · Biomedis — IPM &amp; PPM Alat Kesehatan MHKN</span></span></div>
 <h1>IPM &amp; PPM Alat Kesehatan — Metode EM</h1>
 <p class="hsub">Command center jadwal IPM &amp; kalibrasi 2026 dan checklist PPM alat kesehatan: scan QR label alat, formulir + foto bukti, sampai evaluasi target mutu 90%.</p>
-<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><button type="button" onclick="openScan()">Scan QR + foto bukti</button><button type="button" onclick="go('cetak')">Cetak hasil A4</button><button type="button" onclick="go('qrlabel')">Cetak stiker QR</button><button type="button" onclick="go('tambah')">＋ Tambah Alat</button><button type="button" onclick="go('inventaris')">Lapor Kerusakan · EM dinamis</button><span>Versi 1.9.3</span></div>
+<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><button type="button" onclick="openScan()">Scan QR + foto bukti</button><button type="button" onclick="go('cetak')">Cetak hasil A4</button><button type="button" onclick="go('qrlabel')">Cetak stiker QR</button><button type="button" onclick="go('tambah')">＋ Tambah Alat</button><button type="button" onclick="go('inventaris')">Lapor Kerusakan · EM dinamis</button><span>Versi 2.0.0</span></div>
 </div>
 </header>
-<div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div><b>Versi statis (GitHub Pages):</b> data realisasi, formulir PPM, foto bukti, temuan, laporan kerusakan (EM dinamis), dan perubahan unit hanya tersimpan di <b>browser perangkat ini</b> (localStorage) dan <b>belum tersinkron antar teknisi</b>. Gunakan menu <b>Data</b> untuk ekspor/impor JSON sebagai backup atau pindah HP. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.</div></div>
+<div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div id="syncWarn"></div></div>
+<div id="syncbar" aria-label="Status sinkronisasi dan pengguna"></div>
+<div id="authOverlay" hidden role="dialog" aria-modal="true" aria-label="Login"></div>
 <nav id="tabs"></nav>
 <nav id="bnav" aria-label="Navigasi bawah"></nav>
 <main id="app"><div class="skel" aria-label="Memuat data"><i style="height:210px"></i><i style="height:96px"></i><i style="height:150px"></i></div></main>
-<footer><span class="footbrand"><span class="brandplate"><img src="data:image/png;base64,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" alt="Logo Mayapada Hospital Kuningan"></span><b>Mayapada Hospital Kuningan</b><span>FMS · Biomedis — IPM &amp; PPM Alat Kesehatan MHKN</span></span>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Kerusakan alat menaikkan komponen Insiden sehingga EM aktif dan frekuensi IPM bisa berubah (Risiko dasar tetap). Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.9.3 · diperbarui 16 Desember 2026.</footer>
+<footer><span class="footbrand"><span class="brandplate"><img src="data:image/png;base64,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" alt="Logo Mayapada Hospital Kuningan"></span><b>Mayapada Hospital Kuningan</b><span>FMS · Biomedis — IPM &amp; PPM Alat Kesehatan MHKN</span></span>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Kerusakan alat menaikkan komponen Insiden sehingga EM aktif dan frekuensi IPM bisa berubah (Risiko dasar tetap). Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 2.0.0 · diperbarui 16 Desember 2026 · database terpusat Google Drive/Sheets MHKN.</footer>
 <datalist id="teamList"><option value="Eky Juniarzon"></option><option value="Rio Permadi"></option><option value="Helen Distiana Fitri"></option></datalist><datalist id="verifierList"><option value="Eky Juniarzon"></option><option value="Rio Permadi"></option><option value="Helen Distiana Fitri"></option><option value="Selamet Efendi"></option></datalist><div id="modal" hidden></div>
 <div id="toast" hidden role="status"></div>
 <div id="printArea"></div>
@@ -790,9 +810,9 @@ function askForm(title,fields,okLabel,cb){openModal('<h3>'+esc(title)+'</h3>'+fi
  document.getElementById('mOk').onclick=()=>{const out={};for(const f of fields){out[f.id]=document.getElementById('mf_'+f.id).value;if(f.required&&!out[f.id].trim()){document.getElementById('mErr').textContent=f.label+' wajib diisi.';return}}closeModal();cb(out)}}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cleanImgSrc(src){return /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(String(src||''))?src:''}
-function sanitizeImages(st){try{(st.ppm||[]).forEach(x=>{x.sig=cleanImgSrc(x.sig);x.photos=(x.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))});
- Object.values(st.drafts||{}).forEach(d=>{d.sig=cleanImgSrc(d.sig);d.photos=(d.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))});
- (st.damageEvents||[]).forEach(ev=>{ev.photos=(ev.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src));ev.photosAfter=(ev.photosAfter||[]).filter(ph=>ph&&cleanImgSrc(ph.src))})}catch(e){}return st}
+function sanitizeImages(st){try{(st.ppm||[]).forEach(x=>{x.sig=cleanImgSrc(x.sig);x.photos=(x.photos||[]).filter(ph=>ph&&(cleanImgSrc(ph.src)||ph.fileId))});
+ Object.values(st.drafts||{}).forEach(d=>{d.sig=cleanImgSrc(d.sig);d.photos=(d.photos||[]).filter(ph=>ph&&(cleanImgSrc(ph.src)||ph.fileId))});
+ (st.damageEvents||[]).forEach(ev=>{ev.photos=(ev.photos||[]).filter(ph=>ph&&(cleanImgSrc(ph.src)||ph.fileId));ev.photosAfter=(ev.photosAfter||[]).filter(ph=>ph&&(cleanImgSrc(ph.src)||ph.fileId))})}catch(e){}return st}
 function cleanUnitSafe(u){['serial','nama','merk','ruangan','katF','katR','katM','catatan'].forEach(k=>{if(k in u)u[k]=String(u[k]==null?'':u[k])});['F','R','M','insiden','em','interval','start'].forEach(k=>{if(k in u)u[k]=Number(u[k])||0});if('kal' in u)u.kal=(u.kal==null||u.kal==='')?null:Math.min(12,Math.max(1,Number(u.kal)||1));if('freq' in u&&!['T','S','A','-'].includes(u.freq))u.freq='-'}
 function sanitizeState(st){
  try{
@@ -1484,7 +1504,7 @@ function dashDamageHtml(us){
   +'<div class="lab">alat tag-out karena kerusakan<br>tidak boleh digunakan s.d. terverifikasi</div><div class="go">Lihat daftar →</div></button>'
   +'</div>';
  if(!s.open.length&&!s.naik.length)
-  h+='<div class="alert green">Belum ada kerusakan tercatat di browser ini, jadi EM semua alat masih sama dengan EM dasarnya. '
+  h+='<div class="alert green">Belum ada kerusakan tercatat di database bersama, jadi EM semua alat masih sama dengan EM dasarnya. '
    +'Bila ada alat rusak, buka Inventaris/scan QR alatnya lalu tekan <b>Lapor Kerusakan</b> — EM aktif, frekuensi IPM, dan prioritasnya naik otomatis.</div>';
  if(openTop.length){
   const byId={};us.forEach(u=>byId[u.id]=u);
@@ -1850,14 +1870,14 @@ function inventaris(){
  const lastU=V.lastAddedId?unit(V.lastAddedId):null;
  return (V.undoDel?'<div class="alert red" style="margin-top:0"><b>Alat dihapus:</b> '+esc(V.undoDel.unit.nama)+' — serial '+esc(V.undoDel.unit.serial)+', '+esc(V.undoDel.unit.ruangan)+'. Total sekarang <b>'+units().length+' unit</b>. Salah hapus? <button class="primary" onclick="undoDelete()">Urungkan penghapusan</button> <button class="chip" onclick="V.undoDel=null;render()">Tutup</button><br><span class="muted">Nanti alat ini juga bisa dipulihkan dari menu ＋ Tambah Alat (riwayat yang ikut terhapus tidak kembali).</span></div>':'')
  +(lastU?'<div class="successstrip"><b style="font-size:16px">✓ '+(V.lastSavedMsg||'Alat tersimpan')+': '+esc(lastU.nama)+'</b>'
-  +'<div class="muted" style="margin:5px 0 11px">'+esc(lastU.ruangan)+' · Serial '+esc(lastU.serial)+' · EM '+lastU.em+' ('+freqLabel(lastU.freq)+') · IPM terdekat '+nextIpmText(lastU)+' · Kalibrasi '+kalText(lastU)+'. Alat ini sudah masuk Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR di browser ini.</div>'
+  +'<div class="muted" style="margin:5px 0 11px">'+esc(lastU.ruangan)+' · Serial '+esc(lastU.serial)+' · EM '+lastU.em+' ('+freqLabel(lastU.freq)+') · IPM terdekat '+nextIpmText(lastU)+' · Kalibrasi '+kalText(lastU)+'. Alat ini sudah masuk Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR di database bersama.</div>'
   +'<div class="row"><button class="primary" onclick="printLabel(\''+lastU.id+'\')">'+icon('printer')+' Cetak stiker QR alat ini</button>'
   +'<button class="ghost" onclick="downloadLabelPng(\''+lastU.id+'\')">Unduh PNG label</button>'
   +'<button class="ghost" onclick="go(\'tambah\')">＋ Tambah alat lain</button>'
   +'<button class="chip" onclick="V.lastAddedId=\'\';V.lastSavedMsg=\'\';render()">Tutup pesan ini</button></div></div>':'')
  +'<div class="addstrip"><div class="grow"><b style="font-size:17px">Alat baru belum ada di daftar?</b>'
   +'<div class="muted">Tekan tombol <b>＋ Tambah Alat</b> untuk memasukkan alat baru (nama/jenis, serial, ruangan, nilai EM otomatis, jadwal IPM &amp; kalibrasi). Setelah disimpan, alat langsung muncul di Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR.'
-  +(S.added.length?' Saat ini ada <b>'+S.added.length+' alat tambahan</b> di browser ini.':'')+'</div></div>'
+  +(S.added.length?' Saat ini ada <b>'+S.added.length+' alat tambahan</b> di database bersama.':'')+'</div></div>'
   +'<button class="addbtn" onclick="go(\'tambah\')">'+icon('plus')+'Tambah Alat</button></div>'
  +'<div class="row"><input id="q" class="grow" placeholder="Cari nama alat, serial, merk, ruangan…" value="'+esc(V.q)+'" oninput="V.q=this.value;V.limit=30;render(\'q\')">'
  +'<select onchange="V.room=this.value;V.limit=30;render()"><option value="semua">Semua ruangan</option>'+rooms().map(r=>'<option '+(V.room===r?'selected':'')+'>'+esc(r)+'</option>').join('')+'</select>'
@@ -1905,7 +1925,7 @@ function tambahView(){
  const em=+u.F+ +u.R+ +u.M+ +u.insiden,d=derive(em);
  const months=ipmMonths({interval:d.interval,start:+u.start||CURM});
  let h='<div class="addstrip"><div class="grow"><b style="font-size:17px">'+(ed?'Edit alat: '+esc(ed.nama):'＋ Tambah alat baru ke daftar')+'</b>'
-  +'<div class="muted">Isi formulir di bawah. Nama/jenis dan ruangan bisa <b>dipilih dari daftar yang sudah ada</b> ('+jenis.length+' jenis · '+rooms().length+' ruangan) atau <b>diketik baru</b> bila belum ada. Nilai EM dan frekuensi IPM terhitung otomatis. Setelah disimpan, alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di browser ini.</div></div>'
+  +'<div class="muted">Isi formulir di bawah. Nama/jenis dan ruangan bisa <b>dipilih dari daftar yang sudah ada</b> ('+jenis.length+' jenis · '+rooms().length+' ruangan) atau <b>diketik baru</b> bila belum ada. Nilai EM dan frekuensi IPM terhitung otomatis. Setelah disimpan, alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di database bersama.</div></div>'
   +(ed?'<button class="ghost" onclick="openUnit(\''+ed.id+'\')">Kembali ke detail</button>':'<button class="ghost" onclick="go(\'inventaris\')">Lihat Inventaris ('+units().length+' unit)</button>')+'</div>';
  h+='<div class="alert"><b>Mau menghapus alat?</b> Tombol merah <b>Hapus Alat</b> ada di <b>setiap kartu daftar Inventaris</b> dan di <b>detail unit</b> — berlaku untuk alat bawaan maupun alat tambahan, dengan konfirmasi dua langkah dan tombol Urungkan. <button class="chip" onclick="go(\'inventaris\')">Buka Inventaris untuk Hapus Alat</button></div>';
  h+='<div class="addform"><b style="font-size:16px">'+(ed?'Formulir edit alat':'Formulir tambah alat')+'</b>'
@@ -1933,12 +1953,12 @@ function tambahView(){
   +'<div class="row"><button class="addbtn" onclick="saveUnit()">'+icon(ed?'file':'plus')+(ed?'Simpan Perubahan Alat':'Simpan Alat Baru')+'</button>'
   +'<button class="ghost" onclick="'+(ed?'openUnit(\''+ed.id+'\')':'go(\'inventaris\')')+'">Batal</button></div></div>';
  // daftar alat tambahan
- h+='<div class="sec">Alat tambahan di browser ini ('+S.added.length+')</div>';
+ h+='<div class="sec">Alat tambahan di database bersama ('+S.added.length+')</div>';
  h+=S.added.length?'<div class="list">'+S.added.map(x=>invCard(x)).join('')+'</div>'
   :'<div class="alert">Belum ada alat tambahan. Alat yang ditambah lewat formulir di atas akan muncul di sini dan di Inventaris, lengkap dengan tombol Edit Alat, Cetak QR, dan Hapus Alat.</div>';
  // daftar alat terhapus (bisa dipulihkan)
  const delIds=Object.keys(S.deletedUnits||{});
- h+='<div class="sec">Alat yang dihapus di browser ini ('+delIds.length+')</div>';
+ h+='<div class="sec">Alat yang dihapus di database bersama ('+delIds.length+')</div>';
  h+=delIds.length?'<p class="muted">Alat berikut sudah hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR. Tekan <b>Pulihkan</b> untuk mengembalikannya ke daftar (riwayat yang ikut terhapus tidak kembali), atau <b>Hapus permanen</b> untuk membersihkannya tuntas (tidak bisa dipulihkan lagi — cocok untuk alat dummy/uji). Daftar ini ikut ekspor/impor JSON, jadi alat terhapus tidak muncul lagi setelah impor.</p><div class="list">'
    +delIds.map(id=>{const x=S.deletedUnits[id];return '<div class="item"><div class="grow"><div class="t">'+esc(x.nama)+'</div><div class="s">'+esc(x.ruangan)+' · '+esc(x.merk)+'<br>Serial: '+esc(x.serial)+' · EM '+x.em+'</div>'
      +'<div class="invbtns"><button class="primary" onclick="restoreDeleted(\''+id+'\')">Pulihkan alat ini</button><button class="danger" onclick="purgeDeleted(\''+id+'\')">Hapus permanen</button></div></div>'+badge(x)+'</div>'}).join('')+'</div><p><button class="danger" onclick="purgeAllDeleted()">Hapus permanen semua alat terhapus ('+delIds.length+')</button></p>'
@@ -2012,9 +2032,9 @@ function delUnit(id){
  const nComp=Object.keys(S.comp).filter(k=>k.split('|')[0]===id).length;
  const nPpm=S.ppm.filter(x=>x.unitId===id).length,nFind=S.findings.filter(x=>x.unitId===id).length,
        nCal=S.cals.filter(x=>x.unitId===id).length,nDmg=dmgEvents().filter(x=>x.unitId===id).length;
- const hist=(nComp||nPpm||nFind||nCal||nDmg)?' Riwayat terkait di browser ini ikut terhapus: '+nComp+' realisasi, '+nPpm+' formulir PPM, '+nFind+' temuan, '+nCal+' catatan kalibrasi, '+nDmg+' kejadian kerusakan beserta riwayat perubahan EM.':' Alat ini belum punya riwayat realisasi/PPM/temuan di browser ini.';
- askConfirm('Hapus alat ini? '+u.nama+' — serial '+u.serial+', ruangan '+u.ruangan+', EM '+u.em+(isAddedUnit(u)?' (alat tambahan)':' (alat bawaan data awal)')+'. Alat akan hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di browser ini.'+hist+' Saran: ekspor backup JSON dulu di menu Data sebelum menghapus.','Lanjut hapus',()=>{
-  askConfirm('Yakin hapus permanen di browser ini? '+u.nama+' (serial '+u.serial+', '+u.ruangan+') akan dihapus beserta riwayat terkaitnya. Setelah terhapus masih ada tombol Urungkan sesaat, dan alatnya bisa dipulihkan dari menu ＋ Tambah Alat (riwayat tidak kembali).','Ya, hapus alat',()=>doDeleteUnit(id),true);
+ const hist=(nComp||nPpm||nFind||nCal||nDmg)?' Riwayat terkait di database bersama ikut terhapus: '+nComp+' realisasi, '+nPpm+' formulir PPM, '+nFind+' temuan, '+nCal+' catatan kalibrasi, '+nDmg+' kejadian kerusakan beserta riwayat perubahan EM.':' Alat ini belum punya riwayat realisasi/PPM/temuan di database bersama.';
+ askConfirm('Hapus alat ini? '+u.nama+' — serial '+u.serial+', ruangan '+u.ruangan+', EM '+u.em+(isAddedUnit(u)?' (alat tambahan)':' (alat bawaan data awal)')+'. Alat akan hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di database bersama.'+hist+' Saran: ekspor backup JSON dulu di menu Data sebelum menghapus.','Lanjut hapus',()=>{
+  askConfirm('Yakin hapus permanen di database bersama? '+u.nama+' (serial '+u.serial+', '+u.ruangan+') akan dihapus beserta riwayat terkaitnya. Setelah terhapus masih ada tombol Urungkan sesaat, dan alatnya bisa dipulihkan dari menu ＋ Tambah Alat (riwayat tidak kembali).','Ya, hapus alat',()=>doDeleteUnit(id),true);
  },true);
 }
 function doDeleteUnit(id){
@@ -2071,7 +2091,7 @@ function purgeDeleted(id){
 }
 function purgeAllDeleted(){
  const ids=Object.keys(S.deletedUnits||{});if(!ids.length)return;
- askConfirm('Hapus PERMANEN semua '+ids.length+' alat terhapus di browser ini? Semuanya tidak bisa dipulihkan lagi sesudahnya.','Ya, hapus permanen semua',()=>{
+ askConfirm('Hapus PERMANEN semua '+ids.length+' alat terhapus di database bersama? Semuanya tidak bisa dipulihkan lagi sesudahnya.','Ya, hapus permanen semua',()=>{
   if(!Array.isArray(S.purged))S.purged=[];
   ids.forEach(id=>{if(!S.purged.includes(id))S.purged.push(id);delete S.deletedUnits[id]});
   S.deleted=(S.deleted||[]).filter(d=>!ids.includes(d));
@@ -2096,7 +2116,7 @@ function unitDetail(u){
  const ppms=S.ppm.filter(p=>p.unitId===u.id),cals=S.cals.filter(c=>c.unitId===u.id),finds=S.findings.filter(f=>f.unitId===u.id);
  return '<div class="detail" id="unitDetail"><div class="row"><div class="grow"><b style="font-size:17px">'+esc(u.nama)+'</b><div class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+' · Serial '+esc(u.serial)+'<br>Keluarga checklist: <b>'+(fam?esc(fam.name):'belum terpetakan')+'</b></div></div>'
  +'<button class="danger" onclick="openDamageForm(\''+u.id+'\')">'+icon('alert')+' Lapor Kerusakan</button><button class="primary" onclick="editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button><button class="ghost" onclick="printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak stiker QR</button><button class="ghost" onclick="downloadLabelPng(\''+u.id+'\')">Unduh PNG label</button><button class="danger" onclick="delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button><button class="chip" onclick="V.sel=\'\';render()">Tutup</button></div>'
- +(isAddedUnit(u)?'<p style="margin:10px 0 0"><span class="badge bAdded" style="margin:0">Alat tambahan</span> <span class="muted">ditambahkan lewat menu ＋ Tambah Alat di browser ini</span></p>':'')
+ +(isAddedUnit(u)?'<p style="margin:10px 0 0"><span class="badge bAdded" style="margin:0">Alat tambahan</span> <span class="muted">ditambahkan lewat menu ＋ Tambah Alat di database bersama</span></p>':'')
  +(u.catatan?'<div class="alert green"><b>Catatan:</b> '+esc(u.catatan)+'</div>':'')
  +'<div class="grid" style="margin-top:12px">'+[['Fungsi',u.F],['Risiko dasar',u.R],['Pemeliharaan',u.M],['Insiden aktif',u.insidenAktif],['EM dasar',u.emBase],['EM aktif',u.em]].map(x=>'<div class="card"><div class="num">'+x[1]+'</div><div class="lab">'+x[0]+'</div></div>').join('')+'</div>'
  +'<p class="muted"><b>'+freqLabel(u.freq)+'</b> · EM aktif = '+u.F+' + '+u.R+' + '+u.M+' + Insiden aktif '+u.insidenAktif+' = <b>'+u.em+'</b>'
@@ -2249,7 +2269,7 @@ function ppmForm(){
  const groups=[...new Set(cl.items.map(i=>i.group))];
  return '<button class="ghost" onclick="go(\'ppm\')">← Daftar kerja PPM</button>'
  +'<div class="detail"><b style="font-size:18px">Formulir PPM — '+esc(u.nama)+'</b>'
- +'<div class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+' · Serial '+esc(u.serial)+' · EM '+u.em+' ('+freqLabel(u.freq)+') · jadwal '+MN[d.month-1]+' 2026<br>Keluarga checklist: <b>'+(cl.fam?esc(cl.fam.name):'Universal saja')+'</b> · '+cl.items.length+' item · terjawab '+answered+'/'+cl.items.length+' · draft tersimpan otomatis di browser ini.</div>'
+ +'<div class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+' · Serial '+esc(u.serial)+' · EM '+u.em+' ('+freqLabel(u.freq)+') · jadwal '+MN[d.month-1]+' 2026<br>Keluarga checklist: <b>'+(cl.fam?esc(cl.fam.name):'Universal saja')+'</b> · '+cl.items.length+' item · terjawab '+answered+'/'+cl.items.length+' · draft tersimpan otomatis di database bersama.</div>'
  +'<div class="prog" style="margin-top:10px"><i style="width:'+(cl.items.length?answered/cl.items.length*100:0)+'%"></i></div>'
  +(critFail.length?'<div class="alert red"><b>'+critFail.length+' item KRITIS gagal.</b> Alat wajib <b>Tidak Laik + tag-out/karantina</b>; pilihan laik operasi dikunci dan temuan kritis akan dibuat otomatis.</div>':'')
  +'<div class="grid"><label class="f">Tanggal PPM<input type="date" value="'+esc(d.date)+'" onchange="updDraft(\'date\',this.value)"></label>'
@@ -2473,7 +2493,7 @@ async function shareRekap(){
   +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Tutup</button>'
   +'<button class="ghost" onclick="closeModal();downloadRekap()">Unduh .txt</button>'
   +'<button class="primary" onclick="closeModal();copyRekap()">Salin teks rekap</button></div>');
- toast('Dialog bagikan tidak tersedia di browser ini — pilih Salin teks rekap atau Unduh .txt.',6000);
+ toast('Dialog bagikan tidak tersedia di database bersama — pilih Salin teks rekap atau Unduh .txt.',6000);
 }
 function downloadRekap(){
  const t=document.getElementById('rekapText');if(!t)return;
@@ -2574,7 +2594,7 @@ function templateView(){
  const famId=V.fam,items=S.templates[famId]||[];
  const famName=famId==='universal'?'Universal (semua alat)':(FAMILIES.find(f=>f.id===famId)||{}).name;
  return '<div class="alert">Cakupan template: <b>'+mapped.length+'/'+types.length+' jenis terpetakan</b> ke '+FAMILIES.length+' keluarga alat + checklist universal. '
- +'Status template: <b>'+esc(S.tplMeta.status)+'</b> · versi '+esc(S.tplMeta.version)+(S.tplMeta.date?' · '+esc(S.tplMeta.date):'')+'. Perubahan template tersimpan di browser ini.</div>'
+ +'Status template: <b>'+esc(S.tplMeta.status)+'</b> · versi '+esc(S.tplMeta.version)+(S.tplMeta.date?' · '+esc(S.tplMeta.date):'')+'. Perubahan template tersimpan di database bersama.</div>'
  +'<div class="row" style="margin-top:11px"><select onchange="V.fam=this.value;render()"><option value="universal" '+(famId==='universal'?'selected':'')+'>Universal ('+S.templates.universal.length+' item)</option>'
  +FAMILIES.map(f=>'<option value="'+f.id+'" '+(famId===f.id?'selected':'')+'>'+esc(f.name)+' — '+f.types.length+' jenis, '+us.filter(u=>f.types.includes(u.nama)).length+' unit</option>').join('')+'</select>'
  +'<button class="primary" onclick="addTplItem()">+ Tambah item</button></div>'
@@ -2600,28 +2620,23 @@ function updTpl(idx,k,v){ensureTemplates();S.templates[V.fam][idx][k]=v;save();i
 function addTplItem(){ensureTemplates();askForm('Item cek baru',[{id:'name',label:'Nama item cek baru',required:true}],'Tambah item',v=>{S.templates[V.fam].push({id:V.fam+'-x'+Date.now(),group:'Fungsi',name:v.name.trim(),method:'',criteria:'',critical:false,unit:'',active:true});save();render()})}
 function delTpl(idx){askConfirm('Hapus item template ini?','Ya, hapus item',()=>{S.templates[V.fam].splice(idx,1);save();render()},true)}
 function dataView(){
- return '<div class="sec" style="margin-top:0">Data lokal (browser ini)</div>'
+ return '<div class="sec" style="margin-top:0">Data &amp; database terpusat</div>'
  +'<p class="muted">Versi web <b>'+APP_VERSION+'</b> · diperbarui '+APP_UPDATED+' · data awal 656 unit jadwal 2026 · '
  +'ekspor backup terakhir: <b>'+(lastExport()?fmtDateId(lastExport().slice(0,10)):'belum pernah')+'</b>.</p>'
  +backupAlertHtml()
- +'<div class="alert">Versi statis menyimpan semua perubahan di <b>localStorage browser ini</b>: '+Object.keys(S.comp).length+' realisasi, '+S.ppm.length+' formulir PPM, '
+ +'<div class="alert">Database bersama menyimpan semua perubahan di <b>Google Sheets/Drive MHKN</b> dan tersinkron antar perangkat; salinan terakhir juga tersimpan sebagai cache di database bersama: '+Object.keys(S.comp).length+' realisasi, '+S.ppm.length+' formulir PPM, '
  +S.findings.length+' temuan, '+dmgEvents().length+' kejadian kerusakan, '+(S.emHistory||[]).length+' riwayat perubahan EM, '
- +(S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+dmgEvents().reduce((a,x)=>a+((x.photos||[]).length)+((x.photosAfter||[]).length),0))+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit, '+(S.deleted||[]).length+' unit dihapus (ikut ekspor/impor, bisa dipulihkan di menu ＋ Tambah Alat). Data <b>tidak tersinkron</b> antar HP/teknisi dan bisa hilang bila cache browser dibersihkan — ekspor JSON secara berkala (termasuk foto bukti). Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
+ +(S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+dmgEvents().reduce((a,x)=>a+((x.photos||[]).length)+((x.photosAfter||[]).length),0))+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit, '+(S.deleted||[]).length+' unit dihapus (ikut ekspor/impor, bisa dipulihkan di menu ＋ Tambah Alat). Perubahan offline masuk antrean dan terkirim saat online. Ekspor JSON tetap dianjurkan sebagai backup manual berkala. Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
  +'<div class="row" style="margin-top:13px"><button class="primary" onclick="exportJson()">Ekspor data JSON (backup)</button>'
  +'<label class="ghost filelabel">Impor data JSON<input type="file" accept="application/json,.json" onchange="importJson(this)" aria-label="Impor data JSON"></label>'
- +'<button class="danger" onclick="resetData()">Reset data lokal</button></div>'
+ +'<button class="danger" onclick="resetData()">Reset cache perangkat ini</button></div>'
  +dataQualityHtml()
- +'<div class="sec">Rencana upgrade</div><p class="muted">Versi berikutnya yang dianjurkan: backend Google Apps Script + database Google Sheets + login, seperti fms-mhkn-webapp, agar data PPM tersinkron antar teknisi dan tidak terekspos di link publik. File JSON hasil ekspor di sini menjadi bahan migrasi datanya.</p>';
+ +syncDataHtml();
 }
 function exportJson(){download('backup-ipm-ppm-mhkn-'+today()+'.json',JSON.stringify({app:'ipm-ppm-mhkn',version:APP_VERSION,exportedAt:new Date().toISOString(),state:S},null,1),'application/json');
  markExport();toast('Backup JSON diunduh dan tanggal ekspor dicatat. Simpan file ini di tempat aman.');if(V.tab==='data'||V.tab==='dash')render()}
-function importJson(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const o=JSON.parse(r.result);const st=o.state||o;if(!st||typeof st!=='object'||!('comp' in st))throw new Error('format tidak dikenal');
-  askConfirm('Impor akan menimpa data lokal saat ini. Lanjutkan?','Ya, impor data',()=>{S=sanitizeState(Object.assign(defState(),st));save();toast('Data berhasil diimpor.');go('dash')},true)}
-  catch(e){toast('Impor gagal: file bukan backup JSON web ini ('+e.message+'). Pilih file hasil Ekspor data JSON dari menu Data.',8000)}};
- r.onerror=()=>toast('Impor gagal: file tidak bisa dibaca. Coba salin ulang file backup-nya lalu impor lagi.',8000);
- r.readAsText(f);inp.value=''}
-function resetData(){askConfirm('Reset SEMUA data lokal (realisasi, PPM, temuan, kejadian kerusakan, riwayat EM, edit unit, alat tambahan, alat terhapus, template)? Data awal 656 unit kembali utuh (alat bawaan yang sempat dihapus muncul lagi). Tindakan ini tidak bisa dibatalkan.','Lanjut reset',()=>{askConfirm('Yakin? Sebaiknya ekspor JSON dulu sebagai backup.','Ya, reset semua',()=>{S=defState();save();toast('Data lokal sudah direset.');go('dash')},true)},true)}
+function importJson(inp){syMigrateFile(inp)}
+function resetData(){syResetLocal()}
 // ---------- Scan QR alat + foto bukti PPM ----------
 const scriptCache={};
 function loadScriptOnce(src){if(scriptCache[src])return scriptCache[src];
@@ -2683,7 +2698,7 @@ function openScan(){
 }
 async function startScanCamera(){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  scanStatus('Kamera tidak tersedia di browser ini. Gunakan ketik serial atau unggah gambar QR di bawah.');return}
+  scanStatus('Kamera tidak tersedia di database bersama. Gunakan ketik serial atau unggah gambar QR di bawah.');return}
  const camErr=e=>e&&e.name==='NotAllowedError'?'izin kamera ditolak — ketuk ikon gembok/kamera di bilah alamat browser, izinkan Kamera, lalu buka Scan QR lagi'
   :e&&e.name==='NotFoundError'?'tidak ada kamera terdeteksi di perangkat ini'
   :e&&e.name==='NotReadableError'?'kamera sedang dipakai aplikasi lain — tutup aplikasi kamera lain lalu coba lagi'
@@ -2704,7 +2719,7 @@ async function startScanCamera(){
  let useJsQr=false;
  if(!detector){useJsQr=await ensureJsQr();
   if(!document.getElementById('scanVideo')){stopScan();return}}
- if(!detector&&!useJsQr){scanStatus('Kamera aktif, tetapi pembaca QR tidak tersedia di browser ini (pustaka QR perlu internet sekali untuk dimuat). Gunakan ketik serial atau unggah gambar QR.');return}
+ if(!detector&&!useJsQr){scanStatus('Kamera aktif, tetapi pembaca QR tidak tersedia di database bersama (pustaka QR perlu internet sekali untuk dimuat). Gunakan ketik serial atau unggah gambar QR.');return}
  scanStatus('Arahkan kamera ke QR pada label alat…');
  const canvas=document.createElement('canvas');
  scanTimer=setInterval(async()=>{
@@ -2753,7 +2768,7 @@ async function scanFromImage(inp){
 }
 function loadBitmap(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();
  img.onload=()=>res({img:img,w:img.naturalWidth,h:img.naturalHeight,url:url});
- img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('gambar tidak bisa dibuka di browser ini'))};
+ img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('gambar tidak bisa dibuka di database bersama'))};
  img.src=url})}
 function handleScanRaw(raw){
  stopScan();lastScanRaw=String(raw||'');
@@ -2820,7 +2835,7 @@ function photoSection(d){
  else h+='<div class="row" style="margin-top:9px">'
   +'<label class="primary filebtn filelabel">Foto dari kamera<input type="file" accept="image/*" capture="environment" onchange="addPhotos(this)" aria-label="Foto dari kamera"></label>'
   +'<label class="ghost filebtn filelabel">Pilih dari galeri<input type="file" accept="image/*" multiple onchange="addPhotos(this)" aria-label="Pilih foto dari galeri"></label></div>';
- h+='<p class="muted">Foto kondisi alat, nameplate/serial, hasil ukur, atau temuan. Otomatis dikompres (maks 1280px, JPEG) lalu tersimpan di browser ini bersama formulir — ikut tampil di riwayat &amp; cetakan, dan ikut ekspor/impor JSON. Belum tersinkron antar teknisi.</p>';
+ h+='<p class="muted">Foto kondisi alat, nameplate/serial, hasil ukur, atau temuan. Otomatis dikompres (maks 1280px, JPEG) lalu tersimpan di database bersama bersama formulir — ikut tampil di riwayat &amp; cetakan, dan ikut ekspor/impor JSON. Belum tersinkron antar teknisi.</p>';
  return h;
 }
 function compressPhoto(file){return new Promise((res,rej)=>{
@@ -3168,7 +3183,7 @@ function docHead(title,subtitle,code,period){
 }
 function docFoot(extra){
  return '<div class="docfoot"><b>Sumber data:</b> jadwal IPM/kalibrasi 2026 dan data yang tercatat di <b>browser ini</b> '
-  +'(realisasi, formulir PPM, foto bukti, temuan, kejadian kerusakan dan riwayat perubahan EM). Versi statis ini <b>belum tersinkron antar teknisi</b>, jadi isian di perangkat lain tidak ikut terbaca. '
+  +'(realisasi, formulir PPM, foto bukti, temuan, kejadian kerusakan dan riwayat perubahan EM). Versi database terpusat ini <b>belum tersinkron antar teknisi</b>, jadi isian di perangkat lain tidak ikut terbaca. '
   +'Checklist PPM bersifat panduan generik dan tidak menggantikan manual pabrikan, SPO MHKN, serta kalibrasi/uji resmi.'
  +'<div class="glossary"><b>Keterangan istilah:</b> <b>IPM</b> = Inspeksi &amp; Pemeliharaan Preventif; '
  +'<b>PPM</b> = Planned Preventive Maintenance (pemeliharaan preventif terjadwal dengan checklist); '
@@ -3704,7 +3719,7 @@ function cetakView(){
 }
 
 // ---------- Versi, pengingat backup, kualitas data, bantuan ----------
-const APP_VERSION='1.9.3';
+const APP_VERSION='2.0.0';
 const LOGO_URI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAACwCAMAAAAhfZIkAAABgFBMVEXd6usOkGqky9vS7d4AAP9docm93eDN5uYCap54z54Fozq/v/8lkI5xuHF/v79Jo56Ou+X//79VVVWCz6MAfndUwH6ZzMz/AAD/AP//f3//f///qv///wD//38AAAABZqQMoEv9/v0GnUbr9fQWc6yQ2a80hbZtyJOw4sYvrGTW6O1It3ely+NrqM3Q5O2y0+ZTmMIlfLHH6taZxuI5sWwAW50kqFzi7PIAXqAAmDzb6u6Iu9rl7PN///+61+e65c3N69pJkr16s9XG3et/f3+Vw9wA///j8u5XvISqqqrC2+ru6fWj3bxBjbut///C59PL4urd8eXT7dx//3+p28ej4b0A/wBcwYbZ8eN90qGt/61/f/+/v78FeIuc4biqqv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0tMTWAAAAYHRSTlMY/vFnAf64k////wT/AwT9/wQD////BQEBAgIDAQIA/v4G/iz+/v3+8P1v/Pz+ju39/a7+/P79S//+Uv4wAtLTjv3/sgL9AUr9A8oR/PwDy6pTdQL1/QH9a/8DAgT//gPmJZJEAAASPElEQVR42u2dCXfayLKAZTuJk1nuzNz73n17WyUhJISQ2Ixs9h0M2ODdsR3n//+LW9USBmzAklgCee6Tg5NJBvio6tq7EdhPvoR3wHfAd8B3wHfA/++AdbgEuDw5uayfnAD8ZIBwAi//y08FWOdI5xdlZ13IP5UECQbOy+WSpgyXVkq24AZ+DsAbxJOTmnat3KbT6UhGFCPRqPrUb7GfAhAeUXrJK0W9bUcjIi7pWMLHSFvpy2OEWwt4iYhlTWmnMxmCe15i5PY6CSPCLQWsA5PPkz017aCJw0W/jaiavOWAcM9YtqR8QdUcym0cMdq7YyfbDEi2U9fUyLjYRutYiihlaMLWAsIlg7uSokak4+NJtBFgH2iPbq0E0TV8SYsvdt8YYEbVRp5iywALiLfniG8Km6uwCKg7Ic7WAaJYdE1RHeMyG7CNm/BmCwFp911cqdGMOGcReVQZeUJhq8Qno+uLiHPE59jUtFLqbh8gyuROU6IZBJjHR38ZUUtbJ8Emig8js+h86XFAUcxsHyDytfrXbmT2EwICwB4G1hHxLbotVVGMPc+1+c5h0sh83S5AfKstDdVT9AK4hW7ikRK/r2kv6ukAbpejhwLFnmrak/iGoVpP35pYlNxDicyL58Vj0ey2ZBPA6xIUnEle+Xi6JG+JBMFVT0nyLkECTI4qhxsNiO4vea1GvO6+oYpGcQveb0XJ4p7xyoTkD1C8vZLZ2RYAQp1lHT7R18JAbSuqahi+XGh+9XOLAPEdngeRH6qoerUdEtQDyY8kqMmbXxelrkow+YnpLahso39PXvv0f8NUIjMeam8qYFD7wnMlVTt/LhpuKOAZywfSTwrUnFyJbTQgKlhfCWRfOGDPHO9jC5u5AXl1SQwEeKvd2TZscLB9iQG2l+rZLEBVa+VtYVMBm6hcct/hCwQoZb704X6jVRSST1ExEB1X6bRSZptqZJro3ruAAVpGCgwYaV+1NhYQLYOd1QM6iGH7Wil5nXQCWoUCPtTxJ/8Tc2ZvVkd4Cab2NSoGXQjY7pXZjQdApPkwzQII+XyXwQpF2P8aCcwnHh9PpkqzAOEEmq4EZf6Qz8uuBLutrIB/vRo5It+FEtTAOBKk+YP6fEBwxtsga+LqWMWaWSta9AOXDS3dhpEGL5evwKB8HdjAuNUKTX5j2pBGNMDWEcpIGalcNdcwGtVYrNow8M9WsVjsmNmsnXfgmif1ZVaYhhF2UPFJYkRJsrnThvDIuvonY7eRq8biuE7D4Qo9hMOn8XglHqvmco1GYxdJP5lZDllHO1SA5Shoi/MF108p0x6vp70GpPcpD6zqx3g4EeLr4ODAeeQ/QwehRJiQYyjSlNUx9fyzvi7MdwJyacENKPEhrrM5EgRZLzbiYUI6PDw6ODoiMv7AfxweHiIo/gqHE+FKDIVpFU1dzxLm95OFIAH+zi6egkagIyc4nuq+AgTQi6mPYUdgh0cu2Ng6IsDh4sKMx3Kp1K5VcyxPPbjdkTGEKanBMogRIAnw/9gMQGiCbuXCB/5WiGtsw6oN1bUQDDBvZ5NKevZ0j6dFJftXry+MtQE6yHd0eOSR7YhrLO7NBFqgKqprbV/PImT9IYAYv9t9ZTEFFcVM9HpsyvAlIGqXacRDBwFXKHGK2mpZphxIjMDOe1FxAQvjFmPk11HWMyDLW7HEwVEgPJIlIsbjsZT1ydS77G9nPncj5vAZaRH9nGFixgH1Rjio/JzPBf1I4vRjLGd0ZJ+uAzCEWcRDDFP5UdvzNeAZM6uBFXRcV0PhSs4yuevwinjiuvjFADNTBTgBGFBBxwTpSDIcr+aMGhmchxMvjJeooBFRFBcCFNO9FpsSOQ4B/8b03DIk6K5EPGcNWt4SyBNm96ILegj0EV9K3WnPPrYHc+El0VFAEArHGrvFfRIjzI9V0T+Vvo4GXKVXY+bewlBVu5uaqI5UNGvEEwdLXKipsZTR0YGxeSkyr/JGx5KkIIDHx2nlAuBmrgTlIvn5ZSIekHM0PukCzCGsszvtNjLGNpb9eAeU1E985GQ2IAaSplE5OFwe4ZETsJ5iILefZ/Wz6eK7pDLoMEmiOXoxEm2rNNXrGZDiVxTgzT2bC/jAZCu2TMCRqsaMjj3b2pS19hBG4vGIcq05k4XefXxkouc5KxaFWi6xbDqegITj5DWmIEK3+99uHVt0zx0pitYv63dJ78NpTi1Nn7UNhLGamZmKL51wuBdTFlmbiXoQbns7D3fXro93ipp7ewI/FSgnFa8y5JWKmZtcGNvtthULrwSQx+KO64fJOq/MG0nuoarbp778XFrA9DDibXxSzLS11swAf6JkUUtVQgerQqxUDUqMmxMqCnJJdaLsSFTRyjL7/eye3Cac0YyMhwqbOx4qeJAgfgZ28ITCU3SDOaP96+RbudOi4jHvKVwn5XEBY+ThJQN2KjFTg7QpJQvQ0VOsbvGtmGUjRHzFElEci1G1l8Qsa0KB5ZF5fWP2rjynVvKibGjmEiskRJdRLcrjvfiLJ/J4YvqrhjboZNJF5lF737YzaEKv5DkptvCi+U9KurJ1hIQ5Mqffnde74YUmETeRln0ZzxXIzLwFyB3nU7LbBG+A+KxZKx5arQxjlun6rN+pUOHMRcivnWSdlb9m3o7R0pNnkt8ApK2dCh+sdIUqqVqeRrH5sEEG3+LT/vQsCgGlt/P40ly+l4D/VcB45nRpMsTIjyriCbdS7tRvDsJVNDUffr1k59qtiCJA8/I4HXC+hkpcuy+m/c/zmi/5Ti4cWqLlPKXKafw0fBoOIyoVzQ9CMR7XcCdPNpAFk6BzzuyNarPw+nnlYnVZWpqoUOm7YVhGI5XKVWMx6ueQmsZzRR1kTU1PL4V5BczQ2Nb8ksHrBugjNzRHh0vgC1eN4oB3L7K6OegUqSeXi8U54kfDlnvRKMmvPkOCF8obgGhB9+GNDp4wbdZhsJSQjZyeLcvw3NmRQdYHHYT8GCb4TlJRleTMdP+tPfjiEJb3PUhta7OBzuJwQZ/HnTo+W/OBphmGjTa5pQ+KjWosHktdXWloAmeYCLiBT6o4O1ST+GnrvTer6FOMjI1GnMr4CwWlqOIxK89+lVvy/4x63oVRm87I5QxLny0AYN1SW5oLGNXu3u4SvFbRbh6A54ahxQATOZ1hbjfSURez8PCBB4VFq6PPaWOcNPNX0eM5h8nFjNqfuDnGKyBv0zsyXEhLww15lgEny06zG8Ae5lTb9N7sbII2YPtqACwAIIwTLrAquxQDz/JSU8ZwXmrSvIYheojb677uoW4uzC5Xci0NLsNKozW3Hgpzm94FfqhgesJL9Q0MYUxZEIIDujJcIP0NN8wZhS4v/aYmlCfKwS9DNBoY8bSEeXM5XIZHARkTuQE0/zf40FNpdsPJrRM+wkKAw30YMKZBN1GUA4+13bNsLzrvcIvW8vjcwvyPMbC3wI8lbuhBAaGOGjqjbOiUmS68qr/A3iQMlltgJJPrAASbguJTTzN62nTEExUU7pcASOFEzYgFzJ4SH41sQAHeDOfuZxSytbLnz01466O0O0YOQ++jIME2mhnIg289bVJFbYaJcRS07313vwUIed0sBhxPSMQMM2sHsDTA9rQZ/SXOp+ndZQHyEFnupCqJA/9CxHzJMm3/eHDG9p7SU5r20pAv7/1JPQ2lg3kVqOQdquTQVfidKZVbAnNsqDS9Ti/7+cwE5kGEjLWsahBTk4gbJvOnorzn9NyxmFqEYX5MszcJnrFssRHEmiZ4eangU0XlGTaURzBZfx+Yx3MTGLfpVq7iv+pN2xD8yvBCu50ShvIU6brs07V6PRhSaDK7GMDp8wa2r31YmNUa5J3cpF+v4/nkC3xnciCnn4inan7eVYH3zaZ6iDTV4HxaZR9He76jNbVS8YRvIaKl8f6+eJQmHh9PT5H8Rw1+zi6h8mT3rZxPxCPX0nh7Z5csP3U23XUQU8YJlwjojOXXfO9Et6PU9ICIUehAab+6XUXikwb7QU4VCT4t+CODgRGr+EPklibrxSHWWf5KjUx1gF/QAT6yFQM6KZRupWI+pUjThx7UdHR8d4oDPGdnbA2AfPqjZqWq/hATlZg1kNlZncFf8557SqlJckaZzGCHFgIckIQmwxyjmCKXceRDTeMpPuvMK8HT3ysmsUkl/dIFSnRqThvYwNYEyP6zzo2NUfXXoklg6J0F2ZahOUeA0Wkh9q2mY4QaKHkOdsSVMhrQi47fP/Rha1LFgQ4PJ9PP5hXcC3JeBWi32h27hO4aAd0CPwVvvsLT0GmVz+TTDNe0Wmjp65Q8HvffXfBDQ8EPKVPnkfSUjqodeEuH8d+EPzaKejbbmvKOeYz2Wn5pnkAAa64b0Lltnvpg3C0eHno2pymjg37/YTIAhwKP0aSXHp5fLrLAybbFjplzPa0ZjZiPRCoUrsQalpmHycr0Pd2ANzEjKrn3uuvsbIGTewueo8ccAwNUdIu5WDjBDx16R8R3XXBFA3Je4IcnpBeAafVqIC90MnHhiwLQniKiXvOVDofCND/acs7IMvYfkM/a5RfdMi6/L5qZDegAlwXInTbAX2hR/cRvdAKoUdy3udOH5l9ysncrjjV0efgSVbRzOur+gwExsGnhmxBqRaMRp5Emj/ENuUX38OgNs6/UzOQGFCPt3UF+4Xe3DAmyvC0LwLpkb6rx07C3fPHo8DBUIcRsnpeZIi+2X+T2ivJk+PGAjPE5cvJToH+iY/eeXKNzAIhOAVu12nOSKw0PiERue+VA+dEqAF1J0tlWyNcsw4cc+dGRVOPLRKV+WD9bxq0ZywF8nmY6ww1p6ya6jRyFOO7R9Lf24h/t9CiJlxz3cJ1cCt/S75MB6kuCbdZqAwtNjifX+G1nvA/h1Oe15chvFRfmOJqKVtXuGM6lCm/wff436ZdfhvpJPzJRpXRO9uXDRgKy53QW9NqnXcwaaRz2+XzoNAE+A3L13FGpfEbrwxKuPFnRlUejC4TynVQ1NkeQn7/t7Eji2A7k4Zmuu5eBkEZsIqAbqJLrkM2iZVkNtDnhhCPKw7GNiXyjI4P8Yec3yjcMy+oMTN3mlCcQ/MKT1V5axQcM0Y0Lgt7BtCoWr4QnozmXT3oGlHZ2vpHvqKCDbCBlzXRz46DKuvpbuR4cU5E3O5a1myJKR5QkzKH8JPcWBML79pk2a8i516WaMnadWMfR1odCofBAl4J4NkBruHYM4PsZD8jzWZ3mmg2DruNBWSZC4/opib+IO98+H3w+eL6/hiRJojSsYk0PmDWt7V61YeKHS6dgJ5WKVX5z7cswC5S+TYR3R/xUAo/nqn82dq92TT2LS5CHV2htFCCNF353HQgFO2bNavzhKigHzER2fhslInTXyXA5V56gxn6s5lKos4bV6Zj6ubdW/XpvxgPbpovophTpI+lo+49T2pv0a5ZPcaxPNddAG2u2PMU6awbMy11ekPvn32HvWt0ZhmaZqKooV8aff9IFYPiLEhIUGb8ua7gSuNwLpXLkRHR5AwHH+hvlp38fHXGM/uMquZfN7plog3DVMHc20Bc+r9RwOX9E52HqMrDNU1HmhjfOHMWxezFApK1o7nQyOEvguxQpcLk/6Df8YTBA5QQZNs2KTrRYdPcblCRqrLSVXj8L7Hd0J+POLe94+G7emZWiupRz96C8kimL5S0qiD+P2tFVWtfJu+Hp3SY8rybYLaH+/UFo2V04g7ps63q+UCcz5eveQeEHbD+9RLcA8G9HjES/8tHIKecfUAvppl4+r/iBl07JQAF02UZLsP78HSBO4q6VyRjWV/eCawY8Q/fn8pH4qK/CZp1eab4K3B0t3mRA/h01KtdP7vs0nV0+wkpfUlgvn+x+d67jG0wbGKz4NdcISF3h/pPKLwZIo29ItmANr7rGYBtdG7r3CHUgImoveQ6Bb0LcSMDHG/r23LRTdFG0C1jxjc/rBqQLih33nlGVT3sCsHtYywuvBRD495Mqt3SxQZpGChhjsKZPdl0SPNdo+2HgopTQ9d2frItvTRLM7hNfhi5VaXXZzdro1gGIqQ8ke4rajka/KKULWJ9yrgeQaC6u2+koOb4LmU+6/VSAmAWg9YxiWFZqsTV5hjUCUm6kXf9DVZRSUmAnj+vnW7kEW31FVTWMysD/uPU2SBCTv15PS67T8a0REFj3rq/1eX3vB+GtGhDukmX5x0lv9SpaoKssCvAD+dYQyfxIutUDwmWB/dSAP369A74DvgO+A74DLrL+BdKhdHresSedAAAAAElFTkSuQmCC';
 const APP_UPDATED='16 Desember 2026';
 const EXPORT_KEY='ipm-ppm-mhkn-last-export';
@@ -3724,7 +3739,7 @@ function backupDue(){
 function backupAlertHtml(){
  if(!backupDue())return '';
  const last=lastExport();
- return '<div class="alert"><b>Pengingat backup:</b> data isian di browser ini '
+ return '<div class="alert"><b>Pengingat backup:</b> data isian di database bersama '
   +(last?'terakhir diekspor '+esc(fmtDateId(last.slice(0,10)))+' (lebih dari 7 hari lalu).':'belum pernah diekspor sebagai backup.')
   +' Ekspor JSON sekarang agar data tidak hilang bila cache browser dibersihkan atau HP berganti. '
   +'<button class="chip" onclick="exportJson()">Ekspor JSON sekarang</button> '
@@ -3799,7 +3814,7 @@ b:`<ol>
 <li>Buka alamat web dari browser HP atau komputer. Tidak perlu login dan tidak perlu memasang aplikasi.</li>
 <li><b>Di HP</b> navigasi ada di bawah layar: Dashboard, Inventaris, tombol besar <b>Scan QR</b> di tengah, PPM, dan <b>Menu</b> (membuka semua menu: Pengingat, ＋ Tambah Alat, Jadwal &amp; Realisasi, Temuan, Evaluasi Mutu, Cetak Hasil, Cetak Stiker QR, Bantuan, Template, Data).</li>
 <li><b>Di komputer</b> semua menu tampil sebagai tab di bagian atas halaman.</li>
-<li>Tombol bulan/matahari di kanan atas header mengganti <b>mode terang/gelap</b>. Pilihan tersimpan di browser ini.</li>
+<li>Tombol bulan/matahari di kanan atas header mengganti <b>mode terang/gelap</b>. Pilihan tersimpan di database bersama.</li>
 <li>Mencari alat: buka <b>Inventaris</b>, ketik nama alat, merk, ruangan, atau serial pada kotak pencarian. Bisa juga langsung <b>Scan QR</b> pada stiker alat.</li>
 <li>Angka merah pada tombol <b>Menu</b> di HP (dan pada tab <b>Pengingat</b> di komputer) adalah jumlah hal yang perlu perhatian (jatuh tempo, terlambat, temuan kritis, tag-out, kerusakan terbuka). Semakin besar angkanya, semakin banyak yang harus ditindaklanjuti.</li>
 </ol>
@@ -3899,7 +3914,7 @@ b:`<ol>
 <li>Untuk tiap item pilih <b>Baik / Perlu perbaikan / Tidak baik / N/A</b>. Item yang gagal (Perlu perbaikan/Tidak baik) <b>wajib diberi catatan</b>. Bila ada kolom pengukuran, isi angka hasil ukur beserta satuannya.</li>
 <li>Item bertanda <b>KRITIS</b> yang gagal membuat alat wajib <b>Tidak Laik + tag-out</b> — pilihan status laik terkunci sampai item itu diperbaiki dan diverifikasi ulang.</li>
 <li>Tambahkan <b>foto bukti maksimal 6</b>: kondisi alat, nameplate/serial, hasil ukur, atau temuan. Foto otomatis dikompres, tampil di riwayat, dan ikut dokumen cetak. Jangan memotret pasien/data pasien.</li>
-<li>Isi suku cadang/consumable, tindakan, dan rekomendasi. <b>Draft tersimpan otomatis</b> di browser ini setiap perubahan — aman bila halaman tertutup atau HP terkunci; draft menggantung terlihat di Pengingat.</li>
+<li>Isi suku cadang/consumable, tindakan, dan rekomendasi. <b>Draft tersimpan otomatis</b> di database bersama setiap perubahan — aman bila halaman tertutup atau HP terkunci; draft menggantung terlihat di Pengingat.</li>
 <li>Gambar <b>tanda tangan</b> pelaksana di layar, tentukan <b>status akhir</b>: <b>Laik operasi</b>, <b>Laik dengan catatan</b> (boleh dipakai, ada tindak lanjut), atau <b>Tidak laik - tag out</b> (dikarantina, tidak boleh dipakai).</li>
 <li>Tekan <b>Selesai &amp; kunci PPM</b>. Formulir terkunci, realisasi IPM bulan itu otomatis selesai, temuan tindak lanjut dibuat otomatis dari item gagal, dan temuan gagal tercatat sebagai satu kejadian kerusakan untuk EM dinamis.</li>
 </ol>
@@ -3964,12 +3979,12 @@ b:`<ol>
 b:`<p>Menu <b>Template</b> mengelola item checklist yang muncul di formulir PPM: item <b>universal</b> (semua alat) ditambah item <b>per keluarga alat</b> (122 jenis alat terpetakan ke keluarga-keluarganya).</p>
 <ul>
 <li>Pilih universal/keluarga untuk melihat itemnya: kelompok, nama item, cara cek, kriteria lulus, satuan pengukuran, tanda KRITIS, dan aktif/nonaktif.</li>
-<li>Admin dapat <b>mengedit, menambah, dan menonaktifkan</b> item. Perubahan tersimpan di browser ini dan berlaku untuk formulir PPM berikutnya; formulir yang sudah terkunci tidak berubah.</li>
+<li>Admin dapat <b>mengedit, menambah, dan menonaktifkan</b> item. Perubahan tersimpan di database bersama dan berlaku untuk formulir PPM berikutnya; formulir yang sudah terkunci tidak berubah.</li>
 <li>Isi <b>versi template</b>, <b>status</b> (draft/disahkan), dan tanggal pengesahan agar jelas acuan yang dipakai.</li>
 </ul>
 <div class="help-warn">Checklist saat ini adalah <b>panduan generik yang belum disahkan tim Biomedis</b>. Ia tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi. Sebelum dipakai sebagai acuan resmi, tim Biomedis perlu meninjau dan mengesahkannya, lalu mengubah statusnya menjadi “disahkan”.</div>`},
 {id:'data',g:'Data & keamanan',t:'18. Data, backup, dan batasan versi statis',tab:'data',tabLabel:'Buka Data',paths:'admin teknisi baru',kw:'data backup localstorage browser hp belum tersinkron ekspor impor json kapan backup pindah hp cache reset penyimpanan foto',
-b:`<div class="help-warn"><b>Penting:</b> semua isian (realisasi, formulir PPM, foto bukti, temuan, kerusakan/EM dinamis, tambah/edit/hapus alat, template) tersimpan di <b>localStorage browser perangkat ini</b> dan <b>belum tersinkron antar teknisi/HP</b>. Isian di HP A tidak terlihat di HP B.</div>
+b:`<div class="help-warn"><b>Penting:</b> semua isian (realisasi, formulir PPM, foto bukti, temuan, kerusakan/EM dinamis, tambah/edit/hapus alat, template) tersimpan di <b>database bersama Google Sheets/Drive MHKN</b> dan <b>tersinkron antar teknisi/HP</b> setelah login. Isian saat offline masuk antrean di perangkat ini dan terkirim saat online.</div>
 <ol>
 <li><b>Backup:</b> buka menu <b>Data</b> → <b>Ekspor data JSON</b>. Lakukan berkala (web mengingatkan bila lebih dari 7 hari), setelah pekerjaan besar, dan <b>sebelum membersihkan cache browser atau ganti HP</b>.</li>
 <li><b>Pindah HP / gabung data:</b> di perangkat tujuan buka Data → <b>Impor JSON</b> dan pilih file backup. Impor menggantikan data lokal perangkat itu — ekspor dulu data yang ada bila masih dibutuhkan.</li>
@@ -4402,7 +4417,7 @@ function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 const TABICON={dash:'grid',pengingat:'bell',inventaris:'box',tambah:'plus',jadwal:'cal',ppm:'clip',temuan:'alert',evaluasi:'target',cetak:'printer',qrlabel:'qr',bantuan:'help',template:'file',data:'db'};
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ipm-ppm-theme',t)}catch(e){}}
 function navBadge(n){return n?'<span class="navbadge" aria-label="'+n+' perlu perhatian">'+(n>99?'99+':n)+'</span>':''}
-function openMenu(){const urg=reminderData().urgent;openModal('<h3>Menu</h3><div class="menugrid">'+TABS.map(t=>'<button class="'+(t[0]==='tambah'?'addmenu ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="closeModal();go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]+(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('')+'</div>')}
+function openMenu(){const urg=reminderData().urgent;openModal('<h3>Menu</h3><div class="menugrid">'+syTabs().map(t=>'<button class="'+(t[0]==='tambah'?'addmenu ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="closeModal();go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]+(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('')+'</div>')}
 const TABS=[['dash','Dashboard'],['pengingat','Pengingat'],['inventaris','Inventaris'],['tambah','＋ Tambah Alat'],['jadwal','Jadwal & Realisasi'],['ppm','PPM & Checklist'],['temuan','Temuan'],['evaluasi','Evaluasi Mutu'],['cetak','Cetak Hasil'],['qrlabel','Cetak Stiker QR'],['bantuan','Bantuan'],['template','Template'],['data','Data']];
 const PAGEHEAD={
  pengingat:['Pengingat & Rekap Mingguan','Yang jatuh tempo, terlambat, kalibrasi terdekat, temuan kritis, dan teks rekap siap kirim.'],
@@ -4410,7 +4425,7 @@ const PAGEHEAD={
  tambah:['＋ Tambah Alat','Masukkan alat baru ke daftar, edit alat yang ada, pulihkan alat terhapus — EM dan jadwal terhitung otomatis.'],
  jadwal:['Jadwal & Realisasi','Rencana IPM dan kalibrasi per bulan 2026 beserta centang realisasinya.'],
  ppm:['PPM & Checklist','Daftar kerja PPM dari jadwal, formulir checklist per keluarga alat, foto bukti, dan tanda tangan.'],
- ppmform:['Formulir PPM','Isi checklist, foto bukti, dan tanda tangan. Draft tersimpan otomatis di browser ini.'],
+ ppmform:['Formulir PPM','Isi checklist, foto bukti, dan tanda tangan. Draft tersimpan otomatis dan tersinkron ke database bersama.'],
  temuan:['Temuan & Tindak Lanjut','Temuan dari PPM terhubung ke kejadian kerusakan dan EM dinamis, penanggung jawab, target selesai, dan status tag-out alat.'],
  evaluasi:['Evaluasi Mutu','Kepatuhan IPM dan kalibrasi alat EM ≥ 15 terhadap target mutu 90%.'],
  cetak:['Cetak Hasil','Lima dokumen A4 siap dilaporkan: pratinjau, cetak/PDF, unduh HTML, dan Excel.'],
@@ -4423,7 +4438,7 @@ function pageHeadHtml(){
  if(V.tab==='inventaris'||V.tab==='tambah'){
   const us=units();
   return '<div class="pagehead"><span class="phicon">'+icon(TABICON[V.tab]||'grid')+'</span><div><h2>'+p[0]+'</h2><p>'+us.length+' unit · '+new Set(us.map(u=>u.nama)).size+' jenis · '+rooms().length+' ruangan'
-   +(S.added.length?' · '+S.added.length+' alat tambahan':'')+((S.deleted||[]).length?' · '+S.deleted.length+' alat dihapus di browser ini':'')+'. '+p[1]+'</p></div></div>';
+   +(S.added.length?' · '+S.added.length+' alat tambahan':'')+((S.deleted||[]).length?' · '+S.deleted.length+' alat dihapus di database bersama':'')+'. '+p[1]+'</p></div></div>';
  }
  const ic=TABICON[V.tab==='ppmform'?'ppm':V.tab]||'grid';
  return '<div class="pagehead"><span class="phicon">'+icon(ic)+'</span><div><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div></div>';
@@ -4449,7 +4464,7 @@ let viewInNext=false;
 function go(tab){if(tab==='tambah')V.editId='';V.tab=tab;V.limit=tab==='qrlabel'?60:tab==='jadwal'||tab==='ppm'?40:30;viewInNext=true;render();window.scrollTo(0,0)}
 function render(focusId){
  const urg=reminderData().urgent;
- document.getElementById('tabs').innerHTML=TABS.map(t=>'<button class="tab '+(t[0]==='tambah'?'addtab ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]
+ document.getElementById('tabs').innerHTML=syTabs().map(t=>'<button class="tab '+(t[0]==='tambah'?'addtab ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]
   +(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('');
  const bn=[['dash','Dashboard','grid'],['inventaris','Inventaris','box'],['scan','Scan QR','qr'],['ppm','PPM','clip'],['menu','Menu','menu']];
  document.getElementById('bnav').innerHTML=bn.map(x=>{
@@ -4460,7 +4475,7 @@ function render(focusId){
  const hp=document.getElementById('hpillCount');if(hp){const us=units();hp.textContent=us.length+' unit · '+new Set(us.map(u=>u.nama)).size+' jenis'}
  const app=document.getElementById('app');
  app.innerHTML=pageHeadHtml()+(V.tab==='dash'?dash():V.tab==='pengingat'?pengingat():V.tab==='inventaris'?inventaris():V.tab==='tambah'?tambahView():V.tab==='jadwal'?jadwal():V.tab==='ppm'?ppm()
-  :V.tab==='ppmform'?ppmForm():V.tab==='temuan'?temuan():V.tab==='evaluasi'?evaluasi():V.tab==='cetak'?cetakView():V.tab==='qrlabel'?qrLabelView():V.tab==='bantuan'?bantuanView():V.tab==='template'?templateView():dataView());
+  :V.tab==='ppmform'?ppmForm():V.tab==='temuan'?temuan():V.tab==='evaluasi'?evaluasi():V.tab==='cetak'?cetakView():V.tab==='qrlabel'?qrLabelView():V.tab==='bantuan'?bantuanView():V.tab==='template'?templateView():V.tab==='pengguna'?usersView():dataView());
  if(viewInNext){viewInNext=false;app.classList.remove('viewin');void app.offsetWidth;app.classList.add('viewin')}
  animateCounts();
  if(V.tab==='ppmform')initSig();
@@ -4468,6 +4483,757 @@ function render(focusId){
  if(focusId){const e=document.getElementById(focusId);if(e){e.focus();const v=e.value;e.value='';e.value=v}}
 }
 render();
+// ================= v2.0.0: Login + sinkronisasi database terpusat =================
+// Backend: Google Apps Script Web App (kontrak: backend/Code.gs).
+// Prinsip: fungsi v1.9.3 tidak diubah; save() lokal kini juga membuat antrean
+// operasi (diff state) yang dikirim ke server. Offline tetap bisa kerja.
+const SYNC_API_URL = (window.__SYNC_API_URL__ || localStorage.getItem('ipm-ppm-api-url') || 'https://script.google.com/macros/s/AKfycbzxI0aIXAB0AauwTarHtqinBVp5Y9vphpPl7wIAntcxwR2LhtrDyGxFeK51nWQSeljc/exec');
+const SY_ENTITIES = ['units','realisasi','ppmForms','ppmDrafts','findings','damageEvents','emHistory','assignments','calibrations','templates'];
+const SY_LABEL = {units:'Alat',realisasi:'Realisasi',ppmForms:'Formulir PPM',ppmDrafts:'Draft PPM',findings:'Temuan',damageEvents:'Kejadian kerusakan',emHistory:'Riwayat EM',assignments:'Penugasan',calibrations:'Kalibrasi',templates:'Template checklist'};
+const SY = {user:null, token:'', status:'offline', queue:[], conflicts:[], failed:[], versions:{}, seq:0,
+  prev:null, prevPurged:[], syncing:false, lastSync:'', queueOwner:'', suppress:false, viewerWarned:false,
+  offlineMode:false, pendingLoginPassword:'', usersCache:[], booted:false};
+try{ SY.token = sessionStorage.getItem('ipm-ppm-token') || ''; }catch(e){}
+try{ const u = JSON.parse(localStorage.getItem('ipm-ppm-user') || 'null'); if(u && u.username) SY.user = u; }catch(e){}
+window.__syReady = true;
+
+// ---------- IndexedDB (antrean, meta, foto) dengan fallback localStorage ----------
+let _idb = null;
+function idbOpen(){ return new Promise(res=>{
+  if(_idb) return res(_idb);
+  if(!window.indexedDB) return res(null);
+  const rq = indexedDB.open('ipm-ppm-sync', 1);
+  rq.onupgradeneeded = ()=>{ const db = rq.result;
+    if(!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+    if(!db.objectStoreNames.contains('photos')) db.createObjectStore('photos'); };
+  rq.onsuccess = ()=>{ _idb = rq.result; res(_idb); };
+  rq.onerror = ()=>res(null);
+});}
+async function kvGet(store, key){
+  const db = await idbOpen();
+  if(!db){ try{ const v = localStorage.getItem('ipm-ppm-'+store+'-'+key); return v==null?null:JSON.parse(v); }catch(e){ return null; } }
+  return new Promise(res=>{ const rq = db.transaction(store).objectStore(store).get(key);
+    rq.onsuccess = ()=>res(rq.result===undefined?null:rq.result); rq.onerror = ()=>res(null); });
+}
+async function kvSet(store, key, val){
+  const db = await idbOpen();
+  if(!db){ try{ localStorage.setItem('ipm-ppm-'+store+'-'+key, JSON.stringify(val)); }catch(e){} return; }
+  return new Promise(res=>{ const tx = db.transaction(store,'readwrite');
+    tx.objectStore(store).put(val, key); tx.oncomplete = ()=>res(); tx.onerror = ()=>res(); });
+}
+async function syPersist(){ await kvSet('kv','meta',{queue:SY.queue,conflicts:SY.conflicts,failed:SY.failed,
+  versions:SY.versions,seq:SY.seq,lastSync:SY.lastSync,queueOwner:SY.queueOwner}); }
+
+// ---------- util ----------
+function syHash(s){ let h = 5381; s = String(s||'');
+  for(let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))|0;
+  return 'h'+(h>>>0).toString(36)+'_'+s.length; }
+function syStable(o){ if(o===null||typeof o!=='object') return JSON.stringify(o);
+  if(Array.isArray(o)) return '['+o.map(syStable).join(',')+']';
+  return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+syStable(o[k])).join(',')+'}'; }
+function syClone(o){ return o==null?o:JSON.parse(JSON.stringify(o)); }
+function syUuid(){ return 'op'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6); }
+function syRoleLabel(r){ return r==='admin'?'Admin':r==='biomedis'?'Biomedis':r==='viewer'?'Lihat saja (viewer)':r; }
+
+// ---------- state <-> record server ----------
+function syStripPhoto(ph, pending){
+  if(!ph || typeof ph!=='object') return {fileId:'',name:'',at:''};
+  const out = {fileId:ph.fileId||'', name:ph.name||'', at:ph.at||''};
+  if(!out.fileId && ph.src && /^data:image\//.test(ph.src)){
+    out.local = syHash(ph.src); pending.push({hash:out.local, src:ph.src});
+  }
+  return out;
+}
+function syStripRec(rec, pending){
+  const d = syClone(rec) || {};
+  ['photos','photosAfter'].forEach(f=>{
+    if(Array.isArray(d[f])){ d[f] = d[f].map(ph=>syStripPhoto(ph,pending));
+      d[f==='photos'?'photoFileIds':'photoAfterFileIds'] = d[f].map(p=>p.fileId).filter(Boolean); }
+  });
+  if('sig' in d){ d.signatureFileId = d.signatureFileId || '';
+    if(!d.signatureFileId && d.sig && /^data:image\//.test(d.sig)){
+      d.sigLocal = syHash(d.sig); pending.push({hash:d.sigLocal, src:d.sig}); }
+    d.sig = ''; }
+  return d;
+}
+function syDefaultTpl(famId){
+  const base = famId==='universal' ? UNIVERSAL : (FAMILIES.find(f=>f.id===famId)||{items:[]}).items;
+  return base.map((a,i)=>({id:famId+'-'+i,group:a[0],name:a[1],method:a[2],criteria:a[3],critical:!!a[4],unit:a[5]||'',active:true}));
+}
+function syRecordsFromState(st){
+  const pending = []; const out = {}; SY_ENTITIES.forEach(e=>out[e]={});
+  Object.keys(st.edits||{}).forEach(id=>{ out.units[id] = Object.assign(syClone(st.edits[id]),{id:id,origin:'edit'}); });
+  (st.added||[]).forEach(u=>{ if(u&&u.id) out.units[u.id] = Object.assign(syClone(u),{origin:'added'}); });
+  (st.deleted||[]).forEach(id=>{ const snap = (st.deletedUnits||{})[id] || {id:id};
+    out.units[id] = Object.assign(syClone(snap),{id:id,origin:'deleted'}); });
+  Object.keys(st.comp||{}).forEach(k=>{ const a=k.split('|'); const v=st.comp[k]||{};
+    out.realisasi[k] = Object.assign(syClone(v),{id:k,unitId:a[0],bulan:+a[1]||0,tahun:2026,tipe:a[2]||'IPM',
+      tanggal:v.date||'',pelaksana:v.by||''}); });
+  (st.ppm||[]).forEach(x=>{ if(x&&x.id) out.ppmForms[x.id] = syStripRec(x,pending); });
+  Object.keys(st.drafts||{}).forEach(k=>{ const d=st.drafts[k]; if(d&&typeof d==='object')
+    out.ppmDrafts[k] = Object.assign(syStripRec(d,pending),{id:k}); });
+  (st.findings||[]).forEach(x=>{ if(x&&x.id) out.findings[x.id] = syClone(x); });
+  (st.damageEvents||[]).forEach(x=>{ if(x&&x.id) out.damageEvents[x.id] = syStripRec(x,pending); });
+  (st.emHistory||[]).forEach(x=>{ if(x&&x.id) out.emHistory[x.id] = syClone(x); });
+  Object.keys(st.assign||{}).forEach(k=>{ const a=k.split('|');
+    if(st.assign[k]) out.assignments[k] = {id:k,unitId:a[0],bulan:+a[1]||0,teknisi:st.assign[k]}; });
+  (st.cals||[]).forEach(x=>{ if(x&&x.id){ const d=syStripRec(x,pending);
+    d.tanggal=x.date||''; d.hasil=x.result||''; out.calibrations[x.id]=d; } });
+  if(st.templates && typeof st.templates==='object'){
+    const meta = st.tplMeta||{version:'1.0',status:'draft',date:''};
+    const metaChanged = meta.status!=='draft' || !!meta.date || (meta.version && meta.version!=='1.0');
+    Object.keys(st.templates).forEach(fam=>{
+      const items = st.templates[fam]; if(!Array.isArray(items)) return;
+      if(!metaChanged && syStable(items)===syStable(syDefaultTpl(fam))) return;
+      const id = 'tpl-'+(meta.version||'1.0')+'-'+fam;
+      out.templates[id] = {id:id,family:fam,versionLabel:meta.version||'1.0',status:meta.status||'draft',
+        approvedBy:meta.approvedBy||'',approvedAt:meta.date||'',items:syClone(items)};
+    });
+  }
+  return {records:out, pending:pending};
+}
+function syApplyRecord(entity, rec, force){
+  const id = rec.id, data = rec.data||{};
+  if(!force && SY.queue.some(o=>o.entity===entity && o.id===id)) return 'skipped-queue';
+  SY.versions[entity+':'+id] = rec.version||0;
+  const arrUpsert = (arr,item)=>{ const i=arr.findIndex(x=>x.id===id);
+    if(i>=0) arr[i]=item; else arr.push(item); };
+  const arrRemove = arr=>{ const i=arr.findIndex(x=>x.id===id); if(i>=0) arr.splice(i,1); };
+  const unstrip = d=>{ const c=syClone(d);
+    ['photos','photosAfter'].forEach(f=>{ if(Array.isArray(c[f]))
+      c[f]=c[f].map(p=>({fileId:p.fileId||'',name:p.name||'',at:p.at||'',src:''})); });
+    if('sig' in c || c.signatureFileId) c.sig='';
+    delete c.photoFileIds; delete c.photoAfterFileIds; delete c.sigLocal; return c; };
+  if(entity==='units'){
+    const origin = rec.deleted ? 'deleted' : (data.origin||'edit');
+    const clean = syClone(data); delete clean.origin;
+    if(origin==='edit'){ S.edits[id]=clean; delete clean.id;
+      S.deleted=(S.deleted||[]).filter(x=>x!==id); delete S.deletedUnits[id]; }
+    else if(origin==='added'){ arrUpsert(S.added, clean); delete S.edits[id];
+      S.deleted=(S.deleted||[]).filter(x=>x!==id); delete S.deletedUnits[id]; }
+    else if(origin==='deleted'){ if(!(S.deleted||[]).includes(id)) S.deleted.push(id);
+      S.deletedUnits[id]=clean; arrRemove(S.added); delete S.edits[id]; }
+    else { delete S.edits[id]; S.deleted=(S.deleted||[]).filter(x=>x!==id); delete S.deletedUnits[id]; }
+  }
+  else if(entity==='realisasi'){
+    if(rec.deleted) delete S.comp[id];
+    else { const c=syClone(data); ['id','unitId','bulan','tahun','tipe','tanggal','pelaksana'].forEach(k=>delete c[k]);
+      if(!c.date && data.tanggal) c.date=data.tanggal;
+      if(!c.by && data.pelaksana) c.by=data.pelaksana;
+      S.comp[id]=c; }
+  }
+  else if(entity==='ppmForms'){ if(rec.deleted) arrRemove(S.ppm); else arrUpsert(S.ppm, unstrip(data)); }
+  else if(entity==='ppmDrafts'){ if(rec.deleted) delete S.drafts[id];
+    else { const c=unstrip(data); delete c.id; S.drafts[id]=c; } }
+  else if(entity==='findings'){ if(rec.deleted) arrRemove(S.findings); else arrUpsert(S.findings, syClone(data)); }
+  else if(entity==='damageEvents'){ if(rec.deleted) arrRemove(S.damageEvents); else arrUpsert(S.damageEvents, unstrip(data)); }
+  else if(entity==='emHistory'){ if(rec.deleted) arrRemove(S.emHistory); else arrUpsert(S.emHistory, syClone(data)); }
+  else if(entity==='assignments'){ if(rec.deleted || !data.teknisi) delete S.assign[id]; else S.assign[id]=data.teknisi; }
+  else if(entity==='calibrations'){ if(rec.deleted) arrRemove(S.cals);
+    else { const c=unstrip(data); delete c.tanggal; delete c.hasil; arrUpsert(S.cals,c); } }
+  else if(entity==='templates'){
+    if(!S.templates){ S.templates={universal:syDefaultTpl('universal')};
+      FAMILIES.forEach(f=>S.templates[f.id]=syDefaultTpl(f.id)); }
+    if(rec.deleted) delete S.templates[data.family];
+    else if(data.family){ S.templates[data.family]=syClone(data.items||[]);
+      S.tplMeta={version:data.versionLabel||'1.0',status:data.status||'draft',date:data.approvedAt||'',approvedBy:data.approvedBy||''}; }
+  }
+  return 'applied';
+}
+
+// ---------- antrean operasi ----------
+function syEnqueue(entity, action, id, data, baseOverride){
+  if(SY.user && SY.user.role==='viewer'){
+    if(!SY.viewerWarned){ SY.viewerWarned=true;
+      toast('Akun Anda berperan lihat saja (viewer): perubahan hanya tersimpan di perangkat ini dan TIDAK tersinkron ke database bersama.',8000); }
+    return null;
+  }
+  if(!SY.queue.length && SY.user) SY.queueOwner = SY.user.username;
+  const ex = SY.queue.find(o=>o.entity===entity && o.id===id && !o.sent);
+  if(ex){ ex.action=action; ex.data=data||null;
+    if(baseOverride!=null) ex.baseOverride=baseOverride; return ex; }
+  const op = {opId:syUuid(), entity:entity, action:action, id:id, data:data||null,
+    baseOverride:(baseOverride==null?null:baseOverride), sent:false, at:new Date().toISOString()};
+  SY.queue.push(op); return op;
+}
+async function syStorePending(pending){
+  for(const p of pending||[]) await kvSet('photos', p.hash, p.src);
+}
+function syOnSave(){
+  if(SY.suppress || !SY.prev) return;
+  const cur = syRecordsFromState(S);
+  syStorePending(cur.pending);
+  let changed = 0;
+  SY_ENTITIES.forEach(entity=>{
+    const before = SY.prev[entity]||{}, after = cur.records[entity]||{};
+    Object.keys(after).forEach(id=>{
+      if(syStable(before[id]) !== syStable(after[id])){
+        syEnqueue(entity,'upsert',id,after[id]); changed++; }});
+    Object.keys(before).forEach(id=>{
+      if(!(id in after)){
+        if(entity==='units'){
+          if((S.purged||[]).includes(id)) syEnqueue('units','purge',id,null);
+          else syEnqueue('units','upsert',id,{id:id,origin:'none'});
+        } else syEnqueue(entity,'delete',id,null);
+        changed++; }});
+  });
+  (S.purged||[]).forEach(id=>{
+    if(!SY.prevPurged.includes(id) && !SY.queue.some(o=>o.entity==='units'&&o.id===id&&o.action==='purge')){
+      SY.queue = SY.queue.filter(o=>!(o.entity==='units'&&o.id===id&&!o.sent));
+      syEnqueue('units','purge',id,null); changed++; }});
+  SY.prev = cur.records; SY.prevPurged = (S.purged||[]).slice();
+  if(changed){ syPersist(); syRenderBar(); syScheduleSync(2000); }
+}
+const _origSave = save;
+save = function(){ const r = _origSave(); if(r) syOnSave(); return r; };
+function sySaveLocalOnly(){ SY.suppress = true; try{ _origSave(); }finally{ SY.suppress = false; }
+  const cur = syRecordsFromState(S); SY.prev = cur.records; SY.prevPurged = (S.purged||[]).slice(); }
+
+// ---------- API ----------
+async function syApi(action, body){
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(()=>ctrl.abort(), 30000) : null;
+  let resp;
+  try{
+    resp = await fetch(SYNC_API_URL, {method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(Object.assign({action:action, token:SY.token, userAgent:navigator.userAgent}, body||{})),
+      signal: ctrl ? ctrl.signal : undefined});
+  }catch(e){ const err = new Error('Server database tidak terjangkau (jaringan/backend mati).');
+    err.code='NETWORK'; throw err; }
+  finally{ if(timer) clearTimeout(timer); }
+  let j = null; try{ j = await resp.json(); }catch(e){}
+  if(!j){ const err=new Error('Balasan server tidak terbaca (HTTP '+resp.status+').'); err.code='NETWORK'; throw err; }
+  if(!j.ok){ const err=new Error((j.error&&j.error.message)||'Server menolak permintaan.');
+    err.code=(j.error&&j.error.code)||'SERVER_ERROR'; throw err; }
+  return j.data;
+}
+let _syTimer = null;
+function syScheduleSync(ms){ clearTimeout(_syTimer); _syTimer = setTimeout(()=>sySyncNow(false), ms||60000); }
+async function syUploadPendingPhotos(op){
+  const hashes = [];
+  (function walk(o){ if(!o||typeof o!=='object') return;
+    if(o.local) hashes.push({hash:o.local,kind:'ppm'});
+    if(o.sigLocal) hashes.push({hash:o.sigLocal,kind:'signature'});
+    Object.keys(o).forEach(k=>walk(o[k])); })(op.data);
+  for(const h of hashes){
+    let src = await kvGet('photos', h.hash);
+    if(!src) src = syFindPhotoSrc(h.hash);
+    if(!src) throw new Error('Foto bukti antrean tidak ditemukan di perangkat ini.');
+    const mime = (src.match(/^data:([^;]+);/)||[])[1] || 'image/jpeg';
+    const kind = h.kind==='signature' ? 'signature'
+      : op.entity==='damageEvents' ? 'damage' : op.entity==='calibrations' ? 'calibration' : 'ppm';
+    const up = await syApi('photo.upload',{entity:op.entity,entityId:op.id,kind:kind,
+      mimeType:mime, base64:src.split(',')[1]||''});
+    (function patch(o){ if(!o||typeof o!=='object') return;
+      if(o.local===h.hash){ o.fileId=up.fileId; delete o.local; }
+      if(o.sigLocal===h.hash){ o.signatureFileId=up.fileId; delete o.sigLocal; }
+      Object.keys(o).forEach(k=>patch(o[k])); })(op.data);
+    if(op.data && Array.isArray(op.data.photos))
+      op.data.photoFileIds = op.data.photos.map(p=>p.fileId).filter(Boolean);
+    if(op.data && Array.isArray(op.data.photosAfter))
+      op.data.photoAfterFileIds = op.data.photosAfter.map(p=>p.fileId).filter(Boolean);
+    syPatchLocalPhoto(h.hash, up.fileId);
+    await kvSet('photos', up.fileId, src);
+  }
+}
+function syFindPhotoSrc(hash){
+  let found = '';
+  const scan = arr=>(arr||[]).forEach(x=>{ ['photos','photosAfter'].forEach(f=>
+    (x[f]||[]).forEach(p=>{ if(p.src && syHash(p.src)===hash) found=p.src; }));
+    if(x.sig && syHash(x.sig)===hash) found=x.sig; });
+  scan(S.ppm); scan(Object.values(S.drafts||{})); scan(S.damageEvents); scan(S.cals);
+  return found;
+}
+function syPatchLocalPhoto(hash, fileId){
+  const scan = arr=>(arr||[]).forEach(x=>{ ['photos','photosAfter'].forEach(f=>
+    (x[f]||[]).forEach(p=>{ if(p.src && syHash(p.src)===hash) p.fileId=fileId; }));
+    if(x.sig && syHash(x.sig)===hash) x.signatureFileId=fileId; });
+  scan(S.ppm); scan(Object.values(S.drafts||{})); scan(S.damageEvents); scan(S.cals);
+}
+async function syPull(){
+  const data = await syApi('sync.pull',{sinceSeq:SY.seq});
+  let changed = 0;
+  SY.suppress = true;
+  try{
+    SY_ENTITIES.forEach(entity=>{ (data.entities[entity]||[]).forEach(rec=>{
+      if(syApplyRecord(entity,rec,false)==='applied') changed++; }); });
+    (data.purgedIds||[]).forEach(id=>{
+      if(!(S.purged||[]).includes(id)){ S.purged.push(id); changed++; }
+      S.deleted=(S.deleted||[]).filter(x=>x!==id); delete S.deletedUnits[id];
+      delete S.edits[id]; const i=S.added.findIndex(x=>x.id===id); if(i>=0) S.added.splice(i,1); });
+  }finally{ SY.suppress = false; }
+  SY.seq = data.serverSeq||SY.seq;
+  sySaveLocalOnly();
+  return changed;
+}
+async function syPush(){
+  let pushed = 0;
+  while(SY.queue.length){
+    const batch = SY.queue.slice(0,200);
+    for(const op of batch){ if(op.data) await syUploadPendingPhotos(op); op.sent = true; }
+    sySaveLocalOnly(); await syPersist();
+    const ops = batch.map(o=>({opId:o.opId, entity:o.entity, action:o.action, id:o.id,
+      baseVersion: o.baseOverride!=null ? o.baseOverride : (SY.versions[o.entity+':'+o.id]||0),
+      data:o.data||undefined}));
+    const res = await syApi('sync.push',{ops:ops});
+    (res.results||[]).forEach((r,i)=>{
+      const op = batch[i]; if(!op) return;
+      SY.queue = SY.queue.filter(o=>o.opId!==op.opId);
+      if(r.status==='applied'){ pushed++;
+        if(r.version) SY.versions[op.entity+':'+op.id]=r.version; }
+      else if(r.status==='conflict'){
+        SY.conflicts.push({entity:op.entity,id:op.id,action:op.action,myData:op.data,
+          server:r.server, at:new Date().toISOString()});
+        toast('Konflik sinkron: '+SY_LABEL[op.entity]+' '+op.id+' diubah juga di perangkat lain. Tekan tombol Konflik di bar status untuk memilih versi.',9000);
+      } else {
+        SY.failed.push({op:op, error:r.error||{message:'Ditolak server'}, at:new Date().toISOString()});
+        toast('Perubahan ditolak server ('+SY_LABEL[op.entity]+' '+op.id+'): '+((r.error||{}).message||'')+' Lihat daftar gagal di menu Data.',9000);
+      }
+    });
+    // seq tidak dimajukan di sini: pull berikutnya mengambil record sendiri
+    // + perubahan perangkat lain yang masuk bersamaan.
+    await syPersist(); syRenderBar();
+  }
+  return pushed;
+}
+async function sySyncNow(manual){
+  if(SY.syncing) return;
+  if(!SY.token){ SY.status='offline'; syRenderBar(); return; }
+  if(SY.queue.length && SY.queueOwner && SY.user && SY.queueOwner!==SY.user.username){
+    SY.status='conflict'; syRenderBar();
+    if(manual) toast('Ada '+SY.queue.length+' antrean milik pengguna sebelumnya ('+SY.queueOwner+'). Antrean ditahan agar tidak terkirim atas nama Anda. Minta pengguna itu login lagi, atau admin menanganinya di menu Data.',10000);
+    return;
+  }
+  SY.syncing = true; SY.status='syncing'; syRenderBar();
+  try{
+    const pulled1 = await syPull();
+    const pushed = await syPush();
+    const pulled2 = await syPull();
+    SY.status = SY.conflicts.length ? 'conflict' : 'online';
+    SY.offlineMode = false;
+    SY.lastSync = new Date().toISOString();
+    await syPersist();
+    syFetchMissingPhotos();
+    const ae = document.activeElement;
+    const typing = ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName||'');
+    if((pulled1||pulled2||pushed) && !typing && document.getElementById('modal').hidden) render();
+    if(manual) toast('Sinkron selesai: '+pushed+' perubahan terkirim, '+(pulled1+pulled2)+' record diterima dari database bersama.',6000);
+  }catch(e){
+    if(e.code==='AUTH_REQUIRED' || e.code==='AUTH_EXPIRED'){
+      SY.token=''; try{ sessionStorage.removeItem('ipm-ppm-token'); }catch(_){}
+      SY.status='offline'; syShowLogin('Sesi berakhir. Silakan login lagi — data terakhir dan antrean di perangkat ini tetap aman.');
+    }else{
+      SY.status = SY.conflicts.length ? 'conflict' : 'offline';
+      if(manual) toast(e.message+' Perubahan tetap masuk antrean dan akan terkirim saat online.',8000);
+    }
+  }finally{ SY.syncing=false; syRenderBar(); syScheduleSync(60000); }
+}
+async function syFetchMissingPhotos(){
+  if(!SY.token) return;
+  const want = [];
+  const scan = arr=>(arr||[]).forEach(x=>{ ['photos','photosAfter'].forEach(f=>
+    (x[f]||[]).forEach(p=>{ if(p.fileId && !p.src) want.push({fileId:p.fileId,set:v=>p.src=v}); }));
+    if(x.signatureFileId && !x.sig) want.push({fileId:x.signatureFileId,set:v=>x.sig=v}); });
+  scan(S.ppm); scan(Object.values(S.drafts||{})); scan(S.damageEvents); scan(S.cals);
+  let filled = 0;
+  for(const w of want.slice(0,80)){
+    let src = await kvGet('photos', w.fileId);
+    if(!src){ try{ const d = await syApi('photo.get',{fileId:w.fileId});
+      src = 'data:'+(d.mimeType||'image/jpeg')+';base64,'+d.base64;
+      await kvSet('photos', w.fileId, src); }catch(e){ continue; } }
+    w.set(src); filled++;
+  }
+  if(filled){ sySaveLocalOnly();
+    const ae=document.activeElement;
+    if(!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName||'')) && document.getElementById('modal').hidden) render(); }
+}
+
+// ---------- bar status + identitas ----------
+function syStatusText(){
+  const q = SY.queue.length, c = SY.conflicts.length;
+  if(c) return {cls:'bad', txt:'Konflik ('+c+') — perlu dipilih'};
+  if(SY.status==='syncing') return {cls:'busy', txt:'Menyinkronkan…'};
+  if(SY.status==='online') return {cls:'ok', txt:q?('Online · '+q+' antrean'):'Tersinkron ✓'};
+  return {cls:'warn', txt:q?('Offline · '+q+' antrean menunggu'):'Offline — data terakhir'};
+}
+function syRenderBar(){
+  const el = document.getElementById('syncbar'); if(!el) return;
+  const st = syStatusText();
+  const u = SY.user;
+  el.innerHTML = '<span class="sypill '+st.cls+'"><i></i>'+esc(st.txt)+'</span>'
+    + (u ? '<span class="syuser"><b>'+esc(u.displayName||u.username)+'</b> · '+esc(syRoleLabel(u.role))+'</span>' : '')
+    + (SY.lastSync ?  '<span class="symut">terakhir sinkron '+esc(new Date(SY.lastSync).toLocaleTimeString('id-ID'))+'</span>' : '')
+    + '<span class="syflex"></span>'
+    + (SY.conflicts.length ? '<button class="chip sybad" onclick="syOpenConflicts()">Selesaikan konflik ('+SY.conflicts.length+')</button>' : '')
+    + '<button class="chip" onclick="sySyncNow(true)">Sinkron sekarang</button>'
+    + (u && u.role==='admin' ? '<button class="chip" onclick="go(\'pengguna\')">Pengguna</button>' : '')
+    + '<button class="chip" onclick="syOpenChangePassword()">Ganti password</button>'
+    + '<button class="chip" onclick="syLogout()">Keluar</button>'
+    + (SY.status==='offline' && SY.token ? '<div class="syoff">Server database tidak terjangkau — data terakhir ditampilkan, semua menu tetap bisa dipakai, perubahan masuk antrean dan terkirim otomatis saat online.</div>' : '')
+    + (u && u.role==='viewer' ? '<div class="syoff">Mode lihat saja: Anda bisa membuka semua data, tetapi perubahan tidak tersinkron ke database bersama.</div>' : '');
+  const warn = document.getElementById('syncWarn');
+  if(warn) warn.innerHTML = '<b>Database terpusat (Google Drive/Sheets MHKN):</b> realisasi, formulir PPM, foto bukti, temuan, laporan kerusakan (EM dinamis), dan perubahan unit tersimpan di database bersama dan <b>tersinkron antar perangkat</b> setelah login. Isian saat offline masuk antrean di perangkat ini dan terkirim saat online. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.';
+}
+// ---------- login / logout / ganti password ----------
+function syOverlay(html){ const o=document.getElementById('authOverlay');
+  o.innerHTML='<div class="authcard">'+html+'</div>'; o.hidden=false; }
+function syHideOverlay(){ const o=document.getElementById('authOverlay'); o.hidden=true; o.innerHTML=''; }
+function syShowLogin(msg){
+  const cached = SY.user && SY.user.username;
+  syOverlay('<div class="authbrand"><span class="brandplate"><img src="'+LOGO_URI+'" alt="Logo Mayapada Hospital Kuningan"></span>'
+    +'<div><b>Mayapada Hospital Kuningan</b><span>FMS · Biomedis — IPM &amp; PPM Alat Kesehatan</span></div></div>'
+    +'<h2>Masuk</h2><p class="muted">Login untuk membuka database bersama IPM/PPM. Data tersinkron antar HP teknisi.</p>'
+    +(msg?'<div class="alert red">'+esc(msg)+'</div>':'')
+    +'<div class="merr" id="authErr"></div>'
+    +'<label class="f">Username<input id="authUser" autocomplete="username" value="'+esc(cached?SY.user.username:'')+'" placeholder="mis. selamet.efendi"></label>'
+    +'<label class="f">Password<input id="authPass" type="password" autocomplete="current-password" placeholder="Password Anda"></label>'
+    +'<button class="primary authbtn" id="authGo" onclick="syDoLogin()">Masuk</button>'
+    +(cached?'<button class="ghost authbtn" onclick="syEnterOffline()">Masuk mode offline sebagai '+esc(SY.user.displayName||SY.user.username)+' (data terakhir di perangkat ini)</button>':'')
+    +'<p class="muted">Belum punya akun / lupa password? Hubungi admin (Kepala Unit FMS). Login pertama wajib online; sesudah pernah login, perangkat ini bisa dibuka offline dengan data terakhir.</p>');
+  const p=document.getElementById('authPass');
+  p.addEventListener('keydown',e=>{ if(e.key==='Enter') syDoLogin(); });
+  setTimeout(()=>{ const u=document.getElementById(cached?'authPass':'authUser'); if(u) u.focus(); },60);
+  syRenderBar();
+}
+async function syDoLogin(){
+  const username=document.getElementById('authUser').value.trim().toLowerCase();
+  const password=document.getElementById('authPass').value;
+  const err=document.getElementById('authErr'), btn=document.getElementById('authGo');
+  if(!username||!password){ err.textContent='Username dan password wajib diisi.'; return; }
+  btn.disabled=true; btn.textContent='Memeriksa…'; err.textContent='';
+  try{
+    const d=await syApi('login',{username:username,password:password});
+    SY.token=d.token; SY.user=d.user; SY.pendingLoginPassword=password;
+    try{ sessionStorage.setItem('ipm-ppm-token',d.token);
+      localStorage.setItem('ipm-ppm-user',JSON.stringify(d.user)); }catch(e){}
+    if(d.user.mustChangePassword){ syShowChangePassword(true); return; }
+    syEnterApp(); sySyncNow(false);
+  }catch(e){
+    btn.disabled=false; btn.textContent='Masuk';
+    err.textContent = e.code==='NETWORK'
+      ? 'Server database tidak terjangkau. Periksa internet, atau masuk mode offline bila perangkat ini pernah login.'
+      : e.message;
+  }
+}
+function syEnterOffline(){
+  SY.offlineMode=true; SY.status='offline'; syEnterApp();
+  toast('Mode offline: data terakhir di perangkat ini ditampilkan. Perubahan masuk antrean dan terkirim setelah login online lagi.',8000);
+}
+function syEnterApp(){ syHideOverlay(); syRenderBar(); render(); }
+function syShowChangePassword(wajib){
+  syOverlay('<div class="authbrand"><span class="brandplate"><img src="'+LOGO_URI+'" alt="Logo Mayapada"></span>'
+    +'<div><b>Mayapada Hospital Kuningan</b><span>IPM &amp; PPM Alat Kesehatan</span></div></div>'
+    +'<h2>'+(wajib?'Wajib ganti password':'Ganti password')+'</h2>'
+    +'<p class="muted">'+(wajib?'Password sementara dari admin harus diganti sebelum masuk. ':'')
+    +'Password baru minimal 10 karakter.</p><div class="merr" id="authErr"></div>'
+    +'<label class="f">Password saat ini<input id="cpCur" type="password" autocomplete="current-password"></label>'
+    +'<label class="f">Password baru<input id="cpNew" type="password" autocomplete="new-password"></label>'
+    +'<label class="f">Ulangi password baru<input id="cpNew2" type="password" autocomplete="new-password"></label>'
+    +'<button class="primary authbtn" id="cpGo" onclick="syDoChangePassword('+(wajib?'true':'false')+')">Simpan password baru</button>'
+    +(wajib?'':'<button class="ghost authbtn" onclick="syHideOverlay()">Batal</button>'));
+  if(SY.pendingLoginPassword) document.getElementById('cpCur').value=SY.pendingLoginPassword;
+}
+function syOpenChangePassword(){
+  if(!SY.token){ toast('Login online dulu untuk mengganti password.'); syShowLogin(''); return; }
+  SY.pendingLoginPassword=''; syShowChangePassword(false);
+}
+async function syDoChangePassword(wajib){
+  const cur=document.getElementById('cpCur').value, n1=document.getElementById('cpNew').value,
+        n2=document.getElementById('cpNew2').value, err=document.getElementById('authErr');
+  if(n1.length<10){ err.textContent='Password baru minimal 10 karakter.'; return; }
+  if(n1!==n2){ err.textContent='Ulangi password baru tidak sama.'; return; }
+  if(n1===cur){ err.textContent='Password baru harus berbeda dari password saat ini.'; return; }
+  const btn=document.getElementById('cpGo'); btn.disabled=true; btn.textContent='Menyimpan…';
+  try{
+    await syApi('changePassword',{currentPassword:cur,newPassword:n1});
+    SY.pendingLoginPassword='';
+    if(SY.user){ SY.user.mustChangePassword=false;
+      try{ localStorage.setItem('ipm-ppm-user',JSON.stringify(SY.user)); }catch(e){} }
+    toast('Password berhasil diganti.');
+    syEnterApp(); sySyncNow(false);
+  }catch(e){ btn.disabled=false; btn.textContent='Simpan password baru'; err.textContent=e.message; }
+}
+function syLogout(){
+  const doOut=async()=>{
+    if(SY.token){ try{ await syApi('logout',{}); }catch(e){} }
+    SY.token=''; SY.user=null; SY.offlineMode=false; SY.status='offline';
+    try{ sessionStorage.removeItem('ipm-ppm-token'); localStorage.removeItem('ipm-ppm-user'); }catch(e){}
+    syShowLogin('Anda sudah keluar. Data dan antrean di perangkat ini tetap tersimpan dan terkunci di balik login.');
+  };
+  if(SY.queue.length) askConfirm('Masih ada '+SY.queue.length+' perubahan di antrean yang belum terkirim ke database bersama. Keluar sekarang? Antrean tetap tersimpan di perangkat ini dan hanya terkirim bila Anda login lagi.',
+    'Ya, keluar',doOut,true);
+  else doOut();
+}
+// ---------- konflik & gagal ----------
+function sySummary(data){
+  if(!data) return '(dihapus)';
+  const pick=['nama','unitNama','item','origin','date','tanggal','by','pelaksana','status','teknisi','serial','ruangan','symptom'];
+  const parts=pick.filter(k=>data[k]).map(k=>k+': '+data[k]);
+  return parts.length?parts.join(' · '):JSON.stringify(data).slice(0,180);
+}
+function syOpenConflicts(){
+  if(!SY.conflicts.length){ toast('Tidak ada konflik sinkron.'); return; }
+  openModal('<h3>Konflik sinkron ('+SY.conflicts.length+')</h3>'
+    +'<p class="muted">Record berikut diubah di perangkat ini dan juga di perangkat lain. Tidak ada yang tertimpa diam-diam — pilih versi yang dipakai.</p>'
+    +SY.conflicts.map((c,i)=>'<div class="alert"><b>'+esc(SY_LABEL[c.entity])+' · '+esc(c.id)+'</b>'
+      +'<div><b>Versi saya</b> ('+esc(c.action)+'): '+esc(sySummary(c.myData))+'</div>'
+      +'<div><b>Versi server</b> oleh '+esc((c.server||{}).updatedBy||'-')+' · '+esc(String((c.server||{}).updatedAt||'').slice(0,19).replace('T',' '))+': '
+      +esc(sySummary((c.server||{}).data))+'</div>'
+      +'<div class="row" style="margin-top:7px"><button class="ghost" onclick="syResolveConflict('+i+',\'server\')">Pakai versi server</button>'
+      +'<button class="primary" onclick="syResolveConflict('+i+',\'mine\')">Kirim ulang versi saya</button></div></div>').join('')
+    +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Tutup</button></div>',true);
+}
+async function syResolveConflict(i,choice){
+  const c=SY.conflicts[i]; if(!c) return;
+  SY.conflicts.splice(i,1);
+  if(choice==='server'){
+    SY.suppress=true;
+    try{ syApplyRecord(c.entity,c.server,true); }finally{ SY.suppress=false; }
+    sySaveLocalOnly(); toast('Versi server dipakai untuk '+SY_LABEL[c.entity]+' '+c.id+'.');
+  }else{
+    if(c.action!=='delete' && c.myData){
+      SY.suppress=true;
+      try{ syApplyRecord(c.entity,{id:c.id,version:(c.server||{}).version||0,deleted:false,data:c.myData},true); }
+      finally{ SY.suppress=false; }
+      sySaveLocalOnly();
+    }
+    syEnqueue(c.entity,c.action,c.id,c.myData,(c.server||{}).version||0);
+    toast('Versi saya akan dikirim ulang sebagai versi baru.');
+  }
+  await syPersist(); syRenderBar(); closeModal(); render(); sySyncNow(false);
+}
+async function syRetryFailed(i){
+  const f=SY.failed[i]; if(!f) return;
+  SY.failed.splice(i,1);
+  syEnqueue(f.op.entity,f.op.action,f.op.id,f.op.data,null);
+  await syPersist(); syRenderBar(); render(); sySyncNow(true);
+}
+async function syDropFailed(i){ SY.failed.splice(i,1); await syPersist(); render(); }
+async function syReleaseHeldQueue(){
+  if(!SY.user||SY.user.role!=='admin'){ toast('Hanya admin yang bisa mengirim antrean pengguna sebelumnya.'); return; }
+  askConfirm('Kirim '+SY.queue.length+' antrean milik '+SY.queueOwner+' atas nama admin Anda? Di audit log akan tercatat sebagai pengiriman Anda.',
+    'Ya, kirim atas nama saya',async()=>{ SY.queueOwner=SY.user.username; await syPersist(); sySyncNow(true); },true);
+}
+
+// ---------- menu Pengguna (admin) ----------
+function usersView(){
+  if(!SY.user||SY.user.role!=='admin')
+    return '<div class="alert red">Menu Pengguna hanya untuk admin.</div>';
+  setTimeout(syLoadUsers,30);
+  return '<div class="sec" style="margin-top:0">Akun pengguna database bersama</div>'
+    +'<p class="muted">Buat akun untuk tim Biomedis. Password sementara minimal 10 karakter, sampaikan langsung ke orangnya (jangan lewat grup), dan wajib diganti saat login pertama.</p>'
+    +'<div class="row"><button class="chip" onclick="syPresetUser(\'eky.juniarzon\',\'Eky Juniarzon\')">＋ Eky Juniarzon</button>'
+    +'<button class="chip" onclick="syPresetUser(\'rio.permadi\',\'Rio Permadi\')">＋ Rio Permadi</button>'
+    +'<button class="chip" onclick="syPresetUser(\'helen.distiana\',\'Helen Distiana Fitri\')">＋ Helen Distiana Fitri</button></div>'
+    +'<div class="grid2" style="margin-top:10px">'
+    +'<label class="f">Username<input id="nuUser" placeholder="huruf kecil, mis. eky.juniarzon" autocomplete="off"></label>'
+    +'<label class="f">Nama lengkap<input id="nuName" placeholder="Nama tampil"></label>'
+    +'<label class="f">Peran<select id="nuRole"><option value="biomedis">Biomedis (isi &amp; sinkron)</option>'
+    +'<option value="viewer">Lihat saja (viewer)</option><option value="admin">Admin</option></select></label>'
+    +'<label class="f">Password sementara (min. 10 karakter)<input id="nuPass" type="password" autocomplete="new-password"></label></div>'
+    +'<div class="merr" id="nuErr"></div>'
+    +'<button class="primary" onclick="syCreateUser()">Buat akun</button>'
+    +'<div class="sec">Pengguna terdaftar</div><div id="usersList"><p class="muted">Memuat daftar pengguna…</p></div>';
+}
+function syPresetUser(u,n){ document.getElementById('nuUser').value=u;
+  document.getElementById('nuName').value=n; document.getElementById('nuPass').focus(); }
+async function syLoadUsers(){
+  const el=document.getElementById('usersList'); if(!el) return;
+  try{
+    SY.usersCache=await syApi('users.list',{});
+    el.innerHTML='<div class="list">'+SY.usersCache.map((u,i)=>'<div class="item"><div class="grow">'
+      +'<div class="t">'+esc(u.displayName||u.username)+'</div>'
+      +'<div class="s">'+esc(u.username)+' · '+esc(syRoleLabel(u.role))+' · '+(u.active?'aktif':'<b>nonaktif</b>')
+      +' · login terakhir: '+esc(u.lastLoginAt?String(u.lastLoginAt).slice(0,19).replace('T',' '):'belum pernah')+'</div></div>'
+      +'<select onchange="syUpdateUser('+i+',\'role\',this.value)" title="Peran">'
+      +['admin','biomedis','viewer'].map(r=>'<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+syRoleLabel(r)+'</option>').join('')+'</select>'
+      +'<button class="chip" onclick="syResetUserPassword('+i+')">Reset password</button>'
+      +'<button class="chip" onclick="syUpdateUser('+i+',\'active\','+(!u.active)+')">'+(u.active?'Nonaktifkan':'Aktifkan')+'</button>'
+      +'</div>').join('')+'</div>';
+  }catch(e){ el.innerHTML='<div class="alert red">Daftar pengguna gagal dimuat: '+esc(e.message)+'</div>'; }
+}
+async function syCreateUser(){
+  const username=document.getElementById('nuUser').value.trim().toLowerCase();
+  const displayName=document.getElementById('nuName').value.trim();
+  const role=document.getElementById('nuRole').value;
+  const password=document.getElementById('nuPass').value;
+  const err=document.getElementById('nuErr');
+  if(!/^[a-z0-9._-]{3,40}$/.test(username)){ err.textContent='Username 3–40 karakter: huruf kecil, angka, titik, strip.'; return; }
+  if(password.length<10){ err.textContent='Password sementara minimal 10 karakter.'; return; }
+  try{
+    await syApi('users.create',{username:username,displayName:displayName||username,role:role,password:password});
+    document.getElementById('nuPass').value='';
+    toast('Akun '+username+' ('+syRoleLabel(role)+') dibuat. Sampaikan password sementaranya langsung ke orangnya; wajib diganti saat login pertama.',9000);
+    syLoadUsers();
+  }catch(e){ err.textContent=e.message; }
+}
+async function syUpdateUser(i,field,value){
+  const u=SY.usersCache[i]; if(!u) return;
+  const body={username:u.username}; body[field]=value;
+  try{ await syApi('users.update',body); toast('Akun '+u.username+' diperbarui.'); syLoadUsers(); }
+  catch(e){ toast('Gagal memperbarui akun: '+e.message,8000); syLoadUsers(); }
+}
+function syResetUserPassword(i){
+  const u=SY.usersCache[i]; if(!u) return;
+  openModal('<h3>Reset password '+esc(u.displayName||u.username)+'</h3>'
+    +'<p class="muted">Password sementara baru minimal 10 karakter. Pengguna wajib menggantinya saat login berikutnya, dan kunci login gagal (bila ada) dibuka.</p>'
+    +'<label class="f">Password sementara baru<input id="rpPass" type="password" autocomplete="new-password"></label>'
+    +'<div class="merr" id="rpErr"></div>'
+    +'<div class="mbtns"><button class="ghost" onclick="closeModal()">Batal</button>'
+    +'<button class="primary" onclick="syDoResetUserPassword('+i+')">Reset password</button></div>');
+}
+async function syDoResetUserPassword(i){
+  const u=SY.usersCache[i], pw=document.getElementById('rpPass').value;
+  if(pw.length<10){ document.getElementById('rpErr').textContent='Password sementara minimal 10 karakter.'; return; }
+  try{ await syApi('users.update',{username:u.username,resetPassword:pw});
+    closeModal(); toast('Password '+u.username+' sudah direset. Sampaikan password sementaranya langsung ke orangnya.',9000); }
+  catch(e){ document.getElementById('rpErr').textContent=e.message; }
+}
+// ---------- menu Data: status, migrasi, backup server ----------
+function syCountsText(records){
+  return SY_ENTITIES.map(e=>SY_LABEL[e]+' '+Object.keys(records[e]||{}).length).join(' · ');
+}
+function syncDataHtml(){
+  const st=syStatusText();
+  let h='<div class="sec">Database bersama &amp; sinkronisasi</div>'
+    +'<div class="alert'+(SY.conflicts.length?' red':SY.status==='online'?' green':'')+'">Status: <b>'+esc(st.txt)+'</b>'
+    +(SY.user?' · masuk sebagai <b>'+esc(SY.user.displayName||SY.user.username)+'</b> ('+esc(syRoleLabel(SY.user.role))+')':'')
+    +' · antrean '+SY.queue.length+' · konflik '+SY.conflicts.length+' · gagal '+SY.failed.length
+    +(SY.lastSync?' · terakhir sinkron '+esc(SY.lastSync.slice(0,19).replace('T',' '))+' UTC':'')+'.</div>'
+    +'<div class="row"><button class="primary" onclick="sySyncNow(true)">Sinkron sekarang</button>'
+    +(SY.conflicts.length?'<button class="danger" onclick="syOpenConflicts()">Selesaikan konflik ('+SY.conflicts.length+')</button>':'')
+    +(SY.user&&SY.user.role==='admin'?'<button class="ghost" onclick="syBackupNow()">Backup database sekarang</button>':'')
+    +'</div>';
+  if(SY.queue.length&&SY.queueOwner&&SY.user&&SY.queueOwner!==SY.user.username)
+    h+='<div class="alert red">Antrean '+SY.queue.length+' perubahan milik pengguna sebelumnya ('+esc(SY.queueOwner)+') sedang ditahan.'
+      +(SY.user.role==='admin'?' <button class="chip" onclick="syReleaseHeldQueue()">Kirim atas nama admin</button>':' Minta pengguna itu login lagi di perangkat ini.')+'</div>';
+  if(SY.failed.length)
+    h+='<div class="sec">Perubahan ditolak server ('+SY.failed.length+')</div><div class="list">'
+      +SY.failed.map((f,i)=>'<div class="item"><div class="grow"><div class="t">'+esc(SY_LABEL[f.op.entity])+' · '+esc(f.op.id)+'</div>'
+        +'<div class="s">'+esc((f.error||{}).message||'Ditolak server')+'</div></div>'
+        +'<button class="chip" onclick="syRetryFailed('+i+')">Coba lagi</button>'
+        +'<button class="chip" onclick="syDropFailed('+i+')">Buang</button></div>').join('')+'</div>';
+  h+='<div class="sec">Migrasi data lama ke database bersama</div>'
+    +'<p class="muted">Untuk data isian versi statis (v1.9.3) yang masih tersimpan di perangkat ini atau di file ekspor JSON lama. '
+    +'Migrasi menggabungkan data berdasarkan ID (tidak menghapus data server); foto bukti diunggah ke Google Drive. '
+    +'Urutan aman: migrasi dari perangkat dengan data terbanyak dulu, periksa angka di perangkat kedua, baru perangkat lain menyusul.</p>'
+    +'<div class="row"><button class="primary" onclick="syMigrateLocal()">Migrasi data perangkat ini</button>'
+    +'<label class="ghost filelabel">Migrasi dari file JSON lama<input type="file" accept="application/json,.json" onchange="syMigrateFile(this)" aria-label="Migrasi dari file JSON lama"></label></div>';
+  return h;
+}
+async function syBackupNow(){
+  try{ const d=await syApi('backup.now',{});
+    toast('Backup database dibuat di folder Drive Backup ('+esc(String(d.at||'').slice(0,19).replace('T',' '))+' UTC).',8000); }
+  catch(e){ toast('Backup gagal: '+e.message,8000); }
+}
+async function syEnqueueAll(records,pending){
+  await syStorePending(pending);
+  let n=0;
+  SY_ENTITIES.forEach(entity=>Object.keys(records[entity]||{}).forEach(id=>{
+    if(syEnqueue(entity,'upsert',id,records[entity][id])) n++; }));
+  await syPersist(); syRenderBar();
+  return n;
+}
+function syMigrateLocal(){
+  const cur=syRecordsFromState(S);
+  const total=SY_ENTITIES.reduce((a,e)=>a+Object.keys(cur.records[e]).length,0);
+  if(!total){ toast('Tidak ada data isian di perangkat ini untuk dimigrasi.'); return; }
+  askConfirm('Migrasi '+total+' record dari perangkat ini ke database bersama? Rincian: '+syCountsText(cur.records)
+    +'. Data digabung berdasarkan ID; bila record yang sama di server lebih baru, akan muncul dialog konflik (tidak tertimpa diam-diam).',
+    'Ya, migrasi sekarang',async()=>{
+      const n=await syEnqueueAll(cur.records,cur.pending);
+      toast(n+' record masuk antrean migrasi. Menyinkronkan…',7000);
+      render(); sySyncNow(true);
+    });
+}
+function syMigrateFile(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const o=JSON.parse(r.result); const st=o.state||o;
+      if(!st||typeof st!=='object'||!('comp' in st)) throw new Error('format tidak dikenal');
+      const clean=sanitizeState(Object.assign(defState(),st));
+      const cur=syRecordsFromState(clean);
+      const total=SY_ENTITIES.reduce((a,e)=>a+Object.keys(cur.records[e]).length,0);
+      askConfirm('Migrasi '+total+' record dari file '+f.name+' ke database bersama dan gabungkan ke tampilan perangkat ini? Rincian: '
+        +syCountsText(cur.records)+'. Data server yang tidak ada di file tidak dihapus.',
+        'Ya, migrasi file ini',async()=>{
+          syMergeStateIntoLocal(clean);
+          sySaveLocalOnly();
+          const n=await syEnqueueAll(cur.records,cur.pending);
+          toast(n+' record dari file masuk antrean migrasi. Menyinkronkan…',7000);
+          render(); sySyncNow(true);
+        });
+    }catch(e){ toast('Migrasi gagal: file bukan backup JSON web ini ('+e.message+').',8000); } };
+  r.onerror=()=>toast('Migrasi gagal: file tidak bisa dibaca.',8000);
+  r.readAsText(f); inp.value='';
+}
+function syMergeStateIntoLocal(st){
+  Object.assign(S.edits, st.edits||{});
+  (st.added||[]).forEach(u=>{ const i=S.added.findIndex(x=>x.id===u.id);
+    if(i>=0) S.added[i]=u; else S.added.push(u); });
+  (st.deleted||[]).forEach(id=>{ if(!S.deleted.includes(id)) S.deleted.push(id); });
+  Object.assign(S.deletedUnits, st.deletedUnits||{});
+  (st.purged||[]).forEach(id=>{ if(!S.purged.includes(id)) S.purged.push(id); });
+  Object.assign(S.comp, st.comp||{}); Object.assign(S.assign, st.assign||{});
+  Object.assign(S.drafts, st.drafts||{});
+  const mergeArr=(dst,src)=>{ (src||[]).forEach(x=>{ const i=dst.findIndex(y=>y.id===x.id);
+    if(i>=0) dst[i]=x; else dst.push(x); }); };
+  mergeArr(S.ppm,st.ppm); mergeArr(S.findings,st.findings); mergeArr(S.cals,st.cals);
+  mergeArr(S.damageEvents,st.damageEvents); mergeArr(S.emHistory,st.emHistory);
+  if(st.templates){ S.templates=st.templates; S.tplMeta=st.tplMeta||S.tplMeta; }
+}
+// ---------- boot ----------
+async function syBoot(){
+  if(SY.booted) return; SY.booted=true;
+  PAGEHEAD.pengguna=['Pengguna','Kelola akun login tim Biomedis untuk database bersama (admin saja).'];
+  TABICON.pengguna='shield';
+  const meta=await kvGet('kv','meta');
+  if(meta){ SY.queue=meta.queue||[]; SY.conflicts=meta.conflicts||[]; SY.failed=meta.failed||[];
+    SY.versions=meta.versions||{}; SY.seq=meta.seq||0; SY.lastSync=meta.lastSync||'';
+    SY.queueOwner=meta.queueOwner||''; }
+  const cur=syRecordsFromState(S); SY.prev=cur.records; SY.prevPurged=(S.purged||[]).slice();
+  syStorePending(cur.pending);
+  syFetchMissingPhotos();
+  window.addEventListener('online',()=>sySyncNow(false));
+  window.addEventListener('offline',()=>{ SY.status='offline'; syRenderBar(); });
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sySyncNow(false); });
+  if(SY.token && SY.user){
+    syEnterApp();
+    try{ const me=await syApi('me',{});
+      SY.user=me; try{ localStorage.setItem('ipm-ppm-user',JSON.stringify(me)); }catch(e){}
+      if(me.mustChangePassword){ SY.pendingLoginPassword=''; syShowChangePassword(true); return; }
+      syRenderBar(); sySyncNow(false);
+    }catch(e){
+      if(e.code==='AUTH_REQUIRED'||e.code==='AUTH_EXPIRED'){
+        SY.token=''; try{ sessionStorage.removeItem('ipm-ppm-token'); }catch(_){}
+        syShowLogin('Sesi berakhir. Silakan login lagi — data terakhir dan antrean di perangkat ini tetap aman.');
+      }else{ SY.status='offline'; SY.offlineMode=true; syRenderBar(); syScheduleSync(60000); }
+    }
+  }else{
+    syShowLogin('');
+  }
+}
+function syTabs(){
+  const t=TABS.slice();
+  if(window.__syReady&&SY.user&&SY.user.role==='admin'&&!t.some(x=>x[0]==='pengguna'))
+    t.splice(t.findIndex(x=>x[0]==='data'),0,['pengguna','Pengguna']);
+  return t;
+}
+function syResetLocal(){
+  askConfirm('Reset cache data di perangkat ini saja? Data di database bersama TIDAK dihapus; setelah reset, aplikasi mengambil ulang data dari server. Antrean yang belum terkirim di perangkat ini akan dibuang.',
+    'Lanjut reset cache',()=>{ askConfirm('Yakin? Sebaiknya sinkronkan dulu sampai antrean kosong, atau ekspor JSON sebagai backup.',
+      'Ya, reset cache perangkat ini',async()=>{
+        S=defState(); SY.queue=[]; SY.conflicts=[]; SY.failed=[]; SY.versions={}; SY.seq=0; SY.queueOwner='';
+        sySaveLocalOnly(); await syPersist();
+        toast('Cache perangkat ini direset. Mengambil data dari database bersama…',7000);
+        go('dash'); sySyncNow(true);
+      },true); },true);
+}
+
+syBoot();
+
 
 </script>
 </body>
