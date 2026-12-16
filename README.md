@@ -136,3 +136,7 @@ Script + database Google Sheets + login (pola yang sama seperti
 `fms-mhkn-webapp`), sehingga data PPM tersinkron antar teknisi, ada kontrol
 akses, dan inventaris tidak terekspos di repo. Ekspor JSON dari versi statis
 ini menjadi bahan migrasi datanya.
+
+## Hak Cipta
+
+© 2026 Selamet Efendi MHKN. Hak cipta dilindungi. Dilarang menghapus, mengubah, atau mengklaim kepemilikan tanpa izin pembuat. Pembuat: Selamet Efendi MHKN.
