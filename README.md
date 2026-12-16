@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi Statis 1.9.2)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi Statis 1.9.3)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
@@ -11,6 +11,16 @@ file *Jadwal IPM Alat Kesehatan MHKN Metode EM* (tahun acuan 2026), 207 unit
 EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 
 ## Fitur
+
+- **Nama tim + perbaikan audit Chrome** (baru di 1.9.3) — Eky Juniarzon,
+  Rio Permadi, dan Helen Distiana Fitri menjadi pilihan pelaksana PPM,
+  penugasan, realisasi, dan verifikator (nama lain tetap bisa diketik);
+  Selamet Efendi — Kepala Unit FMS menjadi penandatangan/mengetahui laporan.
+  Memperbaiki Laporan per Teknisi, UI setelah cetak stiker, regenerasi jadwal
+  frekuensi T, cakupan Evaluasi Mutu EM ≥ 15, ringkasan draft PPM, bulan
+  Scan QR terdekat, fallback Bagikan, pill header, kota tanda tangan
+  Kuningan, rekap temuan kritis tertutup, filter jenis+EM Inventaris, dan
+  hapus permanen alat terhapus.
 
 - **Branding Mayapada Hospital Kuningan** (baru di 1.9.2) — logo Mayapada +
   tulisan "Mayapada Hospital Kuningan" di header utama, hero dashboard, kop
