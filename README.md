@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.0.2 — Database Terpusat)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.1.0 — KPI Keandalan + Database Terpusat)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
@@ -11,6 +11,18 @@ file *Jadwal IPM Alat Kesehatan MHKN Metode EM* (tahun acuan 2026), 207 unit
 EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 
 ## Fitur
+
+- **KPI Keandalan alat high-end** (baru di 2.1.0) — menu khusus log downtime
+  dan rekap keandalan/uptime CT-SCAN, MRI, dan Cathlab Unit terhadap target
+  KPI 98% (dari Logbook KPI Keandalan Alkes). Admin mengatur daftar alat
+  high-end dari inventaris serta hari kerja/bulan, jam operasional/hari, dan
+  target per alat; biomedis+admin mencatat log (viewer hanya membaca),
+  tersinkron antar perangkat dengan antrean offline. Planned Maintenance
+  tidak mengurangi keandalan; durasi lintas tengah malam terhitung otomatis;
+  log unplanned bisa sekalian dicatat sebagai kerusakan penambah EM (sekali
+  hitung). Rekap bulanan + tren 12 bulan, cetak A4 (dokumen ke-6 Cetak
+  Hasil), unduh Excel (.xls) dan CSV log. Data awal kosong dengan satu
+  contoh berlabel CONTOH yang bisa dihapus permanen.
 
 - **Database terpusat + login teknisi** (baru di 2.0.0) — isian realisasi,
   PPM, foto bukti, temuan, dan perubahan alat tersinkron ke Google
