@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.7.0)
+# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.8.0)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 

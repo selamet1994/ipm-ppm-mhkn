@@ -556,6 +556,45 @@ input,select,textarea{border-radius:14px}
 @media(max-width:760px){.qrfilters{grid-template-columns:1fr 1fr}.qrfilters label:first-child{grid-column:1/-1}
  .qrpreview,.qrpreview.besar{grid-template-columns:1fr}.plabel .qr{width:104px;height:104px}.qrpreview.besar .plabel .qr{width:128px;height:128px}}
 @page{size:A4 portrait;margin:10mm}
+
+/* ===== Tambah Alat (1.8) ===== */
+.qgrid{grid-template-columns:repeat(3,1fr)}
+.qcard:nth-child(6) .qicon{background:linear-gradient(135deg,#b45309,#dc2626);box-shadow:0 10px 22px rgba(217,119,6,.38)}
+.qcard.addcard{border:2px solid var(--teal);background:linear-gradient(135deg,rgba(15,118,110,.16),rgba(8,145,178,.10))}
+.tab.addtab{border:2px solid var(--teal);font-weight:850}
+.menugrid button.addmenu{border:2px solid var(--teal);background:linear-gradient(135deg,rgba(15,118,110,.18),rgba(8,145,178,.12));font-weight:850}
+.addstrip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:linear-gradient(118deg,rgba(15,118,110,.16),rgba(8,145,178,.12));border:2px solid var(--teal);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--glow)}
+.addstrip .grow{min-width:220px}
+.addbtn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,var(--teal),var(--cyan));color:#fff;border:0;border-radius:999px;padding:15px 26px;font-weight:850;font-size:16px;min-height:56px;box-shadow:0 14px 30px rgba(15,118,110,.42);transition:transform .13s}
+.addbtn svg{width:22px;height:22px}.addbtn:hover{transform:translateY(-2px)}.addbtn:active{transform:scale(.97)}
+.addform{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid var(--teal);border-radius:22px;padding:19px;box-shadow:var(--shadow-sm)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.formgrid .full{grid-column:1/-1}
+.formgrid label.f{font-size:13px;color:var(--ink)}
+.formgrid label.f small{display:block;font-weight:600;color:var(--mut);margin-top:2px;line-height:1.5}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;margin-top:5px;color:var(--ink)}
+.req{color:var(--red);font-weight:850}
+.fieldwarn{font-size:12.5px;line-height:1.55;margin-top:6px;font-weight:700}
+.fieldwarn.bad{color:var(--red)}.fieldwarn.ok{color:var(--ok)}
+.emcalc{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:linear-gradient(118deg,#04382a,#065f46 55%,#0369a1);color:#fff;border-radius:19px;padding:17px 19px;margin:16px 0;box-shadow:0 16px 36px rgba(4,56,42,.32)}
+.emcalc .emnum{font-size:46px;font-weight:850;line-height:1;letter-spacing:-.02em}
+.emcalc .emlab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a7f3d0}
+.emcalc .emdetail{font-size:13.5px;line-height:1.65}
+.emcalc .mchip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.emcalc .mchip.on{background:#fff;color:#065f46;border-color:#fff}
+.emcalc .mchip.k{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.formerr{display:none;background:#fef1f1;border:1.5px solid #f3b4b4;color:#991b1b;border-radius:15px;padding:13px 15px;font-size:13.5px;line-height:1.65;margin:12px 0;font-weight:650}
+html[data-theme=dark] .formerr{background:rgba(220,38,38,.15);border-color:rgba(220,38,38,.5);color:#fca5a5}
+.formerr.show{display:block}
+.successstrip{background:#effaf2;border:2px solid #22c55e;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+html[data-theme=dark] .successstrip{background:rgba(22,163,74,.14);border-color:rgba(74,222,128,.55)}
+.invbtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.invbtns button{min-height:44px;padding:8px 14px}
+.bAdded{background:#d3f0e6;color:#065f46;border-color:#0f766e}
+html[data-theme=dark] .bAdded{background:rgba(15,118,110,.3);color:#5eead4;border-color:rgba(20,184,166,.6)}
+@media(max-width:1100px){.qgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.formgrid{grid-template-columns:1fr}.addbtn{width:100%;justify-content:center}.emcalc .emnum{font-size:40px}}
+@media(max-width:430px){.qgrid{grid-template-columns:1fr}}
 @media print{
  .labelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
  .labelgrid.besar{grid-template-columns:repeat(2,1fr)}
@@ -569,6 +608,41 @@ input,select,textarea{border-radius:14px}
  .plabel .lh{color:#000}
  .plabel .lfoot{color:#000;font-size:8.5pt}
 }
+
+/* ===== Stiker QR kecil (1.8): bawaan 50x30mm, QR 23mm, 24/lembar A4 ===== */
+.qrpreview.kecil{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.qrpreview.sedang{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.plabel{border:1px dashed #8a9a90;border-top:4px solid #065f46;border-radius:8px;padding:7px;gap:8px;align-items:center}
+.plabel .qr{width:88px;height:88px}
+.qrpreview.sedang .plabel .qr{width:124px;height:124px}
+.plabel .ltext{font-size:11px;line-height:1.4}
+.qrpreview.sedang .plabel .ltext{font-size:12.5px}
+.plabel .lh{font-size:8px}
+.plabel .lnama{font-size:13px;margin:1px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qrpreview.sedang .plabel .lnama{font-size:15px}
+.plabel .lfoot{font-size:9px}
+.plabel .lroom{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.plabel .lem{white-space:nowrap}
+@media(max-width:760px){.qrpreview.kecil,.qrpreview.sedang{grid-template-columns:1fr}.plabel .qr{width:92px;height:92px}.qrpreview.sedang .plabel .qr{width:118px;height:118px}}
+@page{size:A4 portrait;margin:6mm}
+@media print{
+ .labelgrid{display:grid;grid-template-columns:repeat(3,50mm);gap:2mm;justify-content:start}
+ .labelgrid.sedang{grid-template-columns:repeat(3,62mm);gap:2.5mm}
+ .plabel{width:50mm;height:30mm;box-sizing:border-box;border:.3mm dashed #777;border-top:1.2mm solid #000;border-radius:1.5mm;padding:1mm 1.3mm;gap:1.8mm;align-items:flex-start;overflow:hidden;break-inside:avoid}
+ .labelgrid.sedang .plabel{width:62mm;height:40mm;padding:2mm;gap:2.4mm}
+ .plabel .qr{width:23mm;height:23mm;flex:none}
+ .labelgrid.sedang .plabel .qr{width:32mm;height:32mm}
+ .plabel .ltext{font-size:6.5pt;line-height:1.25;min-width:0}
+ .labelgrid.sedang .plabel .ltext{font-size:8.5pt}
+ .plabel .lh{font-size:5pt;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+ .labelgrid.sedang .plabel .lh{font-size:6.5pt}
+ .plabel .lnama{font-size:7.8pt;line-height:1.2}
+ .labelgrid.sedang .plabel .lnama{font-size:10.5pt}
+ .plabel .lserial{font-size:6.8pt;overflow-wrap:anywhere}
+ .labelgrid.sedang .plabel .lserial{font-size:9pt}
+ .plabel .lfoot{display:none}
+ .labelgrid.sedang .plabel .lfoot{display:block;font-size:6.5pt;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -580,14 +654,14 @@ input,select,textarea{border-radius:14px}
 <div class="k">FMS MHKN · BIOMEDIS · MAYAPADA HOSPITAL KUNINGAN</div>
 <h1>IPM &amp; PPM Alat Kesehatan — Metode EM</h1>
 <p class="hsub">Command center jadwal IPM &amp; kalibrasi 2026 dan checklist PPM alat kesehatan: scan QR label alat, formulir + foto bukti, sampai evaluasi target mutu 90%.</p>
-<div class="hpills"><span>656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>Versi 1.7.0</span></div>
+<div class="hpills"><span id="hpillCount">656 unit · 122 jenis</span><span>28 ruangan</span><span>Target mutu 90%</span><span>Scan QR + foto bukti</span><span>Cetak hasil A4</span><span>Cetak stiker QR</span><span>＋ Tambah Alat</span><span>Versi 1.8.0</span></div>
 </div>
 </header>
 <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2v.3"/></svg><div><b>Versi statis (GitHub Pages):</b> data realisasi, formulir PPM, foto bukti, temuan, dan perubahan unit hanya tersimpan di <b>browser perangkat ini</b> (localStorage) dan <b>belum tersinkron antar teknisi</b>. Gunakan menu <b>Data</b> untuk ekspor/impor JSON sebagai backup atau pindah HP. Checklist PPM bersifat panduan generik — tidak menggantikan manual pabrikan, SPO MHKN, dan kalibrasi/uji resmi; perlu pengesahan tim Biomedis sebelum dipakai resmi.</div></div>
 <nav id="tabs"></nav>
 <nav id="bnav" aria-label="Navigasi bawah"></nav>
 <main id="app"><div class="skel" aria-label="Memuat data"><i style="height:210px"></i><i style="height:96px"></i><i style="height:150px"></i></div></main>
-<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.7.0 · diperbarui 16 Desember 2026.</footer>
+<footer>IPM = Inspeksi &amp; Pemeliharaan Preventif · PPM = Planned Preventive Maintenance · EM = Fungsi + Risiko + Pemeliharaan + Insiden. Item checklist bertanda KRITIS yang gagal wajib membuat alat Tidak Laik + tag-out. Data awal berasal dari file Jadwal IPM Alat Kesehatan MHKN Metode EM (656 unit, tahun acuan 2026). Versi web 1.8.0 · diperbarui 16 Desember 2026.</footer>
 <div id="modal" hidden></div>
 <div id="toast" hidden role="status"></div>
 <div id="printArea"></div>
@@ -619,9 +693,9 @@ const MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des
 const KEY='ipm-ppm-mhkn-v1';
 const now=new Date(); const CURM=(now.getFullYear()===2026)?now.getMonth()+1:12;
 let S=load();
-let V={tab:'dash',month:CURM,eval:12,type:'semua',q:'',room:'semua',freq:'semua',limit:30,sel:'',editId:'',by:'',date:today(),ppmStatus:'bulan',ppmMonth:CURM,ppmQ:'',ppmRoom:'semua',ppmFreq:'semua',draftKey:'',fam:'universal',histUnit:'',printDoc:'bulanan',printMonth:CURM,printRoom:'semua',printStatus:'semua',printEval:CURM,printPpmId:'',printQ:'',printPJ:'',printVerifier:'',printBy:'',printTech:'semua',printDraftRec:null,sort:'bawaan',qrQ:'',qrRoom:'semua',qrMonth:'semua',qrEm15:false,qrSize:'sedang',qrSel:{}};
+let V={tab:'dash',month:CURM,eval:12,type:'semua',q:'',room:'semua',freq:'semua',limit:30,sel:'',editId:'',by:'',date:today(),ppmStatus:'bulan',ppmMonth:CURM,ppmQ:'',ppmRoom:'semua',ppmFreq:'semua',draftKey:'',fam:'universal',histUnit:'',printDoc:'bulanan',printMonth:CURM,printRoom:'semua',printStatus:'semua',printEval:CURM,printPpmId:'',printQ:'',printPJ:'',printVerifier:'',printBy:'',printTech:'semua',printDraftRec:null,sort:'bawaan',qrQ:'',qrRoom:'semua',qrMonth:'semua',qrEm15:false,qrSize:'kecil',qrSel:{},lastAddedId:'',lastSavedMsg:'',undoDel:null};
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function defState(){return{v:1,edits:{},added:[],comp:{},ppm:[],drafts:{},findings:[],cals:[],assign:{},templates:null,tplMeta:{version:'1.0',status:'draft',date:''}}}
+function defState(){return{v:1,edits:{},added:[],deleted:[],deletedUnits:{},comp:{},ppm:[],drafts:{},findings:[],cals:[],assign:{},templates:null,tplMeta:{version:'1.0',status:'draft',date:''}}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);return sanitizeState(Object.assign(defState(),o))}}catch(e){}return defState()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Penyimpanan browser penuh/gagal menyimpan: '+e.message+'. Ekspor JSON di menu Data, lalu hapus foto/data lama.',7000);return false}}
 let toastT=null;
@@ -640,9 +714,10 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function cleanImgSrc(src){return /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(String(src||''))?src:''}
 function sanitizeImages(st){try{(st.ppm||[]).forEach(x=>{x.sig=cleanImgSrc(x.sig);x.photos=(x.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))});
  Object.values(st.drafts||{}).forEach(d=>{d.sig=cleanImgSrc(d.sig);d.photos=(d.photos||[]).filter(ph=>ph&&cleanImgSrc(ph.src))})}catch(e){}return st}
+function cleanUnitSafe(u){['serial','nama','merk','ruangan','katF','katR','katM','catatan'].forEach(k=>{if(k in u)u[k]=String(u[k]==null?'':u[k])});['F','R','M','insiden','em','interval','start'].forEach(k=>{if(k in u)u[k]=Number(u[k])||0});if('kal' in u)u.kal=(u.kal==null||u.kal==='')?null:Math.min(12,Math.max(1,Number(u.kal)||1));if('freq' in u&&!['T','S','A','-'].includes(u.freq))u.freq='-'}
 function sanitizeState(st){
  try{
-  if(!Array.isArray(st.added))st.added=[];if(!Array.isArray(st.ppm))st.ppm=[];
+  if(!Array.isArray(st.added))st.added=[];if(!Array.isArray(st.deleted))st.deleted=[];st.deleted=st.deleted.filter(id=>/^[A-Za-z0-9_-]+$/.test(String(id||'')));if(!st.deletedUnits||typeof st.deletedUnits!=='object'||Array.isArray(st.deletedUnits))st.deletedUnits={};Object.values(st.deletedUnits).forEach(u=>{if(u&&typeof u==='object')cleanUnitSafe(u)});if(!Array.isArray(st.ppm))st.ppm=[];
   if(!Array.isArray(st.findings))st.findings=[];if(!Array.isArray(st.cals))st.cals=[];
   ['comp','assign','drafts','edits'].forEach(k=>{if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k]))st[k]={}});
   if(st.templates&&typeof st.templates!=='object')st.templates=null;
@@ -653,7 +728,7 @@ function sanitizeState(st){
   const num=(v,d)=>{const n=Number(v);return isFinite(n)?n:(d||0)};
   const clampMonth=v=>Math.min(12,Math.max(1,num(v,1)||1));
   const cleanUnit=u=>{if(!u||typeof u!=='object')return;
-   ['serial','nama','merk','ruangan','katF','katR','katM'].forEach(k=>{if(k in u)u[k]=String(u[k]==null?'':u[k])});
+   ['serial','nama','merk','ruangan','katF','katR','katM','catatan'].forEach(k=>{if(k in u)u[k]=String(u[k]==null?'':u[k])});
    if('freq' in u&&!['T','S','A','-'].includes(u.freq))u.freq='-';
    ['F','R','M','insiden','em','interval','start'].forEach(k=>{if(k in u)u[k]=num(u[k])});
    if('kal' in u)u.kal=(u.kal==null||u.kal==='')?null:clampMonth(u.kal)};
@@ -675,7 +750,7 @@ function sanitizeState(st){
  return sanitizeImages(st);
 }
 function baseUnit(a,i){return{id:'u'+i,serial:a[0],nama:a[1],merk:a[2],ruangan:a[3],katF:a[4],F:a[5],katR:a[6],R:a[7],katM:a[8],M:a[9],insiden:a[10],em:a[11],freq:a[12],interval:a[13],start:a[14],kal:a[15]}}
-function units(){let out=BASE.map(baseUnit).map(u=>S.edits[u.id]?Object.assign({},u,S.edits[u.id]):u);return out.concat(S.added)}
+function units(){const del=new Set(S.deleted||[]);let out=BASE.map(baseUnit).filter(u=>!del.has(u.id)).map(u=>S.edits[u.id]?Object.assign({},u,S.edits[u.id]):u);return out.concat(S.added.filter(u=>!del.has(u.id)))}
 function unit(id){return units().find(u=>u.id===id)}
 function rooms(){return[...new Set(units().map(u=>u.ruangan))].sort()}
 function ipmMonths(u){if(!u.interval||!u.start)return[];let out=[],m=+u.start;while(!out.includes(m)){out.push(m);m=((m-1+ +u.interval)%12)+1}return out.sort((a,b)=>a-b)}
@@ -915,7 +990,8 @@ function dash(){
  +'<div class="dh-stats"><span>IPM/PPM '+MN[CURM-1]+': '+ppmDone+'/'+ppmMonth.length+' selesai</span><span>Terlambat: '+overdue+' kegiatan</span><span>Temuan kritis terbuka: '+crit.length+'</span></div>'
  +'<div class="dh-actions"><button class="scanbtn" onclick="openScan()">'+icon('qr')+'Scan QR Alat</button>'
  +'<button class="dh-ghost" onclick="go(\'ppm\')">Buka daftar kerja PPM</button>'
- +'<button class="dh-ghost" onclick="go(\'qrlabel\')">Cetak Stiker QR</button></div>'
+ +'<button class="dh-ghost" onclick="go(\'qrlabel\')">Cetak Stiker QR</button>'
+ +'<button class="dh-ghost" onclick="go(\'tambah\')">＋ Tambah Alat</button></div>'
  +'<div class="dh-desc" style="margin-top:12px;font-size:12.5px">Di depan alat? Scan QR pada label untuk membuka unit dan formulir PPM-nya langsung. Kamera tidak bisa dipakai? Ketik serialnya, atau unggah foto QR-nya.</div>'
  +'</div><div class="gauge"><div class="gring">'
  +'<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>'
@@ -929,27 +1005,28 @@ function dash(){
  +'<button class="qcard" onclick="go(\'cetak\')"><span class="qicon">'+icon('printer')+'</span><span><span class="qt">Cetak Hasil</span><span class="qd" style="display:block">5 dokumen A4 siap lapor + unduh Excel.</span></span><span class="qgo">›</span></button>'
  +'<button class="qcard" onclick="go(\'pengingat\')"><span class="qicon">'+icon('file')+'</span><span><span class="qt">Rekap Mingguan</span><span class="qd" style="display:block">Teks rekap siap salin, bagikan, atau unduh.</span></span><span class="qgo">›</span></button>'
  +'<button class="qcard" onclick="go(\'qrlabel\')"><span class="qicon">'+icon('qr')+'</span><span><span class="qt">Cetak Stiker QR</span><span class="qd" style="display:block">Label QR alat: cetak A4 massal atau unduh PNG.</span></span><span class="qgo">›</span></button>'
+ +'<button class="qcard addcard" onclick="go(\'tambah\')"><span class="qicon">'+icon('plus')+'</span><span><span class="qt">＋ Tambah Alat</span><span class="qd" style="display:block">Alat baru belum ada di daftar? Masukkan di sini — langsung masuk jadwal, PPM &amp; stiker QR.</span></span><span class="qgo">›</span></button>'
  +'</div>'
  +'<div class="grid kpi">'
  +kpi('activity',us.length,'unit alat<br>'+new Set(us.map(u=>u.nama)).size+' jenis · '+rooms().length+' ruangan',kprog(100),us.length)
  +kpi('shield',em15,'alat EM ≥ 15<br>masuk indikator mutu',kprog(us.length?em15/us.length*100:0),em15)
  +kpi('calcheck',planTot,'rencana IPM 2026<br>'+doneAll+' kegiatan tercatat selesai','<div class="kspark" aria-hidden="true">'+plan.map(v=>'<i class="'+(v===max?'hot':'')+'" style="height:'+Math.max(12,v/max*100)+'%"></i>').join('')+'</div>',planTot)
- +kpi('badge',kalTot,'rencana kalibrasi<br>semuanya September',kprog(kalTot?kalDone/kalTot*100:0,'warn'),kalTot)
+ +kpi('badge',kalTot,'rencana kalibrasi<br>'+kal[8]+' di September',kprog(kalTot?kalDone/kalTot*100:0,'warn'),kalTot)
  +kpi('clip',ppmDone+'/'+ppmMonth.length,'IPM/PPM '+MN[CURM-1]+' selesai<br><button class="chip" style="margin-top:6px" onclick="go(\'ppm\')">Buka daftar kerja PPM</button>',kprog(ppmMonth.length?ppmDone/ppmMonth.length*100:0))
  +kpi('alert','<span style="color:'+(crit.length?'var(--red)':'inherit')+'">'+openFind.length+'</span>','temuan terbuka<br>'+crit.length+' kritis',kprog(openFind.length?crit.length/openFind.length*100:0,crit.length?'bad':''))
  +'</div>'
  +'<div class="sec">Beban IPM per bulan <span class="muted">(klik batang untuk jadwal bulan itu)</span></div>'
  +'<div class="chartcard"><div class="bars">'+plan.map((v,i)=>'<button class="bar'+(v===max?' hot':kal[i]>=100?' kal':'')+(i+1===CURM?' cur':'')+'" title="'+MN[i]+' 2026: '+v+' IPM, '+kal[i]+' kalibrasi — klik untuk jadwal bulan ini" aria-label="Jadwal '+MN[i]+' 2026: '+v+' IPM, '+kal[i]+' kalibrasi" style="height:'+Math.max(9,v/max*100)+'%;animation-delay:'+(i*45)+'ms" onclick="V.month='+(i+1)+';go(\'jadwal\')"><span>'+v+'</span></button>').join('')+'</div>'
  +'<div class="months">'+MS.map((m,i)=>'<span'+(i+1===CURM?' class="cur"':'')+'>'+m+'</span>').join('')+'</div>'
- +'<div class="legend"><span><i style="background:linear-gradient(180deg,#f97316,#dc2626)"></i>Puncak IPM (Apr &amp; Okt, 114)</span><span><i style="background:linear-gradient(180deg,#fbbf24,#d97706)"></i>Kalibrasi besar (Sep, 430)</span><span><i style="background:transparent;border:2.5px solid var(--cyan)"></i>Bulan berjalan ('+MN[CURM-1]+')</span></div></div>'
+ +'<div class="legend"><span><i style="background:linear-gradient(180deg,#f97316,#dc2626)"></i>Puncak IPM ('+max+')</span><span><i style="background:linear-gradient(180deg,#fbbf24,#d97706)"></i>Kalibrasi September ('+kal[8]+')</span><span><i style="background:transparent;border:2.5px solid var(--cyan)"></i>Bulan berjalan ('+MN[CURM-1]+')</span></div></div>'
  +'<div class="sec">Komposisi frekuensi IPM</div><div class="compbar">'
- +'<div style="width:2%;background:#dc2626"></div><div style="width:29.6%;background:#f59e0b"></div><div style="width:22.6%;background:#0f766e"></div><div style="width:45.9%;background:#94a89c"></div></div>'
+ +['T','S','A','-'].map((f,i)=>'<div style="width:'+(us.length?us.filter(u=>u.freq===f).length/us.length*100:0)+'%;background:'+['#dc2626','#f59e0b','#0f766e','#94a89c'][i]+'"></div>').join('')+'</div>'
  +'<p class="muted"><span class="dot" style="background:#dc2626"></span>T '+us.filter(u=>u.freq==='T').length+' unit tiap 4 bulan &nbsp; <span class="dot" style="background:#f59e0b"></span>S '+us.filter(u=>u.freq==='S').length+' tiap 6 bulan &nbsp; <span class="dot" style="background:#0f766e"></span>A '+us.filter(u=>u.freq==='A').length+' 1×/tahun &nbsp; <span class="dot" style="background:#94a89c"></span>– '+us.filter(u=>u.freq==='-').length+' sesuai keperluan</p>'
  +'<div class="sec">Ruangan dengan alat terbanyak</div><div class="row">'+top.map(x=>'<button class="chip" onclick="pickRoom('+rooms().indexOf(x[0])+')">'+esc(x[0])+' · '+x[1]+'</button>').join('')+'</div>'
  +'<div class="sec">Perlu ditinjau</div>'
- +'<div class="alert"><b>September sangat menumpuk:</b> 37 IPM + 430 kalibrasi dalam satu bulan.</div>'
+ +'<div class="alert"><b>September sangat menumpuk:</b> '+plan[8]+' IPM + '+kal[8]+' kalibrasi dalam satu bulan.</div>'
  +'<div class="alert"><b>'+us.filter(u=>!u.kal).length+' unit</b> belum punya bulan kalibrasi, dan data insiden awal masih kosong sehingga nilai insiden seluruh alat = 0.</div>'
- +'<div class="alert"><b>Puncak IPM April &amp; Oktober:</b> masing-masing 114 kegiatan.</div>'
+ +'<div class="alert"><b>Puncak IPM:</b> '+max+' kegiatan dalam satu bulan.</div>'
  +(crit.length?'<div class="alert red"><b>'+crit.length+' temuan KRITIS terbuka</b> — alat terkait wajib tag-out sampai temuan ditutup. <button class="chip" onclick="go(\'temuan\')">Lihat temuan</button></div>':'');
 }
 function pickRoom(i){V.room=rooms()[i]||'semua';V.limit=30;go('inventaris')}
@@ -961,51 +1038,217 @@ function filteredUnits(){const q=V.q.toLowerCase();const out=units().filter(u=>(
  return out}
 function inventaris(){
  const idx=filteredUnits();
- return '<div class="row"><input id="q" class="grow" placeholder="Cari nama alat, serial, merk, ruangan…" value="'+esc(V.q)+'" oninput="V.q=this.value;V.limit=30;render(\'q\')">'
+ const lastU=V.lastAddedId?unit(V.lastAddedId):null;
+ return (V.undoDel?'<div class="alert red" style="margin-top:0"><b>Alat dihapus:</b> '+esc(V.undoDel.unit.nama)+' — serial '+esc(V.undoDel.unit.serial)+', '+esc(V.undoDel.unit.ruangan)+'. Total sekarang <b>'+units().length+' unit</b>. Salah hapus? <button class="primary" onclick="undoDelete()">Urungkan penghapusan</button> <button class="chip" onclick="V.undoDel=null;render()">Tutup</button><br><span class="muted">Nanti alat ini juga bisa dipulihkan dari menu ＋ Tambah Alat (riwayat yang ikut terhapus tidak kembali).</span></div>':'')
+ +(lastU?'<div class="successstrip"><b style="font-size:16px">✓ '+(V.lastSavedMsg||'Alat tersimpan')+': '+esc(lastU.nama)+'</b>'
+  +'<div class="muted" style="margin:5px 0 11px">'+esc(lastU.ruangan)+' · Serial '+esc(lastU.serial)+' · EM '+lastU.em+' ('+freqLabel(lastU.freq)+') · IPM terdekat '+nextIpmText(lastU)+' · Kalibrasi '+kalText(lastU)+'. Alat ini sudah masuk Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR di browser ini.</div>'
+  +'<div class="row"><button class="primary" onclick="printLabel(\''+lastU.id+'\')">'+icon('printer')+' Cetak stiker QR alat ini</button>'
+  +'<button class="ghost" onclick="downloadLabelPng(\''+lastU.id+'\')">Unduh PNG label</button>'
+  +'<button class="ghost" onclick="go(\'tambah\')">＋ Tambah alat lain</button>'
+  +'<button class="chip" onclick="V.lastAddedId=\'\';V.lastSavedMsg=\'\';render()">Tutup pesan ini</button></div></div>':'')
+ +'<div class="addstrip"><div class="grow"><b style="font-size:17px">Alat baru belum ada di daftar?</b>'
+  +'<div class="muted">Tekan tombol <b>＋ Tambah Alat</b> untuk memasukkan alat baru (nama/jenis, serial, ruangan, nilai EM otomatis, jadwal IPM &amp; kalibrasi). Setelah disimpan, alat langsung muncul di Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR.'
+  +(S.added.length?' Saat ini ada <b>'+S.added.length+' alat tambahan</b> di browser ini.':'')+'</div></div>'
+  +'<button class="addbtn" onclick="go(\'tambah\')">'+icon('plus')+'Tambah Alat</button></div>'
+ +'<div class="row"><input id="q" class="grow" placeholder="Cari nama alat, serial, merk, ruangan…" value="'+esc(V.q)+'" oninput="V.q=this.value;V.limit=30;render(\'q\')">'
  +'<select onchange="V.room=this.value;V.limit=30;render()"><option value="semua">Semua ruangan</option>'+rooms().map(r=>'<option '+(V.room===r?'selected':'')+'>'+esc(r)+'</option>').join('')+'</select>'
  +'<select onchange="V.freq=this.value;V.limit=30;render()"><option value="semua">Semua frekuensi</option>'+['T','S','A','-'].map(f=>'<option value="'+f+'" '+(V.freq===f?'selected':'')+'>'+freqLabel(f)+'</option>').join('')+'</select>'
  +'<select onchange="V.sort=this.value;V.limit=30;render()" aria-label="Urutkan unit">'
  +[['bawaan','Urutan data awal'],['nama','Nama A–Z'],['em','EM tertinggi'],['ruangan','Ruangan A–Z'],['jadwal','Jadwal IPM terdekat']].map(x=>'<option value="'+x[0]+'" '+(V.sort===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>'
- +'<button class="primary" onclick="editUnit(\'\')">+ Tambah unit</button>'
  +'<button class="ghost" onclick="go(\'qrlabel\')">'+icon('qr')+' Cetak Stiker QR</button></div>'
  +'<p class="muted">Menampilkan '+Math.min(V.limit,idx.length)+' dari <b>'+idx.length+' unit</b>. Klik unit untuk rincian EM, jadwal, riwayat PPM/kalibrasi/temuan.</p>'
- +(idx.length?'<div class="list">'+idx.slice(0,V.limit).map(u=>unitCard(u)).join('')+'</div>'
-  :'<div class="alert">Tidak ada unit yang cocok dengan pencarian/filter. Coba kata kunci lain, atau pilih Semua ruangan dan Semua frekuensi.</div>')
+ +(idx.length?'<div class="list">'+idx.slice(0,V.limit).map(u=>invCard(u)).join('')+'</div>'
+  :'<div class="alert">Tidak ada unit yang cocok dengan pencarian/filter. Coba kata kunci lain, atau pilih Semua ruangan dan Semua frekuensi. Alatnya memang belum terdaftar? <button class="chip" onclick="go(\'tambah\')">＋ Tambah Alat</button></div>')
  +(idx.length>V.limit?'<p style="text-align:center"><button class="primary" onclick="V.limit+=30;render()">Tampilkan 30 lagi</button></p>':'')
- +(V.editId!==''&&V.editId!==null&&V.tab==='inventaris'&&V.showEdit?unitForm():'')
  +(V.sel?unitDetail(unit(V.sel)):'');
 }
-function unitForm(){
- const u=V.editId?unit(V.editId):{serial:'',nama:'',merk:'',ruangan:'',katF:'',F:5,katR:'',R:3,katM:'',M:3,insiden:0,start:1,kal:''};
- const em=+u.F+ +u.R+ +u.M+ +u.insiden;
- return '<div class="detail"><b style="font-size:16px">'+(V.editId?'Edit unit':'Tambah unit baru')+'</b>'
- +'<div class="grid">'
- +fld('Nama alat','f_nama',u.nama)+fld('No. seri','f_serial',u.serial)+fld('Merk / model','f_merk',u.merk)+fld('Ruangan','f_ruangan',u.ruangan)
- +fld('Kategori fungsi','f_katF',u.katF)+numFld('Nilai F (1-10)','f_F',u.F)+fld('Kategori risiko','f_katR',u.katR)+numFld('Nilai R (1-5)','f_R',u.R)
- +fld('Kategori pemeliharaan','f_katM',u.katM)+numFld('Nilai M (1-5)','f_M',u.M)+numFld('Nilai insiden (-2 s.d. 2)','f_ins',u.insiden)
- +numFld('Bulan mulai IPM (1-12)','f_start',u.start)+numFld('Bulan kalibrasi (1-12, kosong=belum)','f_kal',u.kal||'')
- +'</div><p class="muted">EM terhitung otomatis: <b id="emPreview">'+em+'</b> → '+freqLabel(derive(em).freq)+' (interval '+derive(em).interval+' bulan). Ubah nilai F/R/M/insiden untuk melihat EM berubah.</p>'
- +'<div class="row"><button class="primary" onclick="saveUnit()">Simpan unit</button><button class="ghost" onclick="V.showEdit=false;render()">Batal</button></div></div>';
+const KATF=['Lain-lain: tidak berhubungan dengan pasien','Lain-lain: berhubungan dengan pasien','Komputer & terkait','Aksesori alat laboratorium','Analisa di laboratorium','Monitoring kondisi fisik & ultrasonografi diagnostik','Monitoring kegiatan bedah, perawatan intensif & sistem radiologi','Terapi fisik & pengobatan','Peralatan bedah & perawatan intensif','Penunjang kehidupan / terapi radiasi'];
+const KATR=['Tidak menyebabkan risiko signifikan','Menyebabkan risiko minimal','Menyebabkan terapi tidak tepat & kesalahan diagnosis','Menyebabkan pasien/operator luka','Menyebabkan kematian pasien'];
+const KATM=['Minimal','Di bawah rata-rata','Rata-rata','Di atas rata-rata','Perlu perhatian khusus'];
+const KATI=[[-2,'-2 — insiden jauh di bawah rata-rata'],[-1,'-1 — insiden di bawah rata-rata'],[0,'0 — rata-rata / belum ada data insiden'],[1,'1 — insiden di atas rata-rata'],[2,'2 — insiden sering / berulang']];
+function isAddedUnit(u){return S.added.some(x=>x.id===u.id)}
+function invCard(u){
+ return '<div class="item" onclick="openUnit(\''+u.id+'\')" style="cursor:pointer"><div class="grow"><div class="t">'+esc(u.nama)+(isAddedUnit(u)?' <span class="badge bAdded" style="margin:0">Alat tambahan</span>':'')+'</div>'
+ +'<div class="s">'+esc(u.ruangan)+' · '+esc(u.merk)+'<br>Serial: '+esc(u.serial)+' · IPM terdekat: '+nextIpmText(u)+' · Kalibrasi: '+kalText(u)+(u.catatan?'<br>Catatan: '+esc(u.catatan):'')+'</div>'
+ +'<div class="invbtns"><button class="ghost" onclick="event.stopPropagation();openUnit(\''+u.id+'\')">Detail</button>'
+ +'<button class="ghost" onclick="event.stopPropagation();editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button>'
+ +'<button class="ghost" onclick="event.stopPropagation();printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak QR</button>'
+ +'<button class="danger" onclick="event.stopPropagation();delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button></div></div>'+badge(u)+'</div>';
 }
-function fld(l,id,v){return '<label class="f">'+l+'<input id="'+id+'" value="'+esc(v)+'"></label>'}
-function numFld(l,id,v){return '<label class="f">'+l+'<input id="'+id+'" type="number" value="'+esc(v)+'" oninput="updEm()"></label>'}
-function updEm(){const g=id=>+((document.getElementById(id)||{}).value||0);const em=g('f_F')+g('f_R')+g('f_M')+g('f_ins');const e=document.getElementById('emPreview');if(e)e.textContent=em+' → '+freqLabel(derive(em).freq)}
-function editUnit(id){V.editId=id;V.showEdit=true;render();window.scrollTo(0,document.body.scrollHeight)}
-function saveUnit(){
- const g=id=>document.getElementById(id).value.trim(),gn=id=>+document.getElementById(id).value||0;
- const em=gn('f_F')+gn('f_R')+gn('f_M')+gn('f_ins'),d=derive(em);
- const u={serial:g('f_serial')||'-',nama:g('f_nama'),merk:g('f_merk')||'-',ruangan:g('f_ruangan')||'-',katF:g('f_katF'),F:gn('f_F'),katR:g('f_katR'),R:gn('f_R'),katM:g('f_katM'),M:gn('f_M'),insiden:gn('f_ins'),em:em,freq:d.freq,interval:d.interval,start:Math.min(12,Math.max(1,gn('f_start')||1)),kal:g('f_kal')?Math.min(12,Math.max(1,gn('f_kal'))):null};
- if(!u.nama){toast('Nama alat wajib diisi.');return}
- if(V.editId){const ai=S.added.findIndex(x=>x.id===V.editId);if(ai>=0)S.added[ai]=Object.assign({},S.added[ai],u);else S.edits[V.editId]=u;V.sel=V.editId}
- else{u.id='a'+Date.now();S.added.push(u);V.sel=u.id}
- V.showEdit=false;save();render();
+function katOptions(list,curLabel,curVal){
+ let h='';
+ if(curLabel&&!list.includes(curLabel))h+='<option value="0" selected>Kategori saat ini: '+esc(curLabel)+' (nilai '+curVal+')</option>';
+ h+=list.map((l,i)=>'<option value="'+(i+1)+'" '+((curLabel===l||(!curLabel&&curVal===i+1))?'selected':'')+'>'+(i+1)+' — '+esc(l)+'</option>').join('');
+ return h;
+}
+function tambahView(){
+ const ed=V.editId?unit(V.editId):null;
+ const u=ed||{serial:'',nama:'',merk:'',ruangan:'',katF:'',F:6,katR:'',R:3,katM:'',M:3,insiden:0,start:CURM,kal:'',catatan:''};
+ const jenis=[...new Set(units().map(x=>x.nama))].sort((a,b)=>a.localeCompare(b));
+ const em=+u.F+ +u.R+ +u.M+ +u.insiden,d=derive(em);
+ const months=ipmMonths({interval:d.interval,start:+u.start||CURM});
+ let h='<div class="addstrip"><div class="grow"><b style="font-size:17px">'+(ed?'Edit alat: '+esc(ed.nama):'＋ Tambah alat baru ke daftar')+'</b>'
+  +'<div class="muted">Isi formulir di bawah. Nama/jenis dan ruangan bisa <b>dipilih dari daftar yang sudah ada</b> ('+jenis.length+' jenis · '+rooms().length+' ruangan) atau <b>diketik baru</b> bila belum ada. Nilai EM dan frekuensi IPM terhitung otomatis. Setelah disimpan, alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di browser ini.</div></div>'
+  +(ed?'<button class="ghost" onclick="openUnit(\''+ed.id+'\')">Kembali ke detail</button>':'<button class="ghost" onclick="go(\'inventaris\')">Lihat Inventaris ('+units().length+' unit)</button>')+'</div>';
+ h+='<div class="alert"><b>Mau menghapus alat?</b> Tombol merah <b>Hapus Alat</b> ada di <b>setiap kartu daftar Inventaris</b> dan di <b>detail unit</b> — berlaku untuk alat bawaan maupun alat tambahan, dengan konfirmasi dua langkah dan tombol Urungkan. <button class="chip" onclick="go(\'inventaris\')">Buka Inventaris untuk Hapus Alat</button></div>';
+ h+='<div class="addform"><b style="font-size:16px">'+(ed?'Formulir edit alat':'Formulir tambah alat')+'</b>'
+  +'<div class="muted">Tanda <span class="req">*</span> wajib diisi. Data tersimpan di browser perangkat ini (localStorage) dan ikut ekspor/impor JSON di menu Data.</div>'
+  +'<div class="formgrid">'
+  +'<label class="f">Nama / jenis alat <span class="req">*</span><small>Pilih dari '+jenis.length+' jenis yang ada, atau ketik jenis baru.</small><input id="f_nama" list="jenisList" value="'+esc(u.nama)+'" placeholder="Contoh: Defibrillator" autocomplete="off"></label>'
+  +'<datalist id="jenisList">'+jenis.map(j=>'<option value="'+esc(j)+'">').join('')+'</datalist>'
+  +'<label class="f">Merek / model<small>Boleh dikosongkan bila belum diketahui.</small><input id="f_merk" value="'+esc(u.merk==='-'?'':u.merk)+'" placeholder="Contoh: Philips HeartStart XL"></label>'
+  +'<label class="f">Nomor seri<small>Sebaiknya diisi sesuai nameplate — dipakai scan QR manual dan mencegah data ganda.</small><input id="f_serial" value="'+esc(u.serial==='-'?'':u.serial)+'" placeholder="Contoh: EZ 94018955" oninput="serialCheck()" autocomplete="off"><span class="fieldwarn" id="serialWarn"></span></label>'
+  +'<label class="f">Ruangan <span class="req">*</span><small>Pilih dari '+rooms().length+' ruangan yang ada, atau ketik ruangan baru.</small><input id="f_ruangan" list="roomList" value="'+esc(u.ruangan==='-'?'':u.ruangan)+'" placeholder="Contoh: ICU" autocomplete="off"></label>'
+  +'<datalist id="roomList">'+rooms().map(r=>'<option value="'+esc(r)+'">').join('')+'</datalist>'
+  +'<label class="f">Kategori Fungsi (F)<small>Seberapa vital fungsi alat bagi pasien.</small><select id="f_F" onchange="updEm()">'+katOptions(KATF,u.katF,+u.F)+'</select></label>'
+  +'<label class="f">Kategori Risiko (R)<small>Risiko bila alat gagal berfungsi.</small><select id="f_R" onchange="updEm()">'+katOptions(KATR,u.katR,+u.R)+'</select></label>'
+  +'<label class="f">Kategori Pemeliharaan (M)<small>Kebutuhan pemeliharaan alat.</small><select id="f_M" onchange="updEm()">'+katOptions(KATM,u.katM,+u.M)+'</select></label>'
+  +'<label class="f">Kategori Insiden<small>Riwayat insiden terkait alat sejenis.</small><select id="f_ins" onchange="updEm()">'+KATI.map(x=>'<option value="'+x[0]+'" '+(+u.insiden===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>'
+  +'<label class="f">Bulan mulai IPM<small>Bulan jadwal IPM pertama; bulan berikutnya mengikuti frekuensi EM.</small><select id="f_start" onchange="updEm()">'+MN.map((m,i)=>'<option value="'+(i+1)+'" '+(+u.start===i+1?'selected':'')+'>'+m+' 2026</option>').join('')+'</select></label>'
+  +'<label class="f">Bulan kalibrasi<small>Boleh kosong bila belum terjadwal.</small><select id="f_kal" onchange="updEm()"><option value="">— Belum terjadwal —</option>'+MN.map((m,i)=>'<option value="'+(i+1)+'" '+(+u.kal===i+1?'selected':'')+'>'+m+' 2026</option>').join('')+'</select></label>'
+  +'<label class="f full">Catatan<small>Opsional: lokasi persis, tahun pengadaan, kondisi, atau keterangan lain.</small><textarea id="f_catatan" placeholder="Contoh: Unit baru pengadaan 2026, di samping bed 3">'+esc(u.catatan||'')+'</textarea></label>'
+  +'</div>'
+  +'<div class="emcalc"><div><div class="emlab">Nilai EM otomatis</div><div class="emnum" id="emNum">'+em+'</div></div>'
+  +'<div class="emdetail grow"><span id="emPreview">EM = F '+u.F+' + R '+u.R+' + M '+u.M+' + Insiden '+u.insiden+' = <b>'+em+'</b> → frekuensi <b>'+freqLabel(d.freq)+'</b>'+(d.interval?' (interval '+d.interval+' bulan)':'')+'</span>'
+  +'<div style="margin-top:7px" id="emMonths">'+MS.map((m,i)=>'<span class="mchip '+(months.includes(i+1)?'on':'')+' '+(+u.kal===i+1?'k':'')+'">'+m+(months.includes(i+1)?' IPM':'')+(+u.kal===i+1?' K':'')+'</span>').join('')+'</div>'
+  +'<div style="font-size:12px;color:rgba(255,255,255,.9);margin-top:5px">EM ≥ 20 → T (tiap 4 bulan) · EM 15–19 → S (tiap 6 bulan) · EM 12–14 → A (1×/tahun) · EM &lt; 12 → sesuai keperluan. EM ≥ 15 masuk indikator mutu 90%.</div></div></div>'
+  +'<div class="formerr" id="formErr" role="alert"></div>'
+  +'<div class="row"><button class="addbtn" onclick="saveUnit()">'+icon(ed?'file':'plus')+(ed?'Simpan Perubahan Alat':'Simpan Alat Baru')+'</button>'
+  +'<button class="ghost" onclick="'+(ed?'openUnit(\''+ed.id+'\')':'go(\'inventaris\')')+'">Batal</button></div></div>';
+ // daftar alat tambahan
+ h+='<div class="sec">Alat tambahan di browser ini ('+S.added.length+')</div>';
+ h+=S.added.length?'<div class="list">'+S.added.map(x=>invCard(x)).join('')+'</div>'
+  :'<div class="alert">Belum ada alat tambahan. Alat yang ditambah lewat formulir di atas akan muncul di sini dan di Inventaris, lengkap dengan tombol Edit Alat, Cetak QR, dan Hapus Alat.</div>';
+ // daftar alat terhapus (bisa dipulihkan)
+ const delIds=Object.keys(S.deletedUnits||{});
+ h+='<div class="sec">Alat yang dihapus di browser ini ('+delIds.length+')</div>';
+ h+=delIds.length?'<p class="muted">Alat berikut sudah hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR. Tekan <b>Pulihkan</b> untuk mengembalikannya ke daftar (riwayat yang ikut terhapus tidak kembali). Daftar ini ikut ekspor/impor JSON, jadi alat terhapus tidak muncul lagi setelah impor.</p><div class="list">'
+   +delIds.map(id=>{const x=S.deletedUnits[id];return '<div class="item"><div class="grow"><div class="t">'+esc(x.nama)+'</div><div class="s">'+esc(x.ruangan)+' · '+esc(x.merk)+'<br>Serial: '+esc(x.serial)+' · EM '+x.em+'</div>'
+     +'<div class="invbtns"><button class="primary" onclick="restoreDeleted(\''+id+'\')">Pulihkan alat ini</button></div></div>'+badge(x)+'</div>'}).join('')+'</div>'
+  :'<div class="alert green">Tidak ada alat yang dihapus. Menghapus alat dilakukan lewat tombol merah <b>Hapus Alat</b> di daftar Inventaris atau detail unit.</div>';
+ return h;
+}
+function formVal(id){const e=document.getElementById(id);return e?e.value.trim():''}
+function katVal(id,list,oldLabel,oldVal){const e=document.getElementById(id);if(!e)return{label:oldLabel||'',val:oldVal||0};
+ const v=+e.value;if(v===0)return{label:oldLabel||'',val:oldVal||0};return{label:list[v-1]||'',val:v}}
+function serialDup(serial,excludeId){
+ const n=normCode(serial);if(!n||n==='-')return null;
+ return units().find(u=>u.id!==excludeId&&normCode(u.serial)===n)||null;
+}
+function serialCheck(){
+ const w=document.getElementById('serialWarn');if(!w)return;
+ const serial=formVal('f_serial');
+ if(!serial){w.className='fieldwarn bad';w.textContent='⚠ Nomor seri kosong — sebaiknya diisi dari nameplate alat. Bila tetap disimpan kosong, scan manual pakai serial tidak bisa.';return}
+ const dup=serialDup(serial,V.editId||'');
+ if(dup){w.className='fieldwarn bad';w.textContent='⚠ Serial ini sudah dipakai alat lain: '+dup.nama+' di '+dup.ruangan+'. Periksa lagi nameplate-nya — serial duplikat tidak bisa disimpan.';return}
+ w.className='fieldwarn ok';w.textContent='✓ Serial belum dipakai alat lain.';
+}
+function updEm(){
+ const ed=V.editId?unit(V.editId):null;
+ const F=katVal('f_F',KATF,ed?ed.katF:'',ed?+ed.F:6),R=katVal('f_R',KATR,ed?ed.katR:'',ed?+ed.R:3),
+       M=katVal('f_M',KATM,ed?ed.katM:'',ed?+ed.M:3),ins=+formVal('f_ins')||0;
+ const em=F.val+R.val+M.val+ins,d=derive(em);
+ const start=+formVal('f_start')||CURM,kal=formVal('f_kal')?+formVal('f_kal'):null;
+ const months=ipmMonths({interval:d.interval,start:start});
+ const n=document.getElementById('emNum');if(n)n.textContent=em;
+ const e=document.getElementById('emPreview');
+ if(e)e.innerHTML='EM = F '+F.val+' + R '+R.val+' + M '+M.val+' + Insiden '+ins+' = <b>'+em+'</b> → frekuensi <b>'+freqLabel(d.freq)+'</b>'+(d.interval?' (interval '+d.interval+' bulan)':'');
+ const mm=document.getElementById('emMonths');
+ if(mm)mm.innerHTML=MS.map((m,i)=>'<span class="mchip '+(months.includes(i+1)?'on':'')+' '+(kal===i+1?'k':'')+'">'+m+(months.includes(i+1)?' IPM':'')+(kal===i+1?' K':'')+'</span>').join('');
+}
+function editUnit(id){V.editId=id;V.tab='tambah';viewInNext=true;render();window.scrollTo(0,0)}
+function saveUnit(forceNoSerial){
+ const ed=V.editId?unit(V.editId):null;
+ const err=document.getElementById('formErr');
+ const fail=msg=>{if(err){err.textContent=msg;err.classList.add('show');err.scrollIntoView({behavior:'smooth',block:'center'})}toast(msg,6000)};
+ const nama=formVal('f_nama'),ruangan=formVal('f_ruangan'),serial=formVal('f_serial');
+ if(!nama)return fail('Nama / jenis alat wajib diisi. Pilih dari daftar jenis yang ada atau ketik jenis baru.');
+ if(!ruangan)return fail('Ruangan wajib diisi. Pilih dari daftar ruangan yang ada atau ketik ruangan baru.');
+ const dup=serialDup(serial,V.editId||'');
+ if(dup)return fail('Nomor seri "'+serial+'" sudah dipakai alat lain: '+dup.nama+' di '+dup.ruangan+' (serial '+dup.serial+'). Periksa nameplate alat — satu serial hanya untuk satu alat.');
+ if(!serial&&!forceNoSerial){
+  askConfirm('Nomor seri masih kosong. Alat tetap bisa disimpan dan stiker QR-nya tetap bisa dicetak (QR memakai ID internal), tetapi teknisi tidak bisa mencari alat ini dengan mengetik serial. Sebaiknya isi serial dari nameplate dulu. Tetap simpan tanpa nomor seri?','Tetap simpan tanpa serial',()=>saveUnit(true));
+  return;
+ }
+ const F=katVal('f_F',KATF,ed?ed.katF:'',ed?+ed.F:6),R=katVal('f_R',KATR,ed?ed.katR:'',ed?+ed.R:3),
+       M=katVal('f_M',KATM,ed?ed.katM:'',ed?+ed.M:3),ins=+formVal('f_ins')||0;
+ const em=F.val+R.val+M.val+ins,d=derive(em);
+ const u={serial:serial||'-',nama:nama,merk:formVal('f_merk')||'-',ruangan:ruangan,
+  katF:F.label,F:F.val,katR:R.label,R:R.val,katM:M.label,M:M.val,insiden:ins,em:em,freq:d.freq,interval:d.interval,
+  start:Math.min(12,Math.max(1,+formVal('f_start')||CURM)),kal:formVal('f_kal')?Math.min(12,Math.max(1,+formVal('f_kal'))):null,
+  catatan:formVal('f_catatan')};
+ let id;
+ if(ed){id=ed.id;const ai=S.added.findIndex(x=>x.id===id);
+  if(ai>=0)S.added[ai]=Object.assign({},S.added[ai],u);else S.edits[id]=u;
+  V.lastSavedMsg='Perubahan alat tersimpan';
+ }else{id='a'+Date.now();u.id=id;S.added.push(u);V.lastSavedMsg='Alat baru tersimpan'}
+ if(!save())return;
+ V.editId='';V.lastAddedId=id;V.sel=id;V.q=(u.serial&&u.serial!=='-')?u.serial:u.nama;V.room='semua';V.freq='semua';V.limit=30;
+ toast(V.lastSavedMsg+': '+u.nama+' ('+u.ruangan+', EM '+u.em+'). Alat sudah masuk Inventaris, Jadwal, PPM, Pengingat, dan Cetak Stiker QR.',6500);
+ go('inventaris');
+}
+function delUnit(id){
+ const u=unit(id);if(!u)return;
+ const nComp=Object.keys(S.comp).filter(k=>k.split('|')[0]===id).length;
+ const nPpm=S.ppm.filter(x=>x.unitId===id).length,nFind=S.findings.filter(x=>x.unitId===id).length,
+       nCal=S.cals.filter(x=>x.unitId===id).length;
+ const hist=(nComp||nPpm||nFind||nCal)?' Riwayat terkait di browser ini ikut terhapus: '+nComp+' realisasi, '+nPpm+' formulir PPM, '+nFind+' temuan, '+nCal+' catatan kalibrasi.':' Alat ini belum punya riwayat realisasi/PPM/temuan di browser ini.';
+ askConfirm('Hapus alat ini? '+u.nama+' — serial '+u.serial+', ruangan '+u.ruangan+', EM '+u.em+(isAddedUnit(u)?' (alat tambahan)':' (alat bawaan data awal)')+'. Alat akan hilang dari Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR di browser ini.'+hist+' Saran: ekspor backup JSON dulu di menu Data sebelum menghapus.','Lanjut hapus',()=>{
+  askConfirm('Yakin hapus permanen di browser ini? '+u.nama+' (serial '+u.serial+', '+u.ruangan+') akan dihapus beserta riwayat terkaitnya. Setelah terhapus masih ada tombol Urungkan sesaat, dan alatnya bisa dipulihkan dari menu ＋ Tambah Alat (riwayat tidak kembali).','Ya, hapus alat',()=>doDeleteUnit(id),true);
+ },true);
+}
+function doDeleteUnit(id){
+ const u=unit(id);if(!u)return;
+ const ai=S.added.findIndex(x=>x.id===id),wasAdded=ai>=0;
+ const snap={unit:Object.assign({},u),wasAdded:wasAdded,edit:S.edits[id]?Object.assign({},S.edits[id]):null,
+  comp:{},assign:{},drafts:{},
+  ppm:S.ppm.filter(x=>x.unitId===id),findings:S.findings.filter(x=>x.unitId===id),cals:S.cals.filter(x=>x.unitId===id)};
+ Object.keys(S.comp).forEach(k=>{if(k.split('|')[0]===id){snap.comp[k]=S.comp[k];delete S.comp[k]}});
+ Object.keys(S.assign).forEach(k=>{if(k.split('|')[0]===id){snap.assign[k]=S.assign[k];delete S.assign[k]}});
+ Object.keys(S.drafts).forEach(k=>{if(k.split('|')[0]===id){snap.drafts[k]=S.drafts[k];delete S.drafts[k]}});
+ S.ppm=S.ppm.filter(x=>x.unitId!==id);S.findings=S.findings.filter(x=>x.unitId!==id);S.cals=S.cals.filter(x=>x.unitId!==id);
+ if(wasAdded)S.added.splice(ai,1);
+ if(S.edits[id])delete S.edits[id];
+ if(!S.deleted.includes(id))S.deleted.push(id);
+ S.deletedUnits[id]=Object.assign({},u,{_added:wasAdded});
+ delete V.qrSel[id];
+ if(V.sel===id)V.sel='';if(V.lastAddedId===id)V.lastAddedId='';
+ V.undoDel=snap;
+ if(!save())return;
+ toast('Alat dihapus: '+u.nama+' (serial '+u.serial+', '+u.ruangan+'). Total sekarang '+units().length+' unit. Tekan Urungkan di Inventaris bila salah hapus.',7000);
+ V.tab='inventaris';render();window.scrollTo(0,0);
+}
+function undoDelete(){
+ const s=V.undoDel;if(!s)return;const id=s.unit.id;
+ S.deleted=(S.deleted||[]).filter(x=>x!==id);delete S.deletedUnits[id];
+ if(s.wasAdded&&!S.added.some(x=>x.id===id))S.added.push(Object.assign({},s.unit));
+ if(s.edit)S.edits[id]=s.edit;
+ Object.assign(S.comp,s.comp);Object.assign(S.assign,s.assign);Object.assign(S.drafts,s.drafts);
+ s.ppm.forEach(x=>{if(!S.ppm.some(y=>y.id===x.id))S.ppm.push(x)});
+ s.findings.forEach(x=>{if(!S.findings.some(y=>y.id===x.id))S.findings.push(x)});
+ s.cals.forEach(x=>{if(!S.cals.some(y=>y.id===x.id))S.cals.push(x)});
+ V.undoDel=null;V.sel=id;V.q=(s.unit.serial&&s.unit.serial!=='-')?s.unit.serial:s.unit.nama;V.room='semua';V.freq='semua';
+ if(!save())return;
+ toast('Penghapusan dibatalkan — '+s.unit.nama+' (serial '+s.unit.serial+') kembali ke daftar beserta riwayatnya.',6000);
+ render();
+}
+function restoreDeleted(id){
+ const x=(S.deletedUnits||{})[id];if(!x)return;
+ S.deleted=(S.deleted||[]).filter(d=>d!==id);delete S.deletedUnits[id];
+ if(x._added&&!S.added.some(a=>a.id===id)){const u=Object.assign({},x);delete u._added;S.added.push(u)}
+ if(V.undoDel&&V.undoDel.unit.id===id)V.undoDel=null;
+ if(!save())return;
+ toast('Alat dipulihkan ke daftar: '+x.nama+' (serial '+x.serial+', '+x.ruangan+'). Riwayat yang ikut terhapus tidak kembali.',6000);
+ render();
 }
 function openUnit(id){V.sel=id;V.histUnit=id;if(V.tab!=='inventaris')V.tab='inventaris';render();setTimeout(()=>{const e=document.getElementById('unitDetail');if(e)e.scrollIntoView({behavior:'smooth'})},60)}
 function unitDetail(u){
  if(!u)return'';const im=ipmMonths(u),fam=famOf(u.nama);
  const ppms=S.ppm.filter(p=>p.unitId===u.id),cals=S.cals.filter(c=>c.unitId===u.id),finds=S.findings.filter(f=>f.unitId===u.id);
  return '<div class="detail" id="unitDetail"><div class="row"><div class="grow"><b style="font-size:17px">'+esc(u.nama)+'</b><div class="muted">'+esc(u.ruangan)+' · '+esc(u.merk)+' · Serial '+esc(u.serial)+'<br>Keluarga checklist: <b>'+(fam?esc(fam.name):'belum terpetakan')+'</b></div></div>'
- +'<button class="ghost" onclick="editUnit(\''+u.id+'\')">Edit</button><button class="ghost" onclick="printLabel(\''+u.id+'\')">Cetak stiker QR</button><button class="ghost" onclick="downloadLabelPng(\''+u.id+'\')">Unduh PNG label</button><button class="chip" onclick="V.sel=\'\';render()">Tutup</button></div>'
+ +'<button class="primary" onclick="editUnit(\''+u.id+'\')">'+icon('file')+' Edit Alat</button><button class="ghost" onclick="printLabel(\''+u.id+'\')">'+icon('qr')+' Cetak stiker QR</button><button class="ghost" onclick="downloadLabelPng(\''+u.id+'\')">Unduh PNG label</button><button class="danger" onclick="delUnit(\''+u.id+'\')" aria-label="Hapus alat '+esc(u.nama)+' serial '+esc(u.serial)+'">'+icon('alert')+' Hapus Alat</button><button class="chip" onclick="V.sel=\'\';render()">Tutup</button></div>'
+ +(isAddedUnit(u)?'<p style="margin:10px 0 0"><span class="badge bAdded" style="margin:0">Alat tambahan</span> <span class="muted">ditambahkan lewat menu ＋ Tambah Alat di browser ini</span></p>':'')
+ +(u.catatan?'<div class="alert green"><b>Catatan:</b> '+esc(u.catatan)+'</div>':'')
  +'<div class="grid" style="margin-top:12px">'+[['Fungsi',u.F],['Risiko',u.R],['Pemeliharaan',u.M],['Insiden',u.insiden],['Nilai EM',u.em]].map(x=>'<div class="card"><div class="num">'+x[1]+'</div><div class="lab">'+x[0]+'</div></div>').join('')+'</div>'
  +'<p class="muted"><b>'+freqLabel(u.freq)+'</b> · EM = '+u.F+' + '+u.R+' + '+u.M+' + '+u.insiden+' = <b>'+u.em+'</b><br>'+esc(u.katF)+' · '+esc(u.katR)+' · '+esc(u.katM)+'</p>'
  +'<div>'+MS.map((m,i)=>'<span class="mchip '+(im.includes(i+1)?'on':'')+' '+(+u.kal===i+1?'k':'')+'">'+m+(im.includes(i+1)?' IPM':'')+(+u.kal===i+1?' K':'')+'</span>').join('')+'</div>'
@@ -1434,7 +1677,7 @@ function dataView(){
  +'ekspor backup terakhir: <b>'+(lastExport()?fmtDateId(lastExport().slice(0,10)):'belum pernah')+'</b>.</p>'
  +backupAlertHtml()
  +'<div class="alert">Versi statis menyimpan semua perubahan di <b>localStorage browser ini</b>: '+Object.keys(S.comp).length+' realisasi, '+S.ppm.length+' formulir PPM, '
- +S.findings.length+' temuan, '+S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit. Data <b>tidak tersinkron</b> antar HP/teknisi dan bisa hilang bila cache browser dibersihkan — ekspor JSON secara berkala (termasuk foto bukti). Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
+ +S.findings.length+' temuan, '+S.ppm.reduce((a,x)=>a+((x.photos||[]).length),0)+' foto bukti, '+S.added.length+' unit tambahan, '+Object.keys(S.edits).length+' unit diedit, '+(S.deleted||[]).length+' unit dihapus (ikut ekspor/impor, bisa dipulihkan di menu ＋ Tambah Alat). Data <b>tidak tersinkron</b> antar HP/teknisi dan bisa hilang bila cache browser dibersihkan — ekspor JSON secara berkala (termasuk foto bukti). Ukuran data lokal saat ini ±'+storageMB()+' MB dari batas browser ±5 MB.</div>'
  +'<div class="row" style="margin-top:13px"><button class="primary" onclick="exportJson()">Ekspor data JSON (backup)</button>'
  +'<label class="ghost filelabel">Impor data JSON<input type="file" accept="application/json,.json" onchange="importJson(this)" aria-label="Impor data JSON"></label>'
  +'<button class="danger" onclick="resetData()">Reset data lokal</button></div>'
@@ -1449,7 +1692,7 @@ function importJson(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
   catch(e){toast('Impor gagal: file bukan backup JSON web ini ('+e.message+'). Pilih file hasil Ekspor data JSON dari menu Data.',8000)}};
  r.onerror=()=>toast('Impor gagal: file tidak bisa dibaca. Coba salin ulang file backup-nya lalu impor lagi.',8000);
  r.readAsText(f);inp.value=''}
-function resetData(){askConfirm('Reset SEMUA data lokal (realisasi, PPM, temuan, edit unit, template)? Data awal 656 unit tetap ada. Tindakan ini tidak bisa dibatalkan.','Lanjut reset',()=>{askConfirm('Yakin? Sebaiknya ekspor JSON dulu sebagai backup.','Ya, reset semua',()=>{S=defState();save();toast('Data lokal sudah direset.');go('dash')},true)},true)}
+function resetData(){askConfirm('Reset SEMUA data lokal (realisasi, PPM, temuan, edit unit, alat tambahan, alat terhapus, template)? Data awal 656 unit kembali utuh (alat bawaan yang sempat dihapus muncul lagi). Tindakan ini tidak bisa dibatalkan.','Lanjut reset',()=>{askConfirm('Yakin? Sebaiknya ekspor JSON dulu sebagai backup.','Ya, reset semua',()=>{S=defState();save();toast('Data lokal sudah direset.');go('dash')},true)},true)}
 // ---------- Scan QR alat + foto bukti PPM ----------
 const scriptCache={};
 function loadScriptOnce(src){if(scriptCache[src])return scriptCache[src];
@@ -1723,20 +1966,20 @@ function qrLabelView(){
   +'<div class="row" style="margin-top:12px">'
   +'<button class="chip '+(V.qrEm15?'on':'')+'" onclick="V.qrEm15=!V.qrEm15;V.limit=60;render()">Hanya EM ≥ 15</button>'
   +'<span class="muted">Ukuran label:</span>'
-  +'<button class="chip '+(V.qrSize==='sedang'?'on':'')+'" onclick="V.qrSize=\'sedang\';render()">Sedang · 3 per baris A4</button>'
-  +'<button class="chip '+(V.qrSize==='besar'?'on':'')+'" onclick="V.qrSize=\'besar\';render()">Besar · 2 per baris A4</button>'
+  +'<button class="chip '+(V.qrSize==='kecil'?'on':'')+'" onclick="V.qrSize=\'kecil\';render()">Kecil (bawaan) · 50×30 mm · ±24/lembar A4</button>'
+  +'<button class="chip '+(V.qrSize==='sedang'?'on':'')+'" onclick="V.qrSize=\'sedang\';render()">Sedang · 62×40 mm · ±18/lembar A4</button>'
   +'<button class="chip" onclick="V.qrQ=\'\';V.qrRoom=\'semua\';V.qrMonth=\'semua\';V.qrEm15=false;V.limit=60;render()">Reset filter</button></div>'
   +'<div class="qractions"><span class="qrselinfo">'+list.length+' unit hasil filter · '+sel.length+' dipilih</span>'
   +'<button class="ghost" onclick="qrSelectFiltered()" '+(list.length?'':'disabled')+'>Pilih semua hasil filter</button>'
   +'<button class="ghost" onclick="qrClearSel()" '+(sel.length?'':'disabled')+'>Kosongkan pilihan</button>'
   +'<button class="primary" onclick="printQrSelected()" '+(sel.length?'':'disabled')+'>'+icon('printer')+' Cetak A4 ('+sel.length+' label)</button>'
   +'<button class="ghost" onclick="downloadLabelsPng()" '+(sel.length?'':'disabled')+'>Unduh PNG massal ('+sel.length+')</button></div>'
-  +'<p class="muted" style="margin:10px 0 0">Cetak memakai kertas A4 hitam-putih pun terbaca: QR besar, nama alat, serial, ruangan, EM, IPM terdekat, dan bulan kalibrasi. '
-  +'Unduh PNG massal membuat lembar gambar berisi label terpilih (maksimal 24 label per file; pilihan lebih banyak dipecah beberapa file). '
+  +'<p class="muted" style="margin:10px 0 0">Ukuran bawaan <b>Kecil 50×30 mm</b> (QR ±23 mm, muat ±24 label per lembar A4, garis potong putus-putus) — ringkas untuk ditempel di alat dan tetap terbaca scan HP. Cetak A4 hitam-putih pun terbaca: nama alat, serial, ruangan, EM, IPM terdekat, dan bulan kalibrasi. '
+  +'Unduh PNG massal membuat lembar gambar berisi label terpilih (ukuran Kecil maksimal 24 label per file; pilihan lebih banyak dipecah beberapa file). '
   +'Untuk ratusan label, Cetak A4 / Simpan PDF lebih rapi daripada banyak file PNG.</p></div>';
- h+='<div class="sec">Pratinjau label'+(sel.length?' terpilih':' contoh dari hasil filter')+'</div>';
+ h+='<div class="sec">Pratinjau label '+(V.qrSize==='kecil'?'Kecil 50×30 mm · QR 23 mm · ±24 label/lembar A4':'Sedang 62×40 mm · QR 32 mm · ±18 label/lembar A4')+(sel.length?' (terpilih)':' (contoh dari hasil filter)')+'</div>';
  if(preview.length){
-  h+='<div class="qrpreview '+(V.qrSize==='besar'?'besar':'')+'">'+preview.map(u=>labelHtml(u)).join('')+'</div>'
+  h+='<div class="qrpreview '+V.qrSize+'">'+preview.map(u=>labelHtml(u)).join('')+'</div>'
    +(sel.length>preview.length?'<p class="muted">Menampilkan '+preview.length+' dari '+sel.length+' label terpilih pada pratinjau — semuanya tetap ikut tercetak/terunduh.</p>':'')
    +(!sel.length?'<p class="muted">Ini contoh tampilan label. Centang unit di daftar bawah (atau Pilih semua hasil filter) untuk mencetaknya.</p>':'');
  }else h+='<div class="alert">Tidak ada unit yang cocok dengan filter ini. Longgarkan pencarian, ruangan, bulan, atau matikan filter EM ≥ 15.</div>';
@@ -1763,9 +2006,9 @@ async function printQrSelected(){
  if(V.qrMonth!=='semua')f.push('jadwal '+MN[V.qrMonth-1]+' 2026');if(V.qrEm15)f.push('EM ≥ 15');
  doPrint('<h2>Stiker QR Alat Kesehatan MHKN ('+sel.length+' label)</h2>'
   +'<p>Mayapada Hospital Kuningan · FMS/Biomedis'+(f.length?' · '+esc(f.join(' · ')):'')
-  +' · dicetak '+esc(fmtDateId(today()))+'. Gunting mengikuti kotak, tempel di alat. Teknisi men-scan QR dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.'
+  +' · dicetak '+esc(fmtDateId(today()))+' · ukuran '+(V.qrSize==='kecil'?'Kecil 50×30 mm (±24 label/lembar A4)':'Sedang 62×40 mm (±18 label/lembar A4)')+'. Gunting mengikuti garis putus-putus, tempel di alat. Teknisi men-scan QR dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.'
   +(ok?'':' <b>QR gagal dimuat (perlu internet) — label tercetak teks saja; ketik serial/kode saat scan.</b>')+'</p>'
-  +'<div class="labelgrid '+(V.qrSize==='besar'?'besar':'')+'">'+sel.map(u=>labelHtml(u)).join('')+'</div>');
+  +'<div class="labelgrid '+V.qrSize+'">'+sel.map(u=>labelHtml(u)).join('')+'</div>');
 }
 function downloadBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
@@ -1791,31 +2034,30 @@ function wrapCanvas(ctx,text,maxW,maxLines){
  return lines;
 }
 function labelCanvas(u){
- const W=1080,H=620,c=document.createElement('canvas');c.width=W;c.height=H;
+ const kecil=V.qrSize!=='sedang';
+ const W=kecil?1000:1240,H=kecil?600:800,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');
  x.fillStyle='#fff';x.fillRect(0,0,W,H);
- x.strokeStyle='#111';x.lineWidth=5;x.strokeRect(4,4,W-8,H-8);
- x.fillStyle='#065f46';x.fillRect(4,4,W-8,58);
- x.fillStyle='#fff';x.font='800 27px Arial';x.textBaseline='middle';
- x.fillText('MAYAPADA HOSPITAL KUNINGAN · FMS/BIOMEDIS',30,35);
- drawQrOn(x,u,28,86,452);
- const tx=512,tw=W-tx-30;let y=104;x.textBaseline='alphabetic';
- x.fillStyle='#065f46';x.font='800 24px Arial';x.fillText('PPM ALAT KESEHATAN MHKN',tx,y);y+=14;
- x.fillStyle='#111';x.font='800 46px Arial';
- wrapCanvas(x,u.nama,tw,2).forEach(l=>{y+=50;x.fillText(l,tx,y)});y+=16;
- x.font='400 31px Arial';
- wrapCanvas(x,u.ruangan+' · '+u.merk,tw,2).forEach(l=>{y+=38;x.fillText(l,tx,y)});y+=14;
- x.font='400 28px Arial';y+=34;x.fillText('Serial:',tx,y);
- let sfs=34;x.font='800 '+sfs+'px Arial';
+ x.strokeStyle='#777';x.lineWidth=3;x.setLineDash([14,10]);x.strokeRect(4,4,W-8,H-8);x.setLineDash([]);
+ x.fillStyle='#065f46';x.fillRect(4,4,W-8,kecil?34:44);
+ const qr=kecil?460:640;
+ drawQrOn(x,u,kecil?26:34,(H-qr)/2,qr);
+ const tx=(kecil?26:34)+qr+(kecil?34:44),tw=W-tx-26;let y=kecil?86:112;x.textBaseline='alphabetic';
+ x.fillStyle='#065f46';x.font='800 '+(kecil?25:31)+'px Arial';x.fillText('MHKN · FMS/BIOMEDIS',tx,y);y+=10;
+ x.fillStyle='#111';x.font='800 '+(kecil?44:54)+'px Arial';
+ wrapCanvas(x,u.nama,tw,2).forEach(l=>{y+=kecil?48:58;x.fillText(l,tx,y)});y+=12;
+ x.font='400 '+(kecil?31:38)+'px Arial';
+ wrapCanvas(x,u.ruangan+' · '+u.merk,tw,1).forEach(l=>{y+=kecil?38:46;x.fillText(l,tx,y)});y+=10;
+ x.font='400 '+(kecil?28:34)+'px Arial';y+=kecil?34:42;x.fillText('Serial:',tx,y);
+ let sfs=kecil?36:44;x.font='800 '+sfs+'px Arial';
  while(sfs>21&&wrapCanvas(x,u.serial,tw,2).some(l=>x.measureText(l).width>tw)){sfs-=2;x.font='800 '+sfs+'px Arial'}
- wrapCanvas(x,u.serial,tw,2).forEach(l=>{y+=40;x.fillText(l,tx,y)});y+=12;
- x.font='700 30px Arial';y+=38;
- x.fillText('EM '+u.em+' · '+freqLabel(u.freq),tx,y);y+=40;
- x.font='400 29px Arial';
- x.fillText('IPM terdekat: '+nextIpmText(u),tx,y);y+=38;
- x.fillText('Kalibrasi: '+kalText(u),tx,y);
- x.fillStyle='#333';x.font='400 24px Arial';
- x.fillText('Scan QR untuk buka PPM · Kode: '+u.id,30,H-26);
+ wrapCanvas(x,u.serial,tw,2).forEach(l=>{y+=kecil?42:50;x.fillText(l,tx,y)});y+=10;
+ x.font='700 '+(kecil?30:37)+'px Arial';y+=kecil?38:46;
+ x.fillText('EM '+u.em+' · '+freqLabel(u.freq),tx,y);y+=kecil?40:48;
+ x.font='400 '+(kecil?29:36)+'px Arial';
+ x.fillText('IPM '+(ipmMonths(u).length?MS[(ipmMonths(u).find(m=>m>=CURM)||ipmMonths(u)[0])-1]:'—')+' · Kal '+(u.kal?MS[+u.kal-1]:'—')+'</span>',tx,y);
+ x.fillStyle='#333';x.font='400 '+(kecil?23:28)+'px Arial';
+ x.fillText('Scan QR untuk buka PPM · '+u.id,tx,H-(kecil?30:38));
  return c;
 }
 async function downloadLabelPng(id){
@@ -1823,14 +2065,14 @@ async function downloadLabelPng(id){
  const ok=await ensureQrLib();
  try{const blob=await canvasBlob(labelCanvas(u));
   downloadBlob('Stiker-QR-'+fileSlug(u.nama)+'-'+fileSlug(u.serial)+'.png',blob);
-  toast('PNG label '+u.nama+' diunduh.'+(ok?'':' QR gagal dimuat — PNG berisi teks saja.'));
+  toast('PNG label '+u.nama+' diunduh (ukuran '+(V.qrSize==='sedang'?'Sedang 62×40 mm':'Kecil 50×30 mm')+').'+(ok?'':' QR gagal dimuat — PNG berisi teks saja.'));
  }catch(e){toast('Unduh PNG gagal: '+e.message+'. Coba Cetak A4 lalu Simpan PDF.',7000)}
 }
 async function downloadLabelsPng(){
  const sel=qrSelectedUnits();
  if(!sel.length){toast('Belum ada label dipilih. Centang unitnya atau tekan Pilih semua hasil filter.');return}
  const ok=await ensureQrLib();
- const cols=V.qrSize==='besar'?2:3,perFile=V.qrSize==='besar'?12:24;
+ const cols=3,perFile=V.qrSize==='sedang'?18:24;
  const chunks=[];for(let i=0;i<sel.length;i+=perFile)chunks.push(sel.slice(i,i+perFile));
  if(chunks.length>4){askConfirm('Pilihan '+sel.length+' label akan diunduh sebagai '+chunks.length+' file PNG. Browser bisa memblokir unduhan beruntun — untuk jumlah sebesar ini Cetak A4/Simpan PDF lebih rapi. Lanjutkan unduh PNG?','Ya, unduh PNG',()=>doDownloadLabelsPng(sel,chunks,cols,ok));return}
  doDownloadLabelsPng(sel,chunks,cols,ok);
@@ -1839,11 +2081,12 @@ async function doDownloadLabelsPng(sel,chunks,cols,ok){
  try{
   for(let i=0;i<chunks.length;i++){
    const part=chunks[i],rows=Math.ceil(part.length/cols),gap=24;
+   const lw=V.qrSize==='sedang'?1240:1000,lh=V.qrSize==='sedang'?800:600;
    const sheet=document.createElement('canvas');
-   sheet.width=cols*1080+(cols+1)*gap;sheet.height=rows*620+(rows+1)*gap;
+   sheet.width=cols*lw+(cols+1)*gap;sheet.height=rows*lh+(rows+1)*gap;
    const x=sheet.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sheet.width,sheet.height);
    part.forEach((u,j)=>{const lc=labelCanvas(u);
-    x.drawImage(lc,gap+(j%cols)*(1080+gap),gap+Math.floor(j/cols)*(620+gap))});
+    x.drawImage(lc,gap+(j%cols)*(lw+gap),gap+Math.floor(j/cols)*(lh+gap))});
    const blob=await canvasBlob(sheet);
    downloadBlob('Stiker-QR-MHKN-'+today()+(chunks.length>1?'-'+(i+1)+'-dari-'+chunks.length:'')+'.png',blob);
    if(i<chunks.length-1)await new Promise(r=>setTimeout(r,450));
@@ -1852,12 +2095,11 @@ async function doDownloadLabelsPng(sel,chunks,cols,ok){
  }catch(e){toast('Unduh PNG massal gagal: '+e.message+'. Coba kurangi pilihan atau Cetak A4/Simpan PDF.',8000)}
 }
 function labelHtml(u,extra){const svg=qrSvg(u);return '<div class="plabel">'+(svg?'<div class="qr">'+svg+'</div>':'')
- +'<div class="ltext"><div class="lh">Mayapada Hospital Kuningan · FMS/Biomedis</div>'
- +'<div class="lnama">'+esc(u.nama)+'</div>'+esc(u.ruangan)+' · '+esc(u.merk)
- +'<br>Serial: <span class="lserial">'+esc(u.serial)+'</span>'
- +'<br>EM '+u.em+' · '+esc(freqLabel(u.freq))
- +'<br>IPM terdekat: '+nextIpmText(u)+'<br>Kalibrasi: '+kalText(u)
- +'<div class="lfoot">Scan QR untuk buka PPM · Kode: '+esc(u.id)+'</div>'+(extra||'')+'</div></div>'}
+ +'<div class="ltext"><div class="lh">MHKN · FMS/Biomedis</div>'
+ +'<div class="lnama">'+esc(u.nama)+'</div><span class="lroom">'+esc(u.ruangan)+' · '+esc(u.merk)+'</span>'
+ +'<br><span class="lserial">'+esc(u.serial)+'</span>'
+ +'<br><span class="lem">EM'+u.em+' '+esc(u.freq)+' · IPM '+(ipmMonths(u).length?MS[(ipmMonths(u).find(m=>m>=CURM)||ipmMonths(u)[0])-1]:'—')+' · Kal '+(u.kal?MS[+u.kal-1]:'—')
+ +'<div class="lfoot">Scan QR untuk buka PPM · '+esc(u.id)+'</div>'+(extra||'')+'</div></div>'}
 let printDialogFired=false;
 window.addEventListener('beforeprint',()=>{printDialogFired=true});
 function showPrintFallback(what){
@@ -1883,12 +2125,12 @@ function invokePrint(what){
  },30));
 }
 function doPrint(html){document.getElementById('printArea').innerHTML=html;invokePrint('Dokumen label/formulir ini')}
-async function printLabel(id){const u=unit(id);if(!u)return;const ok=await ensureQrLib();doPrint('<h2>Stiker QR — '+esc(u.nama)+(ok?'':' (QR gagal dimuat — label teks saja, ketik serial/kode saat scan)')+'</h2><p>Tempel di alat. Teknisi men-scan QR ini dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.</p><div class="labelgrid '+(V.qrSize==='besar'?'besar':'')+'">'+labelHtml(u)+'</div>')}
+async function printLabel(id){const u=unit(id);if(!u)return;const ok=await ensureQrLib();doPrint('<h2>Stiker QR — '+esc(u.nama)+(ok?'':' (QR gagal dimuat — label teks saja, ketik serial/kode saat scan)')+'</h2><p>Ukuran '+(V.qrSize==='kecil'?'Kecil 50×30 mm':'Sedang 62×40 mm')+'. Gunting mengikuti garis putus-putus, tempel di alat. Teknisi men-scan QR ini dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.</p><div class="labelgrid '+V.qrSize+'">'+labelHtml(u)+'</div>')}
 async function printLabelsMonth(){
  const list=tasks(V.month).filter(t=>t.type==='IPM');
  const ok=await ensureQrLib();
- doPrint('<h2>Stiker QR PPM '+MN[V.month-1]+' 2026 ('+list.length+' label)</h2><p>Jadwal IPM/PPM bulan ini — tempelkan di alat, tulis tanggal &amp; pelaksana. QR pada label di-scan dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.'+(ok?'':' <b>QR gagal dimuat (perlu internet) — label tercetak teks saja; ketik serial/kode saat scan.</b>')+'</p><div class="labelgrid '+(V.qrSize==='besar'?'besar':'')+'">'
- +list.map(t=>labelHtml(t.u,'<br>Tanggal PPM: __________<br>Pelaksana: __________')).join('')+'</div>');
+ doPrint('<h2>Stiker QR PPM '+MN[V.month-1]+' 2026 ('+list.length+' label)</h2><p>Jadwal IPM/PPM bulan ini — tempelkan di alat, tulis tanggal &amp; pelaksana. QR pada label di-scan dari menu Scan QR Alat untuk membuka formulir PPM unit tersebut.'+(ok?'':' <b>QR gagal dimuat (perlu internet) — label tercetak teks saja; ketik serial/kode saat scan.</b>')+'</p><div class="labelgrid '+V.qrSize+'">'
+ +list.map(t=>labelHtml(t.u,'<br>Tgl PPM: ________ · Pelaksana: ________')).join('')+'</div>');
 }
 function ppmPrintHtml(p,u){
  return '<h2>Formulir PPM Alat Kesehatan — MHKN</h2><p>Mayapada Hospital Kuningan · FMS/Biomedis · checklist generik, bukan pengganti manual pabrikan/SPO/kalibrasi resmi.</p>'
@@ -2471,7 +2713,7 @@ function cetakView(){
 }
 
 // ---------- Versi, pengingat backup, kualitas data, bantuan ----------
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 const APP_UPDATED='16 Desember 2026';
 const EXPORT_KEY='ipm-ppm-mhkn-last-export';
 function lastExport(){try{return localStorage.getItem(EXPORT_KEY)||''}catch(e){return ''}}
@@ -2557,11 +2799,12 @@ function bantuanView(){
   +step(5,'Tanda tangan lalu Selesai & kunci PPM','Isi nama pelaksana dan verifikator ruangan, gambar tanda tangan, lalu tekan Selesai & kunci PPM. Realisasi IPM bulan itu otomatis tercatat selesai dan temuan dibuat dari item yang gagal.')
   +'</div>'
   +'<div class="sec">Alur admin: pantau, rekap, laporkan</div><div class="list">'
-  +step(1,'Buka Pengingat','Lihat yang jatuh tempo bulan ini, terlambat, kalibrasi terdekat, temuan kritis, alat tag-out, dan draft menggantung. Badge merah menunjukkan jumlah yang perlu perhatian.')
-  +step(2,'Kirim Rekap Mingguan','Di menu Pengingat, teks rekap siap disalin/dibagikan ke WhatsApp atau diunduh .txt. Rekap otomatis juga dikirim Muse tiap Senin pagi ke chat Selamet berdasarkan jadwal.')
-  +step(3,'Cetak stiker QR alat','Menu Cetak Stiker QR: saring per ruangan/bulan jadwal/EM ≥ 15 (misalnya MCU bulan Desember), centang unitnya atau Pilih semua hasil filter, periksa pratinjau, lalu Cetak A4 massal atau Unduh PNG. Ukuran Sedang = 3 label per baris, Besar = 2 per baris untuk alat kecil yang butuh QR lebih besar.')
-  +step(4,'Cetak hasil untuk laporan','Menu Cetak Hasil: Laporan Bulanan, Hasil PPM per Unit, Rekap Tahunan, Laporan per Ruangan, dan Laporan per Teknisi. Atur filter, periksa pratinjau A4, lalu Cetak/Simpan PDF, unduh HTML mandiri, atau unduh Excel.')
-  +step(5,'Tindak lanjuti temuan','Menu Temuan: tetapkan penanggung jawab dan target selesai. Alat dengan temuan kritis terbuka wajib tag-out sampai temuan ditutup dan diverifikasi ulang.')
+  +step(1,'Tambah / edit / hapus alat','Alat baru belum ada di daftar? Buka menu <b>＋ Tambah Alat</b> (kartu aksi cepat dashboard, tab atas, sheet Menu HP, atau tombol besar di kepala Inventaris), isi nama/jenis, serial, ruangan, dan kategori EM — nilai EM dan frekuensi IPM terhitung otomatis, lalu Simpan. Alat langsung masuk Inventaris, Jadwal, PPM, Pengingat, laporan, dan Cetak Stiker QR; setelah simpan ada tawaran cetak stiker QR-nya. <b>Edit Alat</b> dan tombol merah <b>Hapus Alat</b> ada di setiap kartu daftar Inventaris dan di detail unit (alat bawaan maupun tambahan), dengan konfirmasi dua langkah dan tombol Urungkan; alat terhapus bisa dipulihkan dari menu ＋ Tambah Alat.')
+  +step(2,'Buka Pengingat','Lihat yang jatuh tempo bulan ini, terlambat, kalibrasi terdekat, temuan kritis, alat tag-out, dan draft menggantung. Badge merah menunjukkan jumlah yang perlu perhatian.')
+  +step(3,'Kirim Rekap Mingguan','Di menu Pengingat, teks rekap siap disalin/dibagikan ke WhatsApp atau diunduh .txt. Rekap otomatis juga dikirim Muse tiap Senin pagi ke chat Selamet berdasarkan jadwal.')
+  +step(4,'Cetak stiker QR alat','Menu Cetak Stiker QR: saring per ruangan/bulan jadwal/EM ≥ 15 (misalnya MCU bulan Desember), centang unitnya atau Pilih semua hasil filter, periksa pratinjau, lalu Cetak A4 massal atau Unduh PNG. Ukuran bawaan Kecil 50×30 mm (QR ±23 mm, ±24 label per lembar A4) agar ringkas ditempel di alat; pilihan Sedang 62×40 mm (±18 per lembar) bila butuh lebih besar.')
+  +step(5,'Cetak hasil untuk laporan','Menu Cetak Hasil: Laporan Bulanan, Hasil PPM per Unit, Rekap Tahunan, Laporan per Ruangan, dan Laporan per Teknisi. Atur filter, periksa pratinjau A4, lalu Cetak/Simpan PDF, unduh HTML mandiri, atau unduh Excel.')
+  +step(6,'Tindak lanjuti temuan','Menu Temuan: tetapkan penanggung jawab dan target selesai. Alat dengan temuan kritis terbuka wajib tag-out sampai temuan ditutup dan diverifikasi ulang.')
   +'</div>'
   +'<div class="sec">Arti status</div><div class="grid">'
   +card('✓ Laik operasi','Alat aman dan boleh digunakan.')
@@ -2839,16 +3082,18 @@ shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12
 badge:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
 bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/>',
 help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9.8-.9 1.7"/><path d="M12 17.2v.3"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
 printer:'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>'};
 function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
-const TABICON={dash:'grid',pengingat:'bell',inventaris:'box',jadwal:'cal',ppm:'clip',temuan:'alert',evaluasi:'target',cetak:'printer',qrlabel:'qr',bantuan:'help',template:'file',data:'db'};
+const TABICON={dash:'grid',pengingat:'bell',inventaris:'box',tambah:'plus',jadwal:'cal',ppm:'clip',temuan:'alert',evaluasi:'target',cetak:'printer',qrlabel:'qr',bantuan:'help',template:'file',data:'db'};
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ipm-ppm-theme',t)}catch(e){}}
 function navBadge(n){return n?'<span class="navbadge" aria-label="'+n+' perlu perhatian">'+(n>99?'99+':n)+'</span>':''}
-function openMenu(){const urg=reminderData().urgent;openModal('<h3>Menu</h3><div class="menugrid">'+TABS.map(t=>'<button class="'+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="closeModal();go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]+(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('')+'</div>')}
-const TABS=[['dash','Dashboard'],['pengingat','Pengingat'],['inventaris','Inventaris'],['jadwal','Jadwal & Realisasi'],['ppm','PPM & Checklist'],['temuan','Temuan'],['evaluasi','Evaluasi Mutu'],['cetak','Cetak Hasil'],['qrlabel','Cetak Stiker QR'],['bantuan','Bantuan'],['template','Template'],['data','Data']];
+function openMenu(){const urg=reminderData().urgent;openModal('<h3>Menu</h3><div class="menugrid">'+TABS.map(t=>'<button class="'+(t[0]==='tambah'?'addmenu ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="closeModal();go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]+(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('')+'</div>')}
+const TABS=[['dash','Dashboard'],['pengingat','Pengingat'],['inventaris','Inventaris'],['tambah','＋ Tambah Alat'],['jadwal','Jadwal & Realisasi'],['ppm','PPM & Checklist'],['temuan','Temuan'],['evaluasi','Evaluasi Mutu'],['cetak','Cetak Hasil'],['qrlabel','Cetak Stiker QR'],['bantuan','Bantuan'],['template','Template'],['data','Data']];
 const PAGEHEAD={
  pengingat:['Pengingat & Rekap Mingguan','Yang jatuh tempo, terlambat, kalibrasi terdekat, temuan kritis, dan teks rekap siap kirim.'],
- inventaris:['Inventaris Alat Kesehatan','656 unit · 122 jenis · 28 ruangan. Cari, saring, tambah, atau edit unit dan nilai EM-nya.'],
+ inventaris:['Inventaris Alat Kesehatan','Cari, saring, tambah, edit, atau hapus alat dan nilai EM-nya.'],
+ tambah:['＋ Tambah Alat','Masukkan alat baru ke daftar, edit alat yang ada, pulihkan alat terhapus — EM dan jadwal terhitung otomatis.'],
  jadwal:['Jadwal & Realisasi','Rencana IPM dan kalibrasi per bulan 2026 beserta centang realisasinya.'],
  ppm:['PPM & Checklist','Daftar kerja PPM dari jadwal, formulir checklist per keluarga alat, foto bukti, dan tanda tangan.'],
  ppmform:['Formulir PPM','Isi checklist, foto bukti, dan tanda tangan. Draft tersimpan otomatis di browser ini.'],
@@ -2861,6 +3106,11 @@ const PAGEHEAD={
  data:['Data & Backup','Ekspor/impor JSON, panel kualitas data, dan info versi web.']};
 function pageHeadHtml(){
  const p=PAGEHEAD[V.tab];if(!p)return '';
+ if(V.tab==='inventaris'||V.tab==='tambah'){
+  const us=units();
+  return '<div class="pagehead"><span class="phicon">'+icon(TABICON[V.tab]||'grid')+'</span><div><h2>'+p[0]+'</h2><p>'+us.length+' unit · '+new Set(us.map(u=>u.nama)).size+' jenis · '+rooms().length+' ruangan'
+   +(S.added.length?' · '+S.added.length+' alat tambahan':'')+((S.deleted||[]).length?' · '+S.deleted.length+' alat dihapus di browser ini':'')+'. '+p[1]+'</p></div></div>';
+ }
  const ic=TABICON[V.tab==='ppmform'?'ppm':V.tab]||'grid';
  return '<div class="pagehead"><span class="phicon">'+icon(ic)+'</span><div><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div></div>';
 }
@@ -2882,10 +3132,10 @@ function animateCounts(){
  });
 }
 let viewInNext=false;
-function go(tab){V.tab=tab;V.limit=tab==='qrlabel'?60:tab==='jadwal'||tab==='ppm'?40:30;viewInNext=true;render();window.scrollTo(0,0)}
+function go(tab){if(tab==='tambah')V.editId='';V.tab=tab;V.limit=tab==='qrlabel'?60:tab==='jadwal'||tab==='ppm'?40:30;viewInNext=true;render();window.scrollTo(0,0)}
 function render(focusId){
  const urg=reminderData().urgent;
- document.getElementById('tabs').innerHTML=TABS.map(t=>'<button class="tab '+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]
+ document.getElementById('tabs').innerHTML=TABS.map(t=>'<button class="tab '+(t[0]==='tambah'?'addtab ':'')+((V.tab===t[0]||(V.tab==='ppmform'&&t[0]==='ppm'))?'on':'')+'" onclick="go(\''+t[0]+'\')">'+icon(TABICON[t[0]])+t[1]
   +(t[0]==='pengingat'?navBadge(urg):t[0]==='temuan'&&S.findings.some(f=>f.status==='terbuka')?' ('+S.findings.filter(f=>f.status==='terbuka').length+')':'')+'</button>').join('');
  const bn=[['dash','Dashboard','grid'],['inventaris','Inventaris','box'],['scan','Scan QR','qr'],['ppm','PPM','clip'],['menu','Menu','menu']];
  document.getElementById('bnav').innerHTML=bn.map(x=>{
@@ -2893,8 +3143,9 @@ function render(focusId){
   if(x[0]==='scan')return '<button class="fabwrap" onclick="openScan()" aria-label="Scan QR alat"><span class="fab">'+icon('qr')+'</span>Scan QR</button>';
   if(x[0]==='menu')return '<button onclick="openMenu()" aria-label="Menu'+(urg?', '+urg+' perlu perhatian':'')+'">'+icon('menu')+'Menu'+(urg?'<span class="bdot">'+(urg>99?'99+':urg)+'</span>':'')+'</button>';
   return '<button class="'+(on?'on':'')+'" onclick="go(\''+x[0]+'\')">'+icon(x[2])+x[1]+'</button>'}).join('');
+ const hp=document.getElementById('hpillCount');if(hp){const us=units();hp.textContent=us.length+' unit · '+new Set(us.map(u=>u.nama)).size+' jenis'}
  const app=document.getElementById('app');
- app.innerHTML=pageHeadHtml()+(V.tab==='dash'?dash():V.tab==='pengingat'?pengingat():V.tab==='inventaris'?inventaris():V.tab==='jadwal'?jadwal():V.tab==='ppm'?ppm()
+ app.innerHTML=pageHeadHtml()+(V.tab==='dash'?dash():V.tab==='pengingat'?pengingat():V.tab==='inventaris'?inventaris():V.tab==='tambah'?tambahView():V.tab==='jadwal'?jadwal():V.tab==='ppm'?ppm()
   :V.tab==='ppmform'?ppmForm():V.tab==='temuan'?temuan():V.tab==='evaluasi'?evaluasi():V.tab==='cetak'?cetakView():V.tab==='qrlabel'?qrLabelView():V.tab==='bantuan'?bantuanView():V.tab==='template'?templateView():dataView());
  if(viewInNext){viewInNext=false;app.classList.remove('viewin');void app.offsetWidth;app.classList.add('viewin')}
  animateCounts();
