@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN (Versi Statis 1.9.1)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi Statis 1.9.2)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/
 
@@ -11,6 +11,12 @@ file *Jadwal IPM Alat Kesehatan MHKN Metode EM* (tahun acuan 2026), 207 unit
 EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 
 ## Fitur
+
+- **Branding Mayapada Hospital Kuningan** (baru di 1.9.2) — logo Mayapada +
+  tulisan "Mayapada Hospital Kuningan" di header utama, hero dashboard, kop
+  dokumen cetak A4, kop panduan HTML/cetak, footer, favicon, dan judul tab.
+  Logo tertanam sebagai data URI di `index.html` (mandiri/offline, tanpa file
+  eksternal); stiker QR 50×30 mm tetap ringkas agar QR mudah terbaca.
 
 - **Bantuan / pusat belajar** (baru di 1.9.1) — manual lengkap berbahasa
   Indonesia di menu Bantuan: 22 topik accordion (gambaran umum, cara mulai,
