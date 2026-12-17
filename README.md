@@ -1,6 +1,6 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.1.1 — KPI Keandalan + Database Terpusat)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.2.3 — KPI Keandalan + Database Terpusat)
 
-Live: https://selamet1994.github.io/ipm-ppm-mhkn/
+Live: https://selamet1994.github.io/ipm-ppm-mhkn/ dan https://biomedismhkn.my.id/ (repo `ipm-ppm-mhkn-biomedis`, isi sama, satu database)
 
 Web satu-file (`index.html`) untuk mengolah jadwal IPM (Inspeksi & Pemeliharaan
 Preventif), kalibrasi, dan PPM (Planned Preventive Maintenance) alat kesehatan
@@ -115,27 +115,19 @@ EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 Tidak ada build step dan tidak ada CDN/framework eksternal — satu file HTML
 mandiri, bisa juga dibuka langsung dari file (offline) di HP/PC.
 
-## Keterbatasan versi statis (penting)
+## Database terpusat & sinkronisasi
 
-- **Data hanya tersimpan di browser perangkat ini** (`localStorage`):
-  realisasi, formulir PPM, temuan, kejadian kerusakan/riwayat EM, edit unit,
-  dan template **belum tersinkron
-  antar teknisi/HP**, dan hilang bila cache browser dibersihkan. Ekspor JSON
-  secara berkala dari menu **Data** sebagai backup.
-- **Data awal 656 unit tertanam di kode** — bila repository publik, daftar
-  alat (nama, serial, ruangan) terlihat publik. Pertimbangkan repository
-  private (Pages dari repo private butuh paket berbayar) atau jalur backend.
+- Login per pengguna; realisasi, formulir PPM, foto bukti, temuan,
+  kerusakan/EM dinamis, dan perubahan unit tersimpan di database bersama
+  Google Sheets/Drive MHKN dan **tersinkron antar teknisi/HP**. Isian
+  offline masuk antrean perangkat dan terkirim saat online.
+- **Data awal 656 unit tertanam di kode** — repository publik, jadi daftar
+  alat awal (nama, serial, ruangan) terlihat publik; isian operasional
+  berada di database bersama di balik login.
 - Checklist PPM bersifat **panduan generik**; tidak menggantikan manual
   pabrikan, SPO MHKN, dan kalibrasi/uji fungsi resmi. Template wajib ditinjau
   dan disahkan tim Biomedis sebelum dipakai resmi.
-
-## Rencana upgrade
-
-Jalur proper berikutnya: frontend tetap di GitHub Pages, backend Google Apps
-Script + database Google Sheets + login (pola yang sama seperti
-`fms-mhkn-webapp`), sehingga data PPM tersinkron antar teknisi, ada kontrol
-akses, dan inventaris tidak terekspos di repo. Ekspor JSON dari versi statis
-ini menjadi bahan migrasi datanya.
+- Ekspor JSON berkala dari menu **Data** (admin) sebagai backup tambahan.
 
 ## Hak Cipta
 
