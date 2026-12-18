@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.2.3 — KPI Keandalan + Database Terpusat)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.3.0 — AI Biomedis + KPI Keandalan + Database Terpusat)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/ dan https://biomedismhkn.my.id/ (repo `ipm-ppm-mhkn-biomedis`, isi sama, satu database)
 
@@ -9,6 +9,19 @@ Mayapada Hospital Kuningan dengan metode EM (Equipment Management).
 Data awal tertanam di `index.html`: **656 unit, 122 jenis, 28 ruangan** dari
 file *Jadwal IPM Alat Kesehatan MHKN Metode EM* (tahun acuan 2026), 207 unit
 EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
+
+## AI Biomedis (baru di 2.3.0)
+
+Tombol **✨ AI Biomedis** hanya tampil setelah login tim (admin/biomedis/viewer).
+Panel chat Bahasa Indonesia menjawab dari data tersinkron: inventaris, EM
+tertinggi, jadwal IPM/kalibrasi terdekat dan terlambat, realisasi, kerusakan/
+insiden/tag-out, KPI downtime, checklist per alat, dan ringkasan siap salin
+ke WhatsApp. Bawaan memakai **mesin data lokal** (dihitung langsung dari data,
+label mode tampil di panel). Bila admin memasang `AI_API_KEY` di Script
+Properties backend Apps Script (opsional `AI_API_URL`, `AI_MODEL`), pertanyaan
+diteruskan ke model AI eksternal lewat action `ai.chat` yang wajib login;
+kunci tidak pernah ada di frontend. Tanpa kunci, tidak ada pura-pura AI —
+jawaban tetap akurat dari data lokal.
 
 ## Fitur
 
