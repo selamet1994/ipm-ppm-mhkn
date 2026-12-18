@@ -1,4 +1,4 @@
-# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.3.0 — AI Biomedis + KPI Keandalan + Database Terpusat)
+# Web IPM & PPM Alat Kesehatan MHKN — Mayapada Hospital Kuningan (Versi 2.3.1 — AI Biomedis + KPI Keandalan + Database Terpusat)
 
 Live: https://selamet1994.github.io/ipm-ppm-mhkn/ dan https://biomedismhkn.my.id/ (repo `ipm-ppm-mhkn-biomedis`, isi sama, satu database)
 
@@ -10,7 +10,7 @@ Data awal tertanam di `index.html`: **656 unit, 122 jenis, 28 ruangan** dari
 file *Jadwal IPM Alat Kesehatan MHKN Metode EM* (tahun acuan 2026), 207 unit
 EM ≥ 15, 575 rencana IPM/tahun, 430 kalibrasi (September).
 
-## AI Biomedis (baru di 2.3.0)
+## AI Biomedis (2.3.1: panel memanggil backend ai.chat Gemini, fallback mesin data lokal berlabel jujur; baru di 2.3.0)
 
 Tombol **✨ AI Biomedis** hanya tampil setelah login tim (admin/biomedis/viewer).
 Panel chat Bahasa Indonesia menjawab dari data tersinkron: inventaris, EM
